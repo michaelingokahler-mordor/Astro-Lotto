@@ -1,5 +1,4 @@
 import { Body, Ecliptic, GeoVector } from 'astronomy-engine';
-import { aboveAverage, stats } from './data.js';
 
 // Fixed calendar boundaries and lucky numbers from the individual sign
 // profiles at https://www.zodiacsign.com/zodiac-signs/{slug}/ .
@@ -74,10 +73,15 @@ export function birthday(raw, now = new Date()) {
 export function skyAt(time) {
   // Apparent geocentric ecliptic longitude in the true ecliptic of date.
   const longitude = (body) => Ecliptic(GeoVector(body, time, true)).elon;
-  return { moon: longitude(Body.Moon), venus: longitude(Body.Venus), jupiter: longitude(Body.Jupiter) };
+  return {
+    moon: longitude(Body.Moon),
+    venus: longitude(Body.Venus),
+    jupiter: longitude(Body.Jupiter),
+    saturn: longitude(Body.Saturn),
+  };
 }
 
-export function createTip(person, draw, archive) {
+export function createTip(person, draw) {
   const sky = skyAt(draw.time);
   const picked = new Set();
   const pick = (source, original, extra = {}) => {
@@ -86,31 +90,16 @@ export function createTip(person, draw, archive) {
     picked.add(n);
     return { source, original, n, ...extra };
   };
+  // Reserve the two adjacent entries first, including wraparound at the end of the row.
+  const { day, options } = person;
   const balls = [
-    pick('sign', person.options[(person.day - 1) % person.options.length]),
+    pick('sign', options[(day - 1) % options.length]),
+    pick('sign', options[day % options.length]),
     pick('birth', person.sum),
   ];
-  for (const name of ['venus', 'jupiter']) {
+  for (const name of ['venus', 'jupiter', 'saturn']) {
     const angle = (sky[name] - sky.moon + 360) % 360;
     balls.push(pick(name, Math.floor((angle * 49) / 360) + 1, { angle }));
   }
-  // No future results, including the target draw itself, may influence a tip.
-  const data = archive.filter((row) => row.date < draw.date);
-  const frequencies = stats(data);
-  const leaders = aboveAverage(frequencies);
-  for (const item of leaders) {
-    if (picked.has(item.n)) continue;
-    balls.push(pick('gap', item.n, { delta: item.gapDelta }));
-    if (balls.length === 6) break;
-  }
-  // A sparse archive or an unusually flat distribution can have fewer
-  // than two eligible numbers. Keep the alternative explicit in the UI.
-  if (balls.length < 6) {
-    for (const item of frequencies.sort((a, b) => (b.gap ?? -1) - (a.gap ?? -1) || a.n - b.n)) {
-      if (picked.has(item.n)) continue;
-      balls.push(pick('fallback', item.n, { gap: item.gap }));
-      if (balls.length === 6) break;
-    }
-  }
-  return { balls, sky, asOf: data.at(-1)?.date };
+  return { balls, sky };
 }

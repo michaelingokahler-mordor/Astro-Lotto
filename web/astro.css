@@ -167,13 +167,6 @@
   --tint: #e7f2ff;
   --num: #215fad;
 }
-.pausePick {
-  --shine: #86e5ca;
-  --base: #139883;
-  --edge: #076053;
-  --tint: #dbf8ef;
-  --num: #066452;
-}
 .luckyBall {
   width: min(100%, 74px);
   justify-self: center;
@@ -201,10 +194,60 @@
   color: #40266c;
 }
 #tipNote {
-  color: var(--sub);
-  line-height: 1.4;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px clamp(8px, 2.3vw, 24px);
   font-size: 13px;
-  margin: 10px 0 24px;
+  font-weight: 550;
+  margin: 12px 0 25px;
+}
+#tipNote span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--num);
+}
+#tipNote span::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--base);
+}
+#signStory strong {
+  color: var(--num);
+  font-weight: 800;
+}
+.sourceRow.planetPick {
+  display: block;
+}
+#planetBalls {
+  margin: 9px 0 0 24px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+#planetBalls > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(106px, 1fr) 1fr 78px;
+  gap: 6px;
+}
+#planetBalls dt {
+  font-weight: 600;
+}
+#planetBalls dd {
+  margin: 0;
+  color: #65647c;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.planetNumber {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 .astroResult h3 {
   margin: 0 0 6px;
@@ -392,6 +435,7 @@
     padding-left: 12px;
     font-size: 14px;
   }
+  #planetBalls,
   .sourceRow p {
     margin-left: 0;
   }
@@ -424,6 +468,20 @@
   }
   .skyArt {
     right: -25%;
+  }
+  #tipNote {
+    font-size: 11px;
+  }
+  #tipNote span {
+    gap: 4px;
+  }
+  #planetBalls dd {
+    font-size: 12px;
+  }
+  #planetBalls > div {
+    grid-template-columns: 1.65fr 1fr 66px;
+    gap: 4px;
+    font-size: 12px;
   }
   .luckyBall {
     font-size: 15px;

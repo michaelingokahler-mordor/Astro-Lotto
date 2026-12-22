@@ -15,20 +15,18 @@ const badgeClass = {
   birth: 'ownPick',
   venus: 'planetPick',
   jupiter: 'planetPick',
-  gap: 'pausePick',
-  fallback: 'pausePick',
+  saturn: 'planetPick',
 };
 const description = {
   sign: 'Sternzeichen',
   birth: 'Quersumme',
   venus: 'Venus',
   jupiter: 'Jupiter',
-  gap: 'Ziehungspause',
-  fallback: 'Ziehungspause',
+  saturn: 'Saturn',
 };
 const moved = ({ original, n }) => (original === n ? '' : ' → ' + n);
 
-export function setupAstro(getArchive, notify) {
+export function setupAstro(notify) {
   const input = el('birthday');
   const select = el('targetDate');
   const example = birthday('15.05.1985');
@@ -45,7 +43,7 @@ export function setupAstro(getArchive, notify) {
     const draw = schedule.find((d) => d.date === previous) ?? schedule[0];
     select.value = draw.date;
     const person = submitted ?? example;
-    const { balls, sky, asOf } = createTip(person, draw, getArchive());
+    const { balls, sky } = createTip(person, draw);
     const sorted = [...balls].sort((a, b) => a.n - b.n);
     copyValue = sorted.map((b) => b.n).join(' · ');
     el('copyText').hidden = true;
@@ -58,50 +56,39 @@ export function setupAstro(getArchive, notify) {
           `<span class="luckyBall ${badgeClass[source]}" title="${description[source]}" aria-label="${n}, ${description[source]}">${n}</span>`,
       )
       .join('');
-    el('tipNote').textContent =
-      'Ziehungspausen bis ' +
-      asOf.split('-').reverse().join('.') +
-      (draw === schedule[1]
-        ? ' · Der Tipp kann sich nach der nächsten Ziehung ändern.'
-        : ' · Alle Ziehungstage');
-    const [sign, sum, venus, jupiter, ...gaps] = balls;
+    const [first, second, sum, ...planets] = balls;
+    const signNumbers = [first.n, second.n];
     el('signName').textContent = 'Sternzeichen ' + person.sign;
-    el('signStory').textContent = 'Aus der Reihe ' + person.options.join(' · ');
+    el('signStory').innerHTML =
+      'Aus der Reihe ' +
+      person.options.map((n) => (signNumbers.includes(n) ? `<strong>${n}</strong>` : n)).join(' · ');
+    el('signBalls').innerHTML = signNumbers.map((n) => `<span class="mini">${n}</span>`).join('');
     el('sumStory').textContent = 'Die Ziffern des Geburtsdatums ergeben ' + person.sum + moved(sum) + '.';
-    el('planetStory').textContent =
-      'Vom Mond zur Venus ' + deg(venus.angle) + ' · zum Jupiter ' + deg(jupiter.angle);
-    el('pauseStory').innerHTML = gaps
-      .map((b) =>
-        b.source === 'gap'
-          ? 'Zahl ' +
-            b.n +
-            ' liegt ' +
-            b.delta.toFixed(2).replace('.', ',') +
-            ' Ziehungen über ihrem Schnitt.'
-          : 'Zahl ' + b.n + ' hat eine der längsten aktuellen Pausen.',
+    el('sumBalls').innerHTML = `<span class="mini">${sum.n}</span>`;
+    el('planetBalls').innerHTML = planets
+      .map(
+        (planet) =>
+          `<div><dt>Mond → ${description[planet.source]}</dt>
+      <dd>${deg(planet.angle)}</dd>
+      <dd class="planetNumber">${planet.n === planet.original ? '' : `${planet.original} →`} <span class="mini">${planet.n}</span></dd></div>`,
       )
-      .join('<br>');
-    for (const [name, group] of [
-      ['sign', [sign]],
-      ['sum', [sum]],
-      ['planet', [venus, jupiter]],
-      ['pause', gaps],
-    ]) {
-      el(name + 'Balls').innerHTML = group.map((b) => '<span class="mini">' + b.n + '</span>').join('');
-    }
+      .join('');
     el('astroSource').href = 'https://www.zodiacsign.com/zodiac-signs/' + person.slug + '/';
+    el('signRule').textContent =
+      `Schritt ${person.day} ergibt die ${first.n}, Schritt ${person.day + 1} die ${second.n}.`;
     el('sumRule').textContent =
       sum.n === sum.original ? '' : 'Aus ' + sum.original + ' wird die nächste freie Zahl ' + sum.n + '.';
     el('skyRule').textContent =
-      'Mond ' + deg(sky.moon) + ' · Venus ' + deg(sky.venus) + ' · Jupiter ' + deg(sky.jupiter) + '.';
-    el('sectorRule').textContent =
-      'Venus liegt in Abschnitt ' +
-      venus.original +
-      moved(venus) +
-      ', Jupiter in Abschnitt ' +
-      jupiter.original +
-      moved(jupiter) +
-      '.';
+      [
+        'Mond ' + deg(sky.moon),
+        ...planets.map(({ source }) => description[source] + ' ' + deg(sky[source])),
+      ].join(' · ') + '.';
+    el('sectorRule').textContent = planets
+      .map(
+        (planet) =>
+          description[planet.source] + ' liegt in Abschnitt ' + planet.original + moved(planet) + '.',
+      )
+      .join(' ');
     timer = setTimeout(display, Math.max(1000, schedule[0].time.getTime() - Date.now() + 100));
   }
 

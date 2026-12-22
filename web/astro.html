@@ -4,7 +4,7 @@
     <div class="hero-text">
       <div class="astroEyebrow"><i data-icon="sparkles"></i> LOTTO 6aus49</div>
       <h1>Dein Astro-Tipp</h1>
-      <p>Dein Geburtsdatum, die Planetenstände und die Ziehungspausen ergeben sechs Zahlen.</p>
+      <p>Dein Sternzeichen liefert zwei Zahlen. Die Quersumme und drei Planeten ergänzen deinen Tipp.</p>
     </div>
   </div>
   <div class="astroLayout">
@@ -29,7 +29,11 @@
       </div>
       <div id="tipBalls" aria-live="polite"></div>
       <input type="text" readonly hidden id="copyText" aria-label="Zahlen zum Kopieren">
-      <p id="tipNote"></p>
+      <div id="tipNote" aria-label="Farben der sechs Zahlen">
+        <span class="starPick">Sternzeichen</span>
+        <span class="ownPick">Quersumme</span>
+        <span class="planetPick">Planeten</span>
+      </div>
       <h3>Woher kommen die Zahlen?</h3>
       <div class="sourceRow starPick">
         <div><h4><i data-icon="star"></i><span id="signName"></span></h4><p id="signStory"></p></div>
@@ -40,21 +44,16 @@
         <div id="sumBalls"></div>
       </div>
       <div class="sourceRow planetPick">
-        <div><h4><i data-icon="orbit"></i>Mond und Planeten</h4><p id="planetStory"></p></div>
-        <div id="planetBalls"></div>
-      </div>
-      <div class="sourceRow pausePick">
-        <div><h4><i data-icon="history"></i>Ziehungspausen</h4><p id="pauseStory"></p></div>
-        <div id="pauseBalls"></div>
+        <h4><i data-icon="orbit"></i>Mond und Planeten</h4>
+        <dl id="planetBalls"></dl>
       </div>
       <details id="astroExplanation">
         <summary>Rechenweg und Quellen</summary>
-        <p>Diese Spielregel kombiniert vier Quellen. Jede Zahl kommt nur einmal vor. Bei Doppelungen nehmen wir die nächste freie Zahl, nach 49 geht es bei 1 weiter.</p>
-        <p>Die Kalendertabelle von <a id="astroSource" target="_blank" rel="noopener noreferrer">ZodiacSign.com</a> liefert die Zahlen zum Sternzeichen. An Übergangstagen kann das tatsächliche Sonnenzeichen abweichen. Wir zählen in der Tabelle vom ersten Eintrag bis zum Geburtstag im Monat und beginnen am Ende wieder vorn.</p>
+        <p>Wir wählen zuerst zwei Zahlen aus der Reihe deines Sternzeichens. Danach folgen die Quersumme und je eine Zahl für Venus, Jupiter und Saturn. Ist eine Zahl bereits belegt, nehmen wir die nächste freie Zahl. Nach der 49 geht es bei 1 weiter.</p>
+        <p>Die Zahlenreihen und die Kalenderdaten der Sternzeichen stammen von <a id="astroSource" target="_blank" rel="noopener noreferrer">ZodiacSign.com</a>. An Übergangstagen kann das tatsächliche Sonnenzeichen abweichen. Wir zählen in der Reihe bis zu deinem Geburtstag im Monat und nehmen diesen und den nächsten Eintrag. Am Ende der Reihe geht es von vorn los. <span id="signRule"></span></p>
         <p>Für die Quersumme addieren wir alle Ziffern des Geburtsdatums. <span id="sumRule"></span></p>
         <p><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> berechnet die Positionen zum <a href="https://www.lotto.de/lotto-6aus49/lotto-ziehung" target="_blank" rel="noopener noreferrer">Ziehungsbeginn</a> in deutscher Zeit. Die ekliptischen Längen sind von der Erde aus gemessen. <span id="skyRule"></span></p>
-        <p>Wir teilen den Kreis ab dem Mond in 49 gleich große Abschnitte. Der erste beginnt bei 0°. Die Abschnitte von Venus und Jupiter ergeben zwei Zahlen. <span id="sectorRule"></span></p>
-        <p>Für die letzten beiden Zahlen gehen wir die <a id="astroRanking" href="#vergleich">Rangliste der Ziehungspausen</a> für alle Ziehungstage durch. Wir nehmen die beiden noch freien Zahlen mit der größten positiven Abweichung vom eigenen Durchschnitt. Wenn es zu wenige gibt, ergänzen wir nach Länge der aktuellen Pause.</p>
+        <p>Wir teilen den Kreis ab der Position des Mondes in Richtung zunehmender Länge in 49 gleich große Abschnitte. Der erste beginnt bei 0°. Jeder Planet liefert die Nummer seines Abschnitts. <span id="sectorRule"></span></p>
         <p>Die Kombination ist eine Spielidee. Die Gewinnchancen bleiben gleich.</p>
       </details>
     </div>

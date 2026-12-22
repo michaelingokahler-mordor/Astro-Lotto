@@ -151,7 +151,6 @@ function showDraws() {
   if (oldYear) el('year').value = oldYear;
   render();
   if (!el('archive').hidden) renderArchive();
-  displayAstro();
 }
 
 function renderArchive() {
@@ -532,11 +531,7 @@ for (const name of ['grid', 'gap', 'table']) {
   };
 }
 el('refresh').onclick = () => check(true);
-// The Astro-Tipp uses both draw days, even if an earlier analysis was filtered.
-el('astroRanking').addEventListener('click', () => {
-  el('day').value = 'all';
-});
-const displayAstro = setupAstro(() => draws, notify);
+const displayAstro = setupAstro(notify);
 window.addEventListener('hashchange', route);
 showDraws();
 route();
