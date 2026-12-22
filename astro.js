@@ -57,7 +57,8 @@ export function birthday(raw, now = new Date()) {
   const match = text.match(/^(\d{2})(\d{2})(\d{4})$/) || text.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
   if (!match) return null;
   const [d, m, y] = match.slice(1).map(Number);
-  const date = new Date(Date.UTC(y, m - 1, d));
+  // Only the date is requested. UTC noon makes the reference sky independent of the browser's zone.
+  const date = new Date(Date.UTC(y, m - 1, d, 12));
   if (
     y < 1000 ||
     date.getUTCMonth() !== m - 1 ||
@@ -66,40 +67,52 @@ export function birthday(raw, now = new Date()) {
   )
     return null;
   const [, sign, slug, options] = signs.findLast(([start]) => m * 100 + d >= start) ?? signs.at(-1);
-  const sum = [...match.slice(1).join('')].reduce((a, c) => a + Number(c), 0);
-  return { day: d, sign, slug, options, sum };
+  return { day: d, sign, slug, options, date };
 }
+
+// Apparent geocentric ecliptic longitude in the true ecliptic of date.
+const longitude = (body, time) => Ecliptic(GeoVector(body, time, true)).elon;
+
+export function moonAt(time) {
+  return longitude(Body.Moon, time);
+}
+
+const planets = {
+  mercury: Body.Mercury,
+  venus: Body.Venus,
+  mars: Body.Mars,
+  jupiter: Body.Jupiter,
+  saturn: Body.Saturn,
+  uranus: Body.Uranus,
+};
 
 export function skyAt(time) {
-  // Apparent geocentric ecliptic longitude in the true ecliptic of date.
-  const longitude = (body) => Ecliptic(GeoVector(body, time, true)).elon;
-  return {
-    moon: longitude(Body.Moon),
-    venus: longitude(Body.Venus),
-    jupiter: longitude(Body.Jupiter),
-    saturn: longitude(Body.Saturn),
-  };
+  const sky = { moon: moonAt(time) };
+  for (const [name, body] of Object.entries(planets)) sky[name] = longitude(body, time);
+  return sky;
 }
 
-export function createTip(person, draw) {
-  const sky = skyAt(draw.time);
-  const picked = new Set();
-  const pick = (source, original, extra = {}) => {
-    let n = ((original - 1) % 49) + 1;
-    while (picked.has(n)) n = (n % 49) + 1;
-    picked.add(n);
-    return { source, original, n, ...extra };
-  };
-  // Reserve the two adjacent entries first, including wraparound at the end of the row.
-  const { day, options } = person;
-  const balls = [
-    pick('sign', options[(day - 1) % options.length]),
-    pick('sign', options[day % options.length]),
-    pick('birth', person.sum),
-  ];
-  for (const name of ['venus', 'jupiter', 'saturn']) {
-    const angle = (sky[name] - sky.moon + 360) % 360;
-    balls.push(pick(name, Math.floor((angle * 49) / 360) + 1, { angle }));
-  }
-  return { balls, sky };
+// The same sector may be occupied in one row and free in the other.
+function resolveRow(candidates) {
+  const used = new Set();
+  return candidates.map((ball) => {
+    let n = ball.original;
+    while (used.has(n)) n = (n % 49) + 1;
+    used.add(n);
+    return { ...ball, n };
+  });
+}
+
+export function createTip({ day, options, date }) {
+  const sky = skyAt(date);
+  const positions = Object.keys(planets).map((source) => {
+    const angle = (sky[source] - sky.moon + 360) % 360;
+    return { source, angle, original: Math.floor((angle * 49) / 360) + 1 };
+  });
+  const signRow = resolveRow([
+    { source: 'sign', original: options[(day - 1) % options.length] },
+    { source: 'sign', original: options[day % options.length] },
+    ...positions.filter(({ source }) => source !== 'mars' && source !== 'uranus'),
+  ]);
+  return { sky, signRow, planetRow: resolveRow(positions) };
 }

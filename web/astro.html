@@ -4,7 +4,7 @@
     <div class="hero-text">
       <div class="astroEyebrow"><i data-icon="sparkles"></i> LOTTO 6aus49</div>
       <h1>Dein Astro-Tipp</h1>
-      <p>Dein Sternzeichen liefert zwei Zahlen. Die Quersumme und drei Planeten ergänzen deinen Tipp.</p>
+      <p>Dein Sternzeichen und der Himmel an deinem Geburtstag ergeben zwei persönliche Zahlenreihen.</p>
     </div>
   </div>
   <div class="astroLayout">
@@ -13,48 +13,48 @@
       <label for="birthday">Geburtsdatum</label>
       <input id="birthday" type="text" inputmode="numeric" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="birthError birthPrivacy" spellcheck="false" maxlength="10" required>
       <p id="birthError" role="alert" hidden>Bitte gib ein gültiges Geburtsdatum ein, zum Beispiel 15.05.1985.</p>
-      <label for="targetDate">Ziehung</label>
-      <div class="picker"><i data-icon="calendar-days"></i><select id="targetDate"></select><i data-icon="chevron-down"></i></div>
-      <button id="generate" type="submit"><i data-icon="sparkles"></i>Tipp berechnen</button>
+      <button id="generate" type="submit"><i data-icon="sparkles"></i>Beide Reihen berechnen</button>
       <button id="clearBirth" type="button" hidden><i data-icon="rotate-ccw"></i>Zurücksetzen</button>
       <p class="privacy" id="birthPrivacy"><i data-icon="shield-check"></i><span>Dein Geburtsdatum bleibt in diesem Tab. Es wird weder versendet noch dauerhaft gespeichert. <a href="#datenschutz">Datenschutz</a></span></p>
+      <div class="birthReference">
+        <h3><i data-icon="moon-star"></i>Himmel am Geburtstag</h3>
+        <p>Wir berechnen die Stellungen von Mond und Planeten für 12 Uhr UTC an deinem Geburtstag. So bleiben beide Reihen für dein Geburtsdatum gleich.</p>
+      </div>
     </form>
     <div class="card astroResult">
-      <div class="astroTop">
-        <div aria-live="polite">
-          <h2 id="tipTitle"></h2>
-          <p id="tipDate"></p>
+      <h2 id="tipTitle" aria-live="polite" tabindex="-1"></h2>
+      <section class="astroRow starPick" aria-labelledby="signTitle">
+        <div class="astroTop">
+          <h3 id="signTitle"><i data-icon="star"></i>Sternzeichenreihe</h3>
+          <button id="copyTip" class="outline" type="button" aria-label="Sternzeichenreihe kopieren" title="Sternzeichenreihe kopieren"><i data-icon="copy"></i></button>
         </div>
-        <button id="copyTip" class="outline" aria-label="Sechs Zahlen kopieren" title="Sechs Zahlen kopieren"><i data-icon="copy"></i></button>
-      </div>
-      <div id="tipBalls" aria-live="polite"></div>
-      <input type="text" readonly hidden id="copyText" aria-label="Zahlen zum Kopieren">
-      <div id="tipNote" aria-label="Farben der sechs Zahlen">
-        <span class="starPick">Sternzeichen</span>
-        <span class="ownPick">Quersumme</span>
-        <span class="planetPick">Planeten</span>
-      </div>
-      <h3>Woher kommen die Zahlen?</h3>
-      <div class="sourceRow starPick">
-        <div><h4><i data-icon="star"></i><span id="signName"></span></h4><p id="signStory"></p></div>
-        <div id="signBalls"></div>
-      </div>
-      <div class="sourceRow ownPick">
-        <div><h4><i data-icon="hash"></i>Quersumme</h4><p id="sumStory"></p></div>
-        <div id="sumBalls"></div>
-      </div>
-      <div class="sourceRow planetPick">
-        <h4><i data-icon="orbit"></i>Mond und Planeten</h4>
-        <dl id="planetBalls"></dl>
-      </div>
+        <div id="tipBalls" class="astroBalls" aria-live="polite"></div>
+        <input type="text" readonly hidden id="copyText" aria-label="Sternzeichenreihe zum Kopieren">
+        <p id="signStory"></p>
+      </section>
+      <section class="astroRow planetPick" aria-labelledby="planetTitle">
+        <div class="astroTop">
+          <h3 id="planetTitle"><i data-icon="orbit"></i>Planetenreihe</h3>
+          <button id="copyPlanets" class="outline" type="button" aria-label="Planetenreihe kopieren" title="Planetenreihe kopieren"><i data-icon="copy"></i></button>
+        </div>
+        <div id="planetBalls" class="astroBalls" aria-live="polite"></div>
+        <input type="text" readonly hidden id="planetCopyText" aria-label="Planetenreihe zum Kopieren">
+        <p>Jeder der sechs Planeten liefert eine Zahl. Der Mond ist der Ausgangspunkt für die Winkel.</p>
+      </section>
       <details id="astroExplanation">
         <summary>Rechenweg und Quellen</summary>
-        <p>Wir wählen zuerst zwei Zahlen aus der Reihe deines Sternzeichens. Danach folgen die Quersumme und je eine Zahl für Venus, Jupiter und Saturn. Ist eine Zahl bereits belegt, nehmen wir die nächste freie Zahl. Nach der 49 geht es bei 1 weiter.</p>
-        <p>Die Zahlenreihen und die Kalenderdaten der Sternzeichen stammen von <a id="astroSource" target="_blank" rel="noopener noreferrer">ZodiacSign.com</a>. An Übergangstagen kann das tatsächliche Sonnenzeichen abweichen. Wir zählen in der Reihe bis zu deinem Geburtstag im Monat und nehmen diesen und den nächsten Eintrag. Am Ende der Reihe geht es von vorn los. <span id="signRule"></span></p>
-        <p>Für die Quersumme addieren wir alle Ziffern des Geburtsdatums. <span id="sumRule"></span></p>
-        <p><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> berechnet die Positionen zum <a href="https://www.lotto.de/lotto-6aus49/lotto-ziehung" target="_blank" rel="noopener noreferrer">Ziehungsbeginn</a> in deutscher Zeit. Die ekliptischen Längen sind von der Erde aus gemessen. <span id="skyRule"></span></p>
-        <p>Wir teilen den Kreis ab der Position des Mondes in Richtung zunehmender Länge in 49 gleich große Abschnitte. Der erste beginnt bei 0°. Jeder Planet liefert die Nummer seines Abschnitts. <span id="sectorRule"></span></p>
-        <p>Die Kombination ist eine Spielidee. Die Gewinnchancen bleiben gleich.</p>
+        <p><strong>Sternzeichenreihe.</strong> Wir zählen die Zahlen deines Sternzeichens bis zum Geburtstag im Monat durch und nehmen diesen und den nächsten Eintrag. Am Ende beginnt die Reihe von vorn. <span id="signRule"></span> Merkur, Venus, Jupiter und Saturn ergänzen die Reihe.</p>
+        <p>Die Zahlen und die Kalendergrenzen der Sternzeichen stammen von <a id="astroSource" target="_blank" rel="noopener noreferrer">ZodiacSign.com</a>. An Übergangstagen kann das tatsächliche Sonnenzeichen abweichen.</p>
+        <p><strong>Planetenreihe.</strong> Wir nehmen Merkur, Venus, Mars, Jupiter, Saturn und Uranus in dieser Reihenfolge. <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> berechnet die Positionen von der Erde aus für 12 Uhr UTC am Geburtstag. Diese feste Uhrzeit ersetzt die unbekannte Geburtszeit.</p>
+        <p>Ab der Position des Mondes teilen wir den Kreis in Richtung zunehmender ekliptischer Länge in 49 gleich große Abschnitte. Bei 0° beginnt Abschnitt 1. Die Nummer des Abschnitts ergibt die Zahl des Planeten.</p>
+        <table class="skyTable">
+          <caption id="moonReference"></caption>
+          <thead><tr><th scope="col">Planet</th><th scope="col">Winkel ab Mond</th><th scope="col">Abschnitt</th></tr></thead>
+          <tbody id="skyPositions"></tbody>
+        </table>
+        <p>In jeder Reihe prüfen wir die Zahlen separat. Ist eine Zahl belegt, nehmen wir die nächste freie Zahl. Nach der 49 geht es bei 1 weiter. Die beiden Sternzeichenzahlen haben in der ersten Reihe Vorrang.</p>
+        <div id="adjustments"></div>
+        <p>Die Zuordnung ist eine Spielidee. Die Gewinnchancen bleiben gleich.</p>
       </details>
     </div>
   </div>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import seals from './web/oracle/seals.json' with { type: 'json' };
 import { square, measure, oracle } from './oracle.js';
-import { skyAt } from './astro.js';
+import { moonAt } from './astro.js';
 
 const sum = (arr) => arr.reduce((a, b) => a + b, 0);
 const nearly = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, a + ' ≠ ' + b);
@@ -86,7 +86,7 @@ test('Referenztipps und Drehwinkel stimmen mit dem Siegelorakel überein', () =>
   );
   assert.deepEqual(oracle(seals[28].lines).tip, [1, 2, 7, 8, 19, 31]);
   assert.deepEqual(oracle(seals[0].lines).tip, [1, 18, 23, 24, 25, 49]);
-  const angle = +skyAt(new Date('2026-12-23T17:25:00Z')).moon.toFixed(3);
+  const angle = +moonAt(new Date('2026-12-23T17:25:00Z')).toFixed(3);
   assert.deepEqual(oracle(sabnock, angle).tip, [8, 18, 32, 40, 42, 43]);
   assert.deepEqual(oracle(sabnock, 360).tip, tip);
 });

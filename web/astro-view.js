@@ -1,95 +1,92 @@
-import { birthday, upcoming, createTip } from '../astro.js';
+import { birthday, createTip } from '../astro.js';
 
 const el = (id) => document.getElementById(id);
 const deg = (value) => value.toFixed(2).replace('.', ',') + '°';
-const formatDay = new Intl.DateTimeFormat('de-DE', {
-  timeZone: 'Europe/Berlin',
-  weekday: 'long',
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-});
-const when = (draw) => formatDay.format(draw.time) + ' · ' + draw.localTime + ' Uhr';
-const badgeClass = {
-  sign: 'starPick',
-  birth: 'ownPick',
-  venus: 'planetPick',
-  jupiter: 'planetPick',
-  saturn: 'planetPick',
-};
-const description = {
-  sign: 'Sternzeichen',
-  birth: 'Quersumme',
+const names = {
+  mercury: 'Merkur',
   venus: 'Venus',
+  mars: 'Mars',
   jupiter: 'Jupiter',
   saturn: 'Saturn',
+  uranus: 'Uranus',
 };
-const moved = ({ original, n }) => (original === n ? '' : ' → ' + n);
+
+function setupRow(container, copy, field, title, notify) {
+  let value;
+  copy.onclick = async () => {
+    const text = value;
+    try {
+      await navigator.clipboard.writeText(text);
+      notify(title + ' kopiert');
+    } catch {
+      if (value !== text) return;
+      field.hidden = false;
+      field.value = text;
+      field.select();
+    }
+  };
+  return (balls, sign) => {
+    const sorted = [...balls].sort((a, b) => a.n - b.n);
+    value = sorted.map(({ n }) => n).join(' · ');
+    field.hidden = true;
+    field.value = '';
+    container.innerHTML = sorted
+      .map(({ n, source }) => {
+        const isSign = source === 'sign';
+        const label = isSign ? sign : names[source];
+        return `<span class="astroNumber ${isSign ? 'starPick' : 'planetPick'}${isSign && sign.length > 6 ? ' longSign' : ''}" title="${label}" aria-label="${n}, ${label}" role="img">
+        <span class="luckyBall">${n}</span>
+        <span class="numberOrigin">${label}</span>
+        ${isSign && sign.length > 6 ? '<span class="shortOrigin">Zeichen</span>' : ''}
+      </span>`;
+      })
+      .join('');
+  };
+}
+
+function adjustments(title, row) {
+  const changes = row
+    .filter((b) => b.original !== b.n)
+    .map((b) => names[b.source] + ' ' + b.original + ' → ' + b.n);
+  return changes.length ? `<p><strong>${title}</strong> · ${changes.join(' · ')}</p>` : '';
+}
 
 export function setupAstro(notify) {
   const input = el('birthday');
-  const select = el('targetDate');
   const example = birthday('15.05.1985');
-  let submitted = null;
-  let copyValue = '';
-  let timer;
+  const showSign = setupRow(el('tipBalls'), el('copyTip'), el('copyText'), 'Sternzeichenreihe', notify);
+  const showPlanets = setupRow(
+    el('planetBalls'),
+    el('copyPlanets'),
+    el('planetCopyText'),
+    'Planetenreihe',
+    notify,
+  );
+  let personal = false;
 
-  function display() {
-    clearTimeout(timer);
-    if (el('astroPanel').hidden) return;
-    const schedule = upcoming();
-    const previous = select.value;
-    select.replaceChildren(...schedule.map((draw) => new Option(when(draw), draw.date)));
-    const draw = schedule.find((d) => d.date === previous) ?? schedule[0];
-    select.value = draw.date;
-    const person = submitted ?? example;
-    const { balls, sky } = createTip(person, draw);
-    const sorted = [...balls].sort((a, b) => a.n - b.n);
-    copyValue = sorted.map((b) => b.n).join(' · ');
-    el('copyText').hidden = true;
-    el('copyText').value = '';
-    el('tipTitle').textContent = submitted ? 'Deine Glückszahlen' : 'Beispiel für den 15.05.1985';
-    el('tipDate').textContent = when(draw);
-    el('tipBalls').innerHTML = sorted
-      .map(
-        ({ n, source }) =>
-          `<span class="luckyBall ${badgeClass[source]}" title="${description[source]}" aria-label="${n}, ${description[source]}">${n}</span>`,
-      )
-      .join('');
-    const [first, second, sum, ...planets] = balls;
-    const signNumbers = [first.n, second.n];
-    el('signName').textContent = 'Sternzeichen ' + person.sign;
-    el('signStory').innerHTML =
-      'Aus der Reihe ' +
-      person.options.map((n) => (signNumbers.includes(n) ? `<strong>${n}</strong>` : n)).join(' · ');
-    el('signBalls').innerHTML = signNumbers.map((n) => `<span class="mini">${n}</span>`).join('');
-    el('sumStory').textContent = 'Die Ziffern des Geburtsdatums ergeben ' + person.sum + moved(sum) + '.';
-    el('sumBalls').innerHTML = `<span class="mini">${sum.n}</span>`;
-    el('planetBalls').innerHTML = planets
-      .map(
-        (planet) =>
-          `<div><dt>Mond → ${description[planet.source]}</dt>
-      <dd>${deg(planet.angle)}</dd>
-      <dd class="planetNumber">${planet.n === planet.original ? '' : `${planet.original} →`} <span class="mini">${planet.n}</span></dd></div>`,
-      )
-      .join('');
+  function display(person = example) {
+    personal = person !== example;
+    const { signRow, planetRow, sky } = createTip(person);
+    el('tipTitle').textContent = personal ? 'Deine Glückszahlen' : 'Beispiel für den 15.05.1985';
+    showSign(signRow, person.sign);
+    showPlanets(planetRow, person.sign);
+    const [first, second] = signRow;
+    const series = person.options
+      .map((n) => (n === first.n || n === second.n ? `<strong>${n}</strong>` : n))
+      .join(' · ');
+    el('signStory').innerHTML = `Zahlen für ${person.sign} &nbsp; <span class="series">${series}</span>`;
     el('astroSource').href = 'https://www.zodiacsign.com/zodiac-signs/' + person.slug + '/';
     el('signRule').textContent =
       `Schritt ${person.day} ergibt die ${first.n}, Schritt ${person.day + 1} die ${second.n}.`;
-    el('sumRule').textContent =
-      sum.n === sum.original ? '' : 'Aus ' + sum.original + ' wird die nächste freie Zahl ' + sum.n + '.';
-    el('skyRule').textContent =
-      [
-        'Mond ' + deg(sky.moon),
-        ...planets.map(({ source }) => description[source] + ' ' + deg(sky[source])),
-      ].join(' · ') + '.';
-    el('sectorRule').textContent = planets
+    el('moonReference').textContent = 'Ekliptikale Länge des Mondes um 12 Uhr UTC · ' + deg(sky.moon);
+    el('skyPositions').innerHTML = planetRow
       .map(
-        (planet) =>
-          description[planet.source] + ' liegt in Abschnitt ' + planet.original + moved(planet) + '.',
+        ({ source, angle, original }) =>
+          `<tr><th scope="row">${names[source]}</th><td>${deg(angle)}</td><td>${original}</td></tr>`,
       )
-      .join(' ');
-    timer = setTimeout(display, Math.max(1000, schedule[0].time.getTime() - Date.now() + 100));
+      .join('');
+    el('adjustments').innerHTML =
+      adjustments('Sternzeichenreihe', signRow) + adjustments('Planetenreihe', planetRow);
   }
 
   el('birthForm').addEventListener('submit', (event) => {
@@ -101,46 +98,25 @@ export function setupAstro(notify) {
       input.focus();
       return;
     }
-    submitted = person;
     el('clearBirth').hidden = false;
-    display();
+    display(person);
     if (window.innerWidth <= 760) el('tipTitle').scrollIntoView({ block: 'start' });
   });
   input.addEventListener('input', () => {
     input.removeAttribute('aria-invalid');
     el('birthError').hidden = true;
     el('clearBirth').hidden = !input.value;
-    if (submitted) {
-      submitted = null;
-      display();
-    }
+    if (personal) display();
   });
-  select.addEventListener('change', display);
   function resetBirth() {
     input.value = '';
     input.dispatchEvent(new Event('input'));
     el('astroExplanation').open = false;
   }
-  // Also clear the form when a page is retained in the browser's back/forward cache.
   window.addEventListener('pagehide', resetBirth);
   el('clearBirth').onclick = () => {
     resetBirth();
     input.focus();
   };
-  el('copyTip').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(copyValue);
-      notify('Sechs Zahlen kopiert');
-    } catch {
-      const field = el('copyText');
-      field.hidden = false;
-      field.value = copyValue;
-      field.select();
-    }
-  };
-  window.addEventListener('pageshow', display);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) display();
-  });
-  return display;
+  display();
 }

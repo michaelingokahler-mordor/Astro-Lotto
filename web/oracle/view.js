@@ -1,5 +1,5 @@
 import { inflateSync, strFromU8 } from 'fflate';
-import { upcoming, skyAt } from '../../astro.js';
+import { upcoming, moonAt } from '../../astro.js';
 import { oracle, fit } from '../../oracle.js';
 
 const path = (lines) => lines.map((l) => 'M' + l.join(' ')).join('');
@@ -271,7 +271,7 @@ export function setupOracle(panel) {
         ...schedule.map((d) => ({
           date: d.date,
           label: 'Mond · ' + drawingDate.format(d.time) + ' · ' + d.localTime + ' Uhr',
-          angle: +skyAt(d.time).moon.toFixed(3),
+          angle: +moonAt(d.time).toFixed(3),
         })),
       ];
       $('angle').replaceChildren(...rotations.map((v) => new Option(v.label, v.date)));

@@ -1,6 +1,6 @@
 # Sabnocks LottoRadar
 
-Sabnocks LottoRadar zeigt Häufigkeiten, Ziehungspausen und Ergebnisse des deutschen LOTTO 6aus49 seit 1955. Der Astro-Tipp kombiniert zwei Zahlen aus der Sternzeichenreihe, die Quersumme des Geburtsdatums und drei Planetenzahlen. Das Siegelorakel berechnet einen Tipp aus den Linien eines von 72 Siegeln.
+Sabnocks LottoRadar zeigt Häufigkeiten, Ziehungspausen und Ergebnisse des deutschen LOTTO 6aus49 seit 1955. Der Astro-Tipp berechnet aus dem Geburtsdatum eine Sternzeichenreihe und eine Planetenreihe mit je sechs Zahlen. Das Siegelorakel berechnet einen Tipp aus den Linien eines von 72 Siegeln.
 
 **Glücksspiel kann süchtig machen.** Spielteilnahme ab 18 Jahren. Das Bundesinstitut für Öffentliche Gesundheit bietet [kostenlose und anonyme Beratung](https://www.check-dein-spiel.de/hilfe-fuer-spieler/telefon-beratung/) unter 0800 1 37 27 00. Über Sabnocks LottoRadar kannst du keine Spielscheine abgeben.
 
@@ -29,17 +29,17 @@ Für den Betrieb auf GitHub Pages brauchst du weder Node.js noch API-Schlüssel.
 
 ## Astro-Tipp
 
-Öffne „Astro-Tipp“, gib dein Geburtsdatum als `TT.MM.JJJJ` oder mit acht Ziffern ein und wähle einen der beiden nächsten Termine. Mit „Tipp berechnen“ ersetzt du das gekennzeichnete Beispiel. Die sechs Zahlen sind sortiert und lassen sich kopieren. Die Farben zeigen, welche Zahlen aus der Sternzeichenreihe, der Quersumme und den Planetenständen stammen.
+Gib dein Geburtsdatum als `TT.MM.JJJJ` oder mit acht Ziffern ein. Mit „Beide Reihen berechnen“ ersetzt du das gekennzeichnete Beispiel. Beide Reihen enthalten sechs aufsteigend sortierte Zahlen und lassen sich getrennt kopieren. Die Beschriftungen unter den Kugeln zeigen die Herkunft jeder Zahl.
 
-Die Kombination ist eine eigene Spielidee. Die Himmelspositionen werden astronomisch berechnet. Die Zuordnung zu Lottozahlen ist frei gewählt.
+**Sternzeichenreihe** – Die ersten beiden Zahlen stammen aus dem Profil deines Sternzeichens bei [ZodiacSign.com](https://www.zodiacsign.com/zodiac-signs/taurus/). Die App zählt bis zum Tag der Geburt im Monat durch und nimmt diesen und den nächsten Eintrag. Am Ende geht es vorn weiter. Für den 15. Mai ergeben die Schritte 15 und 16 in der Stier-Reihe 2, 6, 9, 12, 24 die Zahlen 24 und 2. Die Kalendergrenzen können an Übergangstagen vom tatsächlichen Sonnenzeichen abweichen. Merkur, Venus, Jupiter und Saturn ergänzen je eine Zahl.
 
-1. **Sternzeichen** – Die Kalendertabelle und Zahlenreihen stammen aus den zwölf Sternzeichenprofilen von [ZodiacSign.com](https://www.zodiacsign.com/zodiac-signs/taurus/). Die App verlinkt das jeweilige Profil. Sie zählt die Einträge bis zum Tag der Geburt im Monat durch und fängt nach dem letzten Eintrag wieder vorn an. Bei einem Geburtstag am 15. Mai ergibt der 15. Schritt durch die Stier-Reihe 2, 6, 9, 12, 24 die Zahl 24. Für die zweite Zahl nimmt die App den nächsten Eintrag, in diesem Fall die 2 am Anfang der Reihe. Die festen Datumsgrenzen können an Übergangstagen vom tatsächlichen Sonnenzeichen abweichen.
-2. **Geburtsdatum** – Die Quersumme aller acht Ziffern liefert eine Zahl. Für den 15.05.1985 ergibt sich 34.
-3. **Mond und Planeten** – [Astronomy Engine](https://github.com/cosinekitty/astronomy) berechnet die geozentrischen ekliptischen Längen von Mond, Venus, Jupiter und Saturn zum [regulären Ziehungsbeginn](https://www.lotto.de/lotto-6aus49/lotto-ziehung). Dieser ist mittwochs um 18:25 Uhr und samstags um 19:25 Uhr in der Zeitzone Europe/Berlin. Ab dem Mond teilt die App den Kreis in Richtung zunehmender Länge in 49 gleich große Abschnitte. Die Abschnitte von Venus, Jupiter und Saturn liefern je eine Zahl.
+**Planetenreihe** – Merkur, Venus, Mars, Jupiter, Saturn und Uranus liefern in dieser Reihenfolge jeweils eine Zahl. Der Mond ist für beide Reihen der Ausgangspunkt der Winkel.
 
-Die beiden Sternzeichenzahlen werden zuerst reserviert. Fällt die Quersumme oder eine Planetenzahl auf eine bereits vergebene Zahl, rückt sie zur nächsten freien Zahl vor. Nach 49 geht es mit 1 weiter. Die Ansicht zeigt die Berechnung unter „Rechenweg und Quellen“. Die App berechnet die Planetenstände für den gewählten Ziehungstermin. Vergangene Ziehungen haben keinen Einfluss auf den Tipp. Die Pausenstatistik bleibt unter „Statistik“ verfügbar. Die App berücksichtigt den regulären Wochenplan und die deutsche Sommerzeit. Für abweichende Sondertermine müsste der Kalender angepasst werden.
+**Zeit und Berechnung** – [Astronomy Engine](https://github.com/cosinekitty/astronomy) berechnet die geozentrischen ekliptischen Längen für Tag, Monat und Jahr der Geburt um 12 Uhr UTC. Diese feste Uhrzeit ermöglicht eine reproduzierbare Berechnung ohne Geburtszeit und Geburtsort. Für dasselbe Geburtsdatum bleiben die beiden Reihen unabhängig von Zeitzone, Ziehungstermin und Archiv gleich.
 
-**Datenschutz** – Die App berechnet den Tipp im Browser. Sie überträgt das Geburtsdatum weder an den Webserver noch an einen Astrologiedienst und schreibt es nicht in die URL oder den Browserspeicher. „Zurücksetzen“ löscht die Eingabe und stellt das Beispiel wieder her. Beim Kopieren gelangen ausschließlich die sechs Zahlen in die Zwischenablage. Externe Quellen werden beim Anklicken als Links geöffnet. Die Aktualisierung der Ziehungsdaten läuft unabhängig vom Tipp.
+Ab dem Mond teilt die App den Kreis in Richtung zunehmender Länge in 49 gleich große Abschnitte. Sie rechnet mit den ungerundeten Winkeln. Der Abschnitt eines Planeten bestimmt dessen Zahl. Innerhalb jeder Reihe rücken doppelte Zahlen zur nächsten freien Zahl vor, nach 49 geht es bei 1 weiter. Die beiden Sternzeichenzahlen werden zuerst reserviert. Die gleiche Zahl darf in beiden Reihen erscheinen. Die astronomischen Positionen werden berechnet, die Zuordnung zu Lottozahlen ist eine eigene Spielidee.
+
+**Datenschutz** – Die App berechnet beide Reihen im Browser. Sie überträgt das Geburtsdatum weder an den Webserver noch an einen Astrologiedienst und schreibt es nicht in die URL oder den Browserspeicher. „Zurücksetzen“ löscht die Eingabe und stellt das Beispiel wieder her. Beim Kopieren gelangen nur die sechs Zahlen der jeweiligen Reihe in die Zwischenablage. Externe Quellen werden beim Anklicken als Links geöffnet. Die Aktualisierung der Ziehungsdaten läuft unabhängig vom Tipp.
 
 Impressum und Datenschutz sind unter `#impressum` und `#datenschutz` erreichbar, auch wenn JavaScript deaktiviert ist. Die Angaben beziehen sich auf das Angebot von Sabnock Works bei GitHub Pages. Sie stehen in `web/legal.html` und müssen bei einem Betreiber- oder Hostingwechsel angepasst werden.
 

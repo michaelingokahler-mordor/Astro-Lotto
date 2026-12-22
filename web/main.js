@@ -323,7 +323,10 @@ function route() {
       a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  displayAstro();
+  if (astro && !astroReady) {
+    setupAstro(notify);
+    astroReady = true;
+  }
   if (archive) renderArchive();
   else if (location.hash === '#vergleich') {
     metric = 'gapDelta';
@@ -531,7 +534,7 @@ for (const name of ['grid', 'gap', 'table']) {
   };
 }
 el('refresh').onclick = () => check(true);
-const displayAstro = setupAstro(notify);
+let astroReady = false;
 window.addEventListener('hashchange', route);
 showDraws();
 route();
