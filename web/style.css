@@ -124,9 +124,8 @@ footer a,
 }
 .brand svg {
   margin-right: 10px;
-  width: 35px;
-  height: 35px;
-  transform: rotate(-15deg);
+  width: 42px;
+  height: auto;
 }
 .brand span {
   color: var(--primary);
@@ -814,7 +813,7 @@ dialog h3 {
     font-size: 22px;
   }
   .brand svg {
-    width: 30px;
+    width: 35px;
     margin-right: 6px;
   }
   .status {
@@ -976,8 +975,7 @@ dialog h3 {
     font-size: 21px;
   }
   .brand svg {
-    width: 29px;
-    height: 29px;
+    width: 34px;
   }
   .status {
     font-size: 11.5px;
@@ -1161,7 +1159,7 @@ dialog h3 {
     font-size: 19px;
   }
   .brand svg {
-    width: 25px;
+    width: 30px;
   }
   .status {
     font-size: 10px;

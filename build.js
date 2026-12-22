@@ -16,7 +16,11 @@ const font = file('node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin
 const licenses = ['fflate', '@fontsource-variable/dm-sans', 'lucide-static']
   .map((name) => read('node_modules/' + name + '/LICENSE'))
   .join('\n');
+// Inline the same vector in the header and the tab icon, including for offline use.
+const radar = read('web/radar.svg').trim();
 const html = read('web/index.html')
+  .replace('<!--RADAR-->', () => radar)
+  .replace('RADAR_ICON', () => 'data:image/svg+xml;base64,' + Buffer.from(radar).toString('base64'))
   .replace(
     '/*STYLE*/',
     () =>
