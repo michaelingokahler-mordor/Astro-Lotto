@@ -105,3 +105,5 @@ Die App übernimmt nur lückenlos anschließende Ziehungen mit sechs verschieden
 ## Bestandteile
 
 `web/` enthält die Oberfläche, `data.js` die gemeinsame Logik für Import und Statistik, `astro.js` den Ziehungskalender und die Berechnung des Astro-Tipps, `oracle.js` die Geometrie des Siegelorakels, `rankings.js` die Auswertung der Siegeltipps, `server.js` den optionalen Server und `build.js` die Erstellung der Einzeldatei. Die Lizenzen für DM Sans, Cormorant Garamond, Lucide, fflate und Astronomy Engine sind in der HTML-Datei enthalten.
+
+Das Zahnrad in der Kopfzeile und im Browser-Tab ist das [Originalsiegel von Sabnock Works](https://sabnockworks.com/assets/media/sabnock-seal.webp). Die Datei `web/sabnock-seal.webp` ist direkt in die HTML-Datei eingebettet.

@@ -24,11 +24,10 @@ const displayFont = (style) =>
 const licenses = ['@fontsource/cormorant-garamond', 'fflate', '@fontsource-variable/dm-sans', 'lucide-static']
   .map((name) => read('node_modules/' + name + '/LICENSE'))
   .join('\n');
-// Inline the same vector in the header and the tab icon, including for offline use.
-const radar = read('web/radar.svg').trim();
+// Keep the Sabnock Works emblem available offline in the header and browser tab.
+const brandLogo = 'data:image/webp;base64,' + file('web/sabnock-seal.webp').toString('base64');
 const html = read('web/index.html')
-  .replace('<!--RADAR-->', () => radar)
-  .replace('RADAR_ICON', () => 'data:image/svg+xml;base64,' + Buffer.from(radar).toString('base64'))
+  .replaceAll('BRAND_LOGO', brandLogo)
   .replace(
     '/*STYLE*/',
     () =>

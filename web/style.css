@@ -122,9 +122,10 @@ footer a,
   font-weight: 850;
   letter-spacing: -1.35px;
 }
-.brand svg {
+.brand img {
+  flex-shrink: 0;
   margin-right: 10px;
-  width: 42px;
+  width: 2em;
   height: auto;
 }
 .wordmark span {
@@ -812,8 +813,7 @@ dialog h3 {
   .brand {
     font-size: 22px;
   }
-  .brand svg {
-    width: 35px;
+  .brand img {
     margin-right: 6px;
   }
   .status {
@@ -973,9 +973,6 @@ dialog h3 {
   }
   .brand {
     font-size: 21px;
-  }
-  .brand svg {
-    width: 34px;
   }
   .status {
     font-size: 11.5px;
@@ -1157,9 +1154,6 @@ dialog h3 {
   }
   .brand {
     font-size: 19px;
-  }
-  .brand svg {
-    width: 30px;
   }
   .status {
     font-size: 10px;
