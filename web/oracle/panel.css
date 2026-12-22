@@ -377,12 +377,14 @@ body.oracleOpen {
   margin-top: 12px;
 }
 #oraclePanel .sealBall {
+  padding: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
-#oraclePanel #balls button {
+#oraclePanel #balls .luckyBall {
   border: 1px solid #e6bf83;
   font:
     600 clamp(24px, 2.4vw, 36px)/1 Archive,
@@ -406,12 +408,22 @@ body.oracleOpen {
     0 0 0 1.5px #1a1224,
     0 1px 5px #140820a8;
 }
-#oraclePanel #balls button:hover,
-#oraclePanel #balls button.active {
+#oraclePanel .sealBall:hover .luckyBall,
+#oraclePanel .sealBall.active .luckyBall {
   box-shadow:
     0 0 24px #fcd18f4d,
     0 0 0 3px #1a1324,
     0 0 0 4px #fcd18fc0;
+}
+#oraclePanel .sealBall .gapCount svg {
+  width: 13px;
+  height: 13px;
+}
+#oraclePanel .result .ballHint {
+  color: var(--pale);
+  font-size: 13px;
+  margin: 10px 0 0;
+  max-width: none;
 }
 #oraclePanel .gapCount,
 #oraclePanel .ballLegend {
@@ -588,16 +600,37 @@ body.oracleOpen {
   max-width: none;
   margin: 0;
 }
-#oraclePanel dialog {
+#oraclePanel dialog,
+.oracleOpen #dialog {
   background: radial-gradient(ellipse at 70% 20%, #2d203a, #17111f);
   border: 1px solid #cca97889;
   color: var(--ink);
+}
+.oracleOpen #dialog p,
+.oracleOpen #dialog .gapHistory small {
+  color: var(--pale);
+}
+.oracleOpen #dialog .metrics,
+.oracleOpen #close {
+  background: #422e50;
+}
+.oracleOpen #dialog .metrics b,
+.oracleOpen #dialog .gapHistory b {
+  color: #ffda99;
+}
+.oracleOpen #dialog .gapDetail b {
+  color: #28182e;
+}
+.oracleOpen #close:focus-visible {
+  outline-color: #ffdc80;
+}
+#oraclePanel dialog {
   border-radius: 8px;
   width: min(93vw, 835px);
   padding: 0 24px 24px;
   max-height: 85dvh;
 }
-#oraclePanel dialog::backdrop {
+.oracleOpen dialog::backdrop {
   background: #0b0615db;
   backdrop-filter: blur(5px);
 }
@@ -727,7 +760,7 @@ body.oracleOpen {
   #oraclePanel .arrow {
     width: 36px;
   }
-  #oraclePanel #balls button {
+  #oraclePanel #balls .luckyBall {
     font-size: clamp(21px, 6.6vw, 35px);
   }
   #oraclePanel .result {
@@ -769,6 +802,9 @@ body.oracleOpen {
   }
 }
 @media (max-width: 480px) {
+  #oraclePanel .result .ballHint {
+    font-size: 12px;
+  }
   #oraclePanel #views button {
     font-size: 13px;
     padding: 0 12px;

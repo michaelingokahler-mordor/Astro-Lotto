@@ -45,7 +45,7 @@ function labelPosition(c, shape) {
 }
 
 // Unpack the whole gallery locally on first use. Switching seals makes no network requests.
-export function setupOracle(panel, initialArchive) {
+export function setupOracle(panel, showTipNumber, initialArchive) {
   const $ = (id) => panel.querySelector('#' + id);
   const data = JSON.parse(
     strFromU8(inflateSync(Uint8Array.from(atob($('sealData').textContent), (ch) => ch.charCodeAt(0)))),
@@ -92,41 +92,32 @@ export function setupOracle(panel, initialArchive) {
     current,
     focusN = 0,
     copyTimer;
-  const fieldText = (c) =>
-    'Zahl ' +
-    c.number +
-    ', Platz ' +
-    c.rank +
-    ', ' +
-    fmt(c.value, 3) +
-    ' Feldbreiten' +
-    (c.rank <= 6 ? ', im Tipp' : '');
+  const position = (cell) => (cell.value ? `Platz ${cell.rank} im Siegel` : 'Keine Siegelspur');
+  const fieldText = (cell) => `Zahl ${cell.number}, ${position(cell)}${cell.rank <= 6 ? ', im Tipp' : ''}`;
+
   function showValue(n) {
     focusN = n;
     panel.querySelectorAll('[data-n]').forEach((node) => {
-      node.classList.toggle('active', +node.dataset.n === n);
-      node.setAttribute('aria-pressed', String(+node.dataset.n === n));
+      const active = Number(node.dataset.n) === n;
+      node.classList.toggle('active', active);
+      if (node.classList.contains('sealCell')) node.setAttribute('aria-pressed', String(active));
     });
     const cell = result.cells.find((c) => c.number === n);
-    $('caption').innerHTML =
-      view === 'line'
-        ? '<b>' +
-          current.name +
-          '</b> &nbsp;·&nbsp; ' +
-          ($('angle').selectedIndex
-            ? fmt(rotations[$('angle').selectedIndex].angle, 3) + '° im Uhrzeigersinn'
-            : 'Vereinfachtes Siegel')
-        : cell
-          ? '<b>' +
-            cell.number +
-            '</b> &nbsp;·&nbsp; Platz ' +
-            cell.rank +
-            ' &nbsp;·&nbsp; ' +
-            fmt(cell.value, 3) +
-            ' Feldbreiten'
-          : view === 'over'
-            ? 'Wähle ein Feld, um seine Linienlänge zu sehen.'
-            : 'Linienlänge in Feldbreiten &nbsp;·&nbsp; <b>Top 6 in Gold</b>';
+    if (view === 'line') {
+      const rotation = $('angle').selectedIndex;
+      const orientation = rotation
+        ? fmt(rotations[rotation].angle, 3) + '° im Uhrzeigersinn'
+        : 'Vereinfachtes Siegel';
+      $('caption').innerHTML = `<b>${current.name}</b> · ${orientation}`;
+    } else if (cell) {
+      $('caption').innerHTML =
+        `<b>Zahl ${cell.number}</b> · ${position(cell)}${cell.rank <= 6 ? ' · Im Tipp' : ''}`;
+    } else {
+      $('caption').textContent =
+        view === 'over'
+          ? 'Wähle ein Feld, um seinen Platz im Siegel zu sehen.'
+          : 'Unter jeder Zahl steht ihr Platz im Siegel. Die ersten sechs sind gold markiert.';
+    }
   }
   function changeView(state) {
     view = state;
@@ -167,7 +158,7 @@ export function setupOracle(panel, initialArchive) {
             '"><span>' +
             c.number +
             '</span><b>' +
-            fmt(c.value) +
+            (c.value ? '#' + c.rank : '–') +
             '</b></button>',
         )
         .join('') +
@@ -178,7 +169,7 @@ export function setupOracle(panel, initialArchive) {
     $('balls').innerHTML = result.tip
       .map(
         (n) =>
-          `<div class="sealBall"><button type="button" class="luckyBall" data-n="${n}">${n}</button></div>`,
+          `<button type="button" class="sealBall" data-n="${n}" aria-haspopup="dialog"><span class="luckyBall">${n}</span></button>`,
       )
       .join('');
     updateMarkers(archive);
@@ -190,17 +181,16 @@ export function setupOracle(panel, initialArchive) {
   function updateMarkers(next) {
     archive = next;
     $('sealScope').textContent = archive.scope;
-    for (const tile of $('balls').children) {
-      const button = tile.querySelector('button');
+    for (const button of $('balls').children) {
       const n = Number(button.dataset.n);
       const marker = archive.markers.get(n);
-      const detail = fieldText(result.cells.find((c) => c.number === n)) + ' · ' + markerText(marker);
+      const detail = `Zahl ${n} · ${current.name} · ${markerText(marker)}`;
       button.title = detail;
       button.setAttribute('aria-label', detail);
-      tile.classList.toggle('frequent', marker.frequent);
-      tile.style.setProperty('--depth', marker.depth.toFixed(5));
-      tile.querySelector('.gapCount')?.remove();
-      tile.insertAdjacentHTML('beforeend', gapIndicator(marker.gap));
+      button.classList.toggle('frequent', marker.frequent);
+      button.style.setProperty('--depth', marker.depth.toFixed(5));
+      button.querySelector('.gapCount')?.remove();
+      button.insertAdjacentHTML('beforeend', gapIndicator(marker.gap));
     }
   }
   $('spirit').onchange = () => pick(+$('spirit').value);
@@ -208,12 +198,18 @@ export function setupOracle(panel, initialArchive) {
   $('next').onclick = () => pick((current.id % data.length) + 1);
   $('angle').onchange = draw;
   for (const btn of panel.querySelectorAll('[data-state]')) btn.onclick = () => changeView(btn.dataset.state);
-  $('board').onclick = $('balls').onclick = (e) => {
-    const btn = e.target.closest('button[data-n]');
-    if (!btn) return;
-    if (view === 'line') changeView('over');
-    const n = +btn.dataset.n;
+  $('board').onclick = (event) => {
+    const field = event.target.closest('button[data-n]');
+    if (!field) return;
+    const n = Number(field.dataset.n);
     showValue(focusN === n ? 0 : n);
+  };
+  $('balls').onclick = (event) => {
+    const button = event.target.closest('button[data-n]');
+    if (!button) return;
+    const n = Number(button.dataset.n);
+    if (view !== 'line') showValue(n);
+    showTipNumber(n);
   };
   $('original').onclick = () => $('compare').showModal();
   for (const btn of panel.querySelectorAll('.close')) btn.onclick = () => btn.closest('dialog').close();

@@ -208,12 +208,6 @@
 .astroNumber:focus-visible {
   transform: translateY(-2px);
 }
-.astroHint {
-  font-size: 13px;
-  line-height: 1.55;
-  color: #616179;
-  margin: 14px 0 0;
-}
 .starPick {
   --hue: 254;
   --light: 57%;
@@ -228,9 +222,6 @@
   margin-top: -3px;
 }
 @media (max-width: 540px) {
-  .astroHint {
-    font-size: 12px;
-  }
   #signName {
     font-size: 12px;
     padding: 3px 7px;

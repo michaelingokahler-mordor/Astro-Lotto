@@ -60,9 +60,8 @@ function adjustments(title, row) {
   return changes.length ? `<p><strong>${title}</strong> · ${changes.join(' · ')}</p>` : '';
 }
 
-export function setupAstro(notify, showNumber, initialArchive) {
+export function setupAstro(notify, showTipNumber, initialArchive) {
   let archive, current;
-  const details = (n) => showNumber(n, archive.totals);
   const input = el('birthday');
   const example = birthday('15.05.1985');
   const showSign = setupRow(
@@ -71,7 +70,7 @@ export function setupAstro(notify, showNumber, initialArchive) {
     el('copyText'),
     'Sternzeichenreihe',
     notify,
-    details,
+    showTipNumber,
   );
   const showPlanets = setupRow(
     el('planetBalls'),
@@ -79,7 +78,7 @@ export function setupAstro(notify, showNumber, initialArchive) {
     el('planetCopyText'),
     'Planetenreihe',
     notify,
-    details,
+    showTipNumber,
   );
   let personal = false;
 

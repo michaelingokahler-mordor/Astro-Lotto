@@ -316,6 +316,7 @@ function legalPage() {
   return location.hash === '#impressum' || location.hash === '#datenschutz';
 }
 function route() {
+  if (el('dialog').open) el('dialog').close();
   const legal = legalPage();
   const heading = legal ? el(location.hash.slice(1)).querySelector('h1') : null;
   const oracle = location.hash === '#siegelorakel';
@@ -333,7 +334,7 @@ function route() {
   el('archive').hidden = !archive;
   el('astroPanel').hidden = !astro;
   el('oraclePanel').hidden = !oracle;
-  if (oracle) oracleView ??= setupOracle(el('oraclePanel'), tipArchive);
+  if (oracle) oracleView ??= setupOracle(el('oraclePanel'), showTipNumber, tipArchive);
   oracleView?.display();
   el('latestHero').hidden = astro || oracle;
   el('statistics').hidden = archive || astro || oracle;
@@ -343,7 +344,7 @@ function route() {
     else a.removeAttribute('aria-current');
   });
   if (astro && !updateAstro) {
-    updateAstro = setupAstro(notify, showNumber, tipArchive);
+    updateAstro = setupAstro(notify, showTipNumber, tipArchive);
   }
   if (archive) renderArchive();
   else if (location.hash === '#vergleich') {
@@ -359,6 +360,7 @@ function route() {
 function modal(markup) {
   el('detail').innerHTML = markup;
   el('dialog').showModal();
+  el('dialog').scrollTop = 0;
 }
 function explain() {
   modal(`<h2 id="modalHeading">So wird gezählt</h2>
@@ -370,6 +372,10 @@ function explain() {
     <p>Die Häufigkeitsranglisten zeigen jeweils fünf Zahlen. Bei Gleichstand steht die kleinere Zahl zuerst.</p>
     <p>Grundlage ist das <a href="https://www.westlotto.de/service/downloads/downloads.html" target="_blank" rel="noopener noreferrer">Archiv von WestLotto</a> seit Oktober 1955. „Alle Ziehungstage“ umfasst auch frühere Sonntagsziehungen. Die gemeinsame Mittwochsziehung zählt seit Dezember 2000.</p>
     <p>Die Auswertung prüft mittwochs und samstags ab 21 Uhr auf neue Daten und holt verpasste Aktualisierungen beim Öffnen nach.</p>`);
+}
+// Both tip views always use the complete archive, regardless of the statistics filters.
+function showTipNumber(n) {
+  showNumber(n, tipArchive.totals);
 }
 function showNumber(n, archiveStats) {
   const table = archiveStats ?? items;

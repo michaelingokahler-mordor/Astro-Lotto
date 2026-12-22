@@ -51,6 +51,7 @@
         </div>
         <div id="balls" role="group" aria-live="polite" aria-labelledby="whose"></div>
         <!--BALL_LEGEND-->
+        <p class="ballHint">Die Zahl neben der Uhr gibt die Pause in Ziehungen an. Wähle eine Kugel für Häufigkeit, Rang und letzte Treffer.</p>
         <input id="manual" hidden readonly aria-label="Tipp zum Kopieren" />
       </div>
     </section>
@@ -103,10 +104,9 @@
       </p>
       <p>
         <strong>Die Wertung</strong>
-        addiert die Länge aller Linienstücke in jedem Feld. Eine Feldbreite zählt als eine Einheit. Verläuft
-        eine Linie genau auf einer Grenze, zählt für jedes der beiden Felder die halbe Länge. Die sechs
-        höchsten Werte bestimmen den Tipp. Bei Gleichstand auf sechs Nachkommastellen hat die kleinere Zahl
-        Vorrang. Die Anzeige ist gerundet.
+        zeigt, in welchen Feldern das Siegel die längsten Spuren hinterlässt. Das Feld mit der längsten
+        Spur belegt Platz 1. Die ersten sechs Plätze ergeben den Tipp. Bei Gleichstand hat die kleinere
+        Zahl Vorrang. Ein Strich bedeutet, dass durch dieses Feld keine Linie verläuft.
       </p>
       <p>
         <strong>Der Mond</strong>
@@ -121,7 +121,7 @@
         in Ziehungen an. Bei 0 war die Zahl zuletzt dabei. Goldene Ziffern mit Stern markieren die fünf
         häufigsten Hauptzahlen seit 1955. Bei Gleichstand steht die kleinere Zahl zuerst.
         <span id="sealScope"></span>
-        Die Statistikfilter und die Markierungen haben keinen Einfluss auf die Wertung des Siegels.
+        Die Statistikfilter haben hier keinen Einfluss. Ein Klick auf eine Kugel öffnet die Statistik der Zahl für das gesamte Archiv.
       </p>
     </div>
   </details>

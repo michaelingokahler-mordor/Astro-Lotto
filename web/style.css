@@ -1343,6 +1343,30 @@ dialog h3 {
   border: none;
   padding-bottom: 0;
 }
+@media (max-width: 620px), (max-height: 850px) {
+  #dialog {
+    max-height: 92dvh;
+    padding: 21px;
+  }
+  #detail p {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .metrics {
+    margin: 14px 0;
+    padding: 13px 0;
+  }
+  .gapDetail,
+  .gapHistory {
+    margin-bottom: 14px;
+  }
+  .gapHistory {
+    padding: 12px 14px;
+  }
+  .recent {
+    padding: 8px 0;
+  }
+}
 @media (max-width: 620px) {
   #gapControls {
     margin: 0 0 12px;

@@ -1,3 +1,9 @@
+.ballHint {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #616179;
+  margin: 14px 0 0;
+}
 .ballLegend,
 .ballLegend > span,
 .gapCount {
@@ -95,6 +101,9 @@
     0 1px 4px #31174436;
 }
 @media (max-width: 540px) {
+  .ballHint {
+    font-size: 12px;
+  }
   .ballLegend {
     font-size: 12px;
     gap: 7px 12px;
