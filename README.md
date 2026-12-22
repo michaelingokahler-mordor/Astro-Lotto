@@ -6,7 +6,7 @@ Sabnocks LottoRadar zeigt Häufigkeiten, Ziehungspausen und Ergebnisse des deuts
 
 ## GitHub Pages
 
-[Statistik](https://michaelingokahler-mordor.github.io/Astro-Lotto/) · [Ziehungspausen](https://michaelingokahler-mordor.github.io/Astro-Lotto/#vergleich) · [Astro-Tipp](https://michaelingokahler-mordor.github.io/Astro-Lotto/#astro) · [Siegelorakel](https://michaelingokahler-mordor.github.io/Astro-Lotto/#siegelorakel) · [Impressum](https://michaelingokahler-mordor.github.io/Astro-Lotto/#impressum) · [Datenschutz](https://michaelingokahler-mordor.github.io/Astro-Lotto/#datenschutz)
+[Statistik](https://michaelingokahler-mordor.github.io/Astro-Lotto/) · [Ziehungspausen](https://michaelingokahler-mordor.github.io/Astro-Lotto/#vergleich) · [Astro-Tipp](https://michaelingokahler-mordor.github.io/Astro-Lotto/#astro) · [Siegelorakel](https://michaelingokahler-mordor.github.io/Astro-Lotto/#siegelorakel) · [Rangliste der Siegel](https://michaelingokahler-mordor.github.io/Astro-Lotto/#siegelorakel/rangliste) · [Impressum](https://michaelingokahler-mordor.github.io/Astro-Lotto/#impressum) · [Datenschutz](https://michaelingokahler-mordor.github.io/Astro-Lotto/#datenschutz)
 
 Der Quellcode und die fertige Datei `docs/index.html` liegen auf `main`. GitHub Pages veröffentlicht den Inhalt des Branches `gh-pages` aus dessen Stammverzeichnis. Änderungen auf `main` allein ändern die öffentliche Website nicht.
 
@@ -61,6 +61,16 @@ Die Zuordnung ist eine eigene Spielidee. Sie verändert die Gewinnwahrscheinlich
 
 Die [Vektorvorlagen von Grimorium](https://github.com/kvgrimorium/ars-goetia-svg-sigils/tree/1edfedbbb014ec03dc6760cce80d9205c08adcc4) basieren auf der Ausgabe von Mathers und Crowley von 1904 und stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Die kompakten Umrisse für die Vorschau und die vereinfachten Mittellinien stehen in `web/oracle/seals.json`. Für den normalen Build ist kein Import nötig. Zum Reproduzieren der Daten lade die [genau verwendete SVG-Datei](https://raw.githubusercontent.com/kvgrimorium/ars-goetia-svg-sigils/1edfedbbb014ec03dc6760cce80d9205c08adcc4/sprite/goetia-sigils-sprite.svg) herunter und führe `node scripts/import-seals.js /pfad/zur/goetia-sigils-sprite.svg` im Projektordner aus. Das Skript prüft die Quelldatei und erzeugt die Mittellinien auf einem Raster mit 600 × 600 Punkten.
 
+### Rangliste der 72 Siegel
+
+Über „Rangliste“ im Siegelorakel kannst du nach Namen oder Nummer suchen. Ein Klick auf einen Namen öffnet das Siegel in der gewählten Ausrichtung. Standardmäßig zählt jede Ziehung mit mindestens drei richtigen Hauptzahlen einmal. Du kannst auch mindestens vier oder fünf Richtige wählen oder alle richtigen Hauptzahlen addieren. Die Spalten „3er“ bis „6er“ zeigen die genauen Trefferzahlen. Bei Gleichstand teilen sich die Siegel einen Platz. Unter der Tabelle kannst du die Tipps mit fünf oder sechs Richtigen samt Datum nachschlagen.
+
+Ohne Drehung gilt ein fester Tipp für das gesamte Archiv. Für einen direkten Vergleich mit der Mond-Drehung wähle „Mittwoch und Samstag“. Für diese Tage berechnet die App den Mondstand zu den heutigen Ziehungszeiten in Berlin, mittwochs um 18:25 Uhr und samstags um 19:25 Uhr. Die tatsächlichen Uhrzeiten früherer Ziehungen können abweichen. Die Rangliste zeigt einen historischen Rückblick. Die Gewinnchancen für künftige Ziehungen bleiben gleich.
+
+Jede neu geladene Ziehung ergänzt beide Ranglisten automatisch. Die App verwendet dafür das vorhandene Archiv, unabhängig von den Filtern der Zahlenstatistik. Sie braucht dafür keinen weiteren Datenabruf. Beim ersten Öffnen des Orakels werden auch inzwischen geladene Ziehungen berücksichtigt.
+
+Die vorberechneten Treffer stehen in `web/oracle/history.json`. `npm run build` prüft die Siegeldaten und den bisherigen Teil von `draws.csv` und ergänzt neu angehängte Ziehungen in der HTML-Datei. Bei Korrekturen früherer Ziehungen oder Änderungen an Siegelgeometrie, Tippberechnung oder Mond-Drehung erstelle mit `npm run rankings` die gesamte Rangliste neu. Das dauert einige Minuten. Führe anschließend die Tests und den Build aus.
+
 ## Neue Ziehungen
 
 Mittwochs und samstags ab 21 Uhr deutscher Zeit prüft die geöffnete App, ob eine neue Ziehung fehlt. Beim erneuten Öffnen holt sie versäumte Prüfungen nach. Mit dem Pfeilkreis oben rechts startest du einen manuellen Abruf. Unter „Datenschutz“ kannst du die Offline-Speicherung der neuen Ziehungen auf diesem Gerät einschalten und wieder löschen. Ohne diese Option bleiben die nachgeladenen Ergebnisse nur für die aktuelle Sitzung verfügbar. Bei einem Fehler bleiben die vorhandenen Daten sichtbar.
@@ -94,4 +104,4 @@ Die App übernimmt nur lückenlos anschließende Ziehungen mit sechs verschieden
 
 ## Bestandteile
 
-`web/` enthält die Oberfläche, `data.js` die gemeinsame Logik für Import und Statistik, `astro.js` den Ziehungskalender und die Berechnung des Astro-Tipps, `oracle.js` die Geometrie des Siegelorakels, `server.js` den optionalen Server und `build.js` die Erstellung der Einzeldatei. Die Lizenzen für DM Sans, Cormorant Garamond, Lucide, fflate und Astronomy Engine sind in der HTML-Datei enthalten.
+`web/` enthält die Oberfläche, `data.js` die gemeinsame Logik für Import und Statistik, `astro.js` den Ziehungskalender und die Berechnung des Astro-Tipps, `oracle.js` die Geometrie des Siegelorakels, `rankings.js` die Auswertung der Siegeltipps, `server.js` den optionalen Server und `build.js` die Erstellung der Einzeldatei. Die Lizenzen für DM Sans, Cormorant Garamond, Lucide, fflate und Astronomy Engine sind in der HTML-Datei enthalten.

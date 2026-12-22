@@ -1,0 +1,584 @@
+#oraclePanel #rankLink {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+#rankLink svg {
+  width: 16px;
+  height: 16px;
+}
+#oraclePanel #rankLink:hover {
+  text-decoration: underline;
+}
+#oraclePanel #sealRanking {
+  margin: 12px auto 0;
+  border-top: 1px solid var(--line);
+  padding: 32px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.rankHead,
+.rankModes,
+.rankControls,
+.rankLead,
+.rankMeta,
+.rankFoot,
+#rankTip,
+.matched,
+#rankIcon {
+  display: flex;
+  align-items: center;
+}
+.rankHead,
+.rankMeta,
+.rankFoot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+#rankTitle {
+  font:
+    600 clamp(38px, 4.2vw, 56px)/1.07 Archive,
+    serif;
+  letter-spacing: -0.043em;
+  margin: 0;
+  outline: none;
+}
+#rankTitle em {
+  color: var(--gold);
+}
+.rankModes {
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #120d1b;
+}
+#sealRanking .rankModes button {
+  min-height: 40px;
+  color: var(--pale);
+  font-size: 14px;
+  font-weight: 530;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+#sealRanking .rankModes button svg {
+  width: 17px;
+  height: 17px;
+}
+#sealRanking .rankModes [aria-pressed='true'] {
+  background: #47313b;
+  color: #ffe0ad;
+  border-color: #e4b97980;
+}
+#sealRanking #rankIntro {
+  margin: 10px 0 0;
+  max-width: none;
+  font-size: 16px;
+}
+.rankControls {
+  gap: 18px;
+  margin: 22px 0;
+  align-items: end;
+}
+.rankControls label {
+  flex: 1;
+  min-width: 0;
+}
+#sealRanking .rankControls label {
+  letter-spacing: 0.11em;
+}
+#sealRanking .rankControls select,
+#sealRanking #rankQuery {
+  margin-top: 7px;
+  font:
+    500 15px DM,
+    sans-serif;
+  color: var(--ink);
+  height: 44px;
+}
+#sealRanking #rankDays:disabled {
+  color: var(--pale);
+  opacity: 0.85;
+  background-image: none;
+  cursor: default;
+}
+.rankSearch {
+  display: block;
+  position: relative;
+}
+.rankSearch svg {
+  position: absolute;
+  top: 20px;
+  left: 13px;
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+}
+#rankQuery {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid #d5ab7759;
+  background: #211929;
+  padding: 0 12px 0 40px;
+}
+#rankQuery::placeholder {
+  color: #b4a9bf;
+}
+#rankQuery:focus-visible,
+.rankSheet:focus-visible {
+  outline: 2px solid #ffdc80;
+  outline-offset: 3px;
+}
+.rankLead {
+  background:
+    radial-gradient(ellipse at 20% 5%, #52375c80, transparent 70%), linear-gradient(115deg, #2c1e39, #1c1528);
+  border: 1px solid #d6aa686b;
+  border-radius: 12px;
+  padding: 20px 26px;
+  gap: 24px;
+}
+#rankIcon {
+  gap: 9px;
+  color: #ffd89c;
+}
+#rankIcon:empty {
+  display: none;
+}
+#rankIcon svg {
+  width: 90px;
+  height: 90px;
+  filter: drop-shadow(0 0 7px #ffca7e42);
+}
+#rankIcon svg:not(:only-child) {
+  width: 62px;
+  height: 62px;
+}
+.rankWinner {
+  flex: 1;
+  min-width: 0;
+}
+.rankKicker {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 650;
+}
+#rankNames {
+  font:
+    600 clamp(27px, 3vw, 39px)/1.1 Archive,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 3px 0 9px;
+  overflow-wrap: anywhere;
+}
+#rankTip,
+.matched {
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--pale);
+  font-size: 14px;
+}
+#rankTip b,
+.matched b,
+.matched s {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  width: 30px;
+  font:
+    600 14px DM,
+    sans-serif;
+  border-radius: 50%;
+  color: #fff6e4;
+  border: 1px solid #f6c788bf;
+  background: radial-gradient(circle at 30% 20%, #8556b6, #3d1d60 70%);
+}
+#rankScore {
+  font-size: 14px;
+  text-align: right;
+  color: var(--pale);
+}
+#rankScore strong {
+  display: block;
+  font:
+    600 43px/1.2 Archive,
+    serif;
+  letter-spacing: -0.025em;
+  color: #ffda99;
+  font-variant-numeric: lining-nums;
+}
+#rankScore span {
+  font:
+    500 17px DM,
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.rankMeta,
+.rankFoot {
+  font-size: 13px;
+  color: var(--pale);
+  margin: 14px 0;
+  line-height: 1.45;
+}
+#sealRanking #rankCurrent {
+  color: #ffda99;
+  font-size: 14px;
+  min-height: 26px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #e4b97987;
+}
+#sealRanking #rankCurrent:hover {
+  text-decoration-color: var(--gold);
+}
+#sealRanking #rankRotation,
+#sealRanking #rankEmpty {
+  color: var(--pale);
+  max-width: none;
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+#sealRanking #rankEmpty {
+  padding: 14px 16px;
+  margin: 0;
+}
+.rankSheet {
+  max-height: min(60vh, 528px);
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  scrollbar-color: #866783 #211929;
+  scroll-padding-top: 50px;
+}
+.rankSheet table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: right;
+}
+.rankSheet th,
+.rankSheet td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #dfb87921;
+  font-weight: 500;
+}
+.rankSheet thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #34243e;
+  color: #e4d7e8;
+  font-size: 13px;
+  height: 44px;
+  font-weight: 600;
+}
+.rankSheet th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  z-index: 1;
+  padding-inline: 0 18px;
+}
+.rankSheet thead th:first-child {
+  z-index: 3;
+}
+.rankSheet thead th span,
+.rankSheet .place {
+  display: inline-block;
+  width: 64px;
+  text-align: center;
+  margin-right: 8px;
+}
+.rankSheet tbody tr {
+  --row: #191421;
+}
+.rankSheet tbody tr:nth-child(even) {
+  --row: #21192c;
+}
+.rankSheet tbody tr:hover {
+  --row: #32253f;
+}
+.rankSheet tbody .selectedSeal:nth-child(n) {
+  --row: #412f3a;
+}
+.rankSheet .selectedSeal th {
+  box-shadow: inset 3px 0 var(--gold);
+}
+.rankSheet tbody th,
+.rankSheet tbody td {
+  background: var(--row);
+  color: #e2dce9;
+}
+.rankSheet tbody th {
+  padding-block: 0;
+}
+#sealRanking #rankRows button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  min-height: 58px;
+  padding: 4px 0;
+  gap: 0;
+  color: var(--ink);
+}
+#sealRanking #rankRows button:focus-visible {
+  outline-offset: -2px;
+}
+#sealRanking #rankRows button:hover .rankName {
+  color: #ffda99;
+}
+#rankRows .place {
+  font-weight: 550;
+  color: #d5c7e1;
+}
+#rankRows tr:first-child .place {
+  color: #ffda99;
+}
+#sealRanking #rankRows button svg {
+  width: 31px;
+  height: 31px;
+  color: var(--gold);
+  margin-right: 14px;
+}
+#rankRows .rankName {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+#rankRows .rankName span,
+.hitScore span {
+  display: block;
+  font-size: 12px;
+  color: #cabed4;
+  font-weight: 450;
+  margin-top: 3px;
+}
+#rankRows .hitScore {
+  font-weight: 650;
+  color: #ffda99;
+  font-size: 16px;
+  line-height: 1.2;
+}
+#rankRows .fixedTip {
+  font-size: 13px;
+  color: #f2d8af;
+}
+.rankMore {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.rankMore summary {
+  color: var(--gold);
+}
+#sealRanking .rankMore p {
+  max-width: 84ch;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+#rankRare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(272px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 15px;
+  color: var(--pale);
+  font-size: 14px;
+}
+#rankRare > div {
+  border: 1px solid var(--line);
+  background: #211929;
+  border-radius: 8px;
+  padding: 14px;
+}
+#rankRare strong {
+  display: block;
+  font-size: 15px;
+}
+.matched {
+  margin-top: 8px;
+}
+.matched s {
+  background: none;
+  border-color: var(--line);
+  color: var(--pale);
+}
+@media (max-width: 970px) {
+  .rankControls {
+    gap: 12px;
+  }
+  #sealRanking .rankControls select {
+    font-size: 14px;
+    padding-right: 24px;
+    background-position: right 6px center;
+  }
+  .rankSheet th,
+  .rankSheet td {
+    padding-inline: 10px;
+  }
+  .rankLead {
+    padding: 18px;
+    gap: 14px;
+  }
+}
+@media (max-width: 850px) {
+  #oraclePanel #sealRanking {
+    width: min(100%, 560px);
+    padding-top: 22px;
+  }
+  .rankHead {
+    gap: 17px;
+  }
+  .rankModes {
+    width: 100%;
+  }
+  #sealRanking .rankModes button {
+    flex: 1;
+    padding: 0 4px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .rankControls {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  #sealRanking .rankControls label {
+    flex: 1 1 220px;
+  }
+  #sealRanking #rankIntro {
+    font-size: 14px;
+  }
+  #sealRanking .rankControls select,
+  #sealRanking #rankQuery {
+    font-size: 16px;
+  }
+  .rankLead {
+    flex-wrap: wrap;
+  }
+  #rankScore {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    font-size: 13px;
+  }
+  #rankScore strong {
+    font-size: 30px;
+  }
+  #rankScore span {
+    font-size: 15px;
+  }
+  #rankIcon {
+    flex-wrap: wrap;
+    max-width: 70px;
+  }
+  #rankIcon svg {
+    width: 70px;
+    height: 70px;
+  }
+  #rankIcon svg:not(:only-child) {
+    height: 42px;
+    width: 56px;
+  }
+  .rankMeta,
+  .rankFoot {
+    margin: 12px 0;
+  }
+  .rankSheet th,
+  .rankSheet td {
+    padding-inline: 8px;
+  }
+  #sealRanking #rankRows button svg {
+    display: none;
+  }
+  .rankSheet thead th span,
+  .rankSheet .place {
+    width: 45px;
+    margin-right: 4px;
+  }
+  .rankSheet th:first-child {
+    padding-right: 10px;
+  }
+  #rankRows .rankName,
+  #sealRanking #rankCurrent {
+    font-size: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .rankLead {
+    padding: 14px;
+    gap: 12px;
+  }
+  #rankTitle {
+    font-size: clamp(31px, 9vw, 38px);
+  }
+  #rankTip {
+    gap: 4px;
+    font-size: 13px;
+  }
+  #rankTip b {
+    height: 27px;
+    width: 27px;
+    font-size: 13px;
+  }
+  #rankIcon {
+    max-width: 56px;
+  }
+  #rankIcon svg {
+    width: 56px;
+    height: 56px;
+  }
+  #sealRanking .rankControls label {
+    flex-basis: 100%;
+  }
+  .rankSheet table,
+  .rankSheet thead th {
+    font-size: 12px;
+  }
+  .rankSheet th,
+  .rankSheet td {
+    padding-inline: 7px;
+  }
+  #rankRows .rankName {
+    font-size: 13px;
+  }
+  #oraclePanel #rankLink {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  #sealRanking .rankModes button {
+    font-size: 12px;
+  }
+  #sealRanking .rankModes button svg {
+    display: none;
+  }
+  #oraclePanel #rankLink {
+    gap: 4px;
+    font-size: 12px;
+  }
+  #rankLink svg:last-child {
+    display: none;
+  }
+  #rankIcon svg {
+    width: 45px;
+    height: 45px;
+  }
+  #rankIcon {
+    max-width: 45px;
+  }
+}

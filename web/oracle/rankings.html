@@ -1,0 +1,76 @@
+<section id="sealRanking" aria-labelledby="rankTitle">
+  <script type="application/json" id="rankHistory">RANK_HISTORY</script>
+  <div class="rankHead">
+    <h2 tabindex="-1" id="rankTitle">Rangliste der <em>72 Siegel</em></h2>
+    <div class="rankModes" role="group" aria-label="Ausrichtung in der Rangliste">
+      <button type="button" id="rankOriginal" aria-pressed="true"><i data-icon="sun"></i>Ohne Drehung</button>
+      <button type="button" id="rankMoon" aria-pressed="false"><i data-icon="moon"></i>Mit Mond-Drehung</button>
+    </div>
+  </div>
+  <p id="rankIntro">Wie oft hätte jedes Siegel mindestens drei Richtige erzielt?</p>
+  <div class="rankControls">
+    <label>Ziehungstage
+      <select id="rankDays">
+        <option value="all">Alle Ziehungstage</option>
+        <option value="weekly">Mittwoch und Samstag</option>
+      </select>
+    </label>
+    <label>Wertung
+      <select id="rankMetric">
+        <option value="3">Mindestens 3 Richtige</option>
+        <option value="4">Mindestens 4 Richtige</option>
+        <option value="5">Mindestens 5 Richtige</option>
+        <option value="total">Richtige insgesamt</option>
+      </select>
+    </label>
+    <label>Siegel suchen
+      <span class="rankSearch"><i data-icon="search"></i><input id="rankQuery" type="search" autocomplete="off" placeholder="Name oder Nummer"></span>
+    </label>
+  </div>
+  <div class="rankLead" aria-live="polite" aria-atomic="true">
+    <div id="rankIcon" aria-hidden="true"></div>
+    <div class="rankWinner">
+      <div class="rankKicker" id="rankPlace"></div>
+      <h3 id="rankNames"></h3>
+      <div id="rankTip"></div>
+    </div>
+    <div id="rankScore"></div>
+  </div>
+  <div class="rankMeta">
+    <span id="rankScope" role="status"></span>
+    <button type="button" id="rankCurrent" class="sub" title="Ausgewähltes Siegel in der Rangliste zeigen"></button>
+  </div>
+  <p id="rankRotation" hidden>Für die Mond-Drehung verwenden wir die heutigen Ziehungszeiten in Berlin, mittwochs um 18:25 Uhr und samstags um 19:25 Uhr.</p>
+  <div class="rankSheet" id="rankSheet" role="region" aria-label="Rangliste durchsuchen" tabindex="0">
+    <table aria-labelledby="rankTitle">
+      <thead>
+        <tr>
+          <th scope="col"><span>Platz</span>Siegel</th>
+          <th scope="col" id="rankColumn">3+ Richtige</th>
+          <th scope="col">3er</th>
+          <th scope="col">4er</th>
+          <th scope="col">5er</th>
+          <th scope="col">6er</th>
+          <th scope="col" id="rankTotal">Richtige gesamt</th>
+          <th scope="col" id="rankFixed">Fester Tipp</th>
+        </tr>
+      </thead>
+      <tbody id="rankRows"></tbody>
+    </table>
+    <p id="rankEmpty" hidden>Kein Siegel gefunden. Versuche einen anderen Namen oder eine Nummer von 1 bis 72.</p>
+  </div>
+  <div class="rankFoot">
+    <span id="rankCount" role="status"></span>
+    <span>Wähle einen Namen, um das Siegel im Orakel zu öffnen.</span>
+  </div>
+  <details class="rankMore">
+    <summary>Fünf oder sechs Richtige <span id="rankRareCount"></span></summary>
+    <div id="rankRare"></div>
+  </details>
+  <details class="rankMore">
+    <summary>Wie wird die Rangliste berechnet?</summary>
+    <p>Jedes Siegel erhält einen Tipp pro Ziehung. Wir vergleichen die sechs Hauptzahlen ohne Zusatz- oder Superzahl. „3+ Richtige“ zählt alle Ziehungen mit mindestens drei Treffern. „3er“ bis „6er“ zählen genau diese Trefferzahl. „Richtige insgesamt“ addiert alle Treffer, auch einzelne Richtige und Zweier. Siegel mit gleichem Ergebnis teilen sich einen Platz.</p>
+    <p>Ohne Drehung bleibt der Tipp eines Siegels immer gleich. Für einen direkten Vergleich mit der Mond-Drehung wähle „Mittwoch und Samstag“. Für diese beiden Tage verwenden wir die heutigen Ziehungszeiten in Berlin. Historische Uhrzeiten können abweichen. Andere Ziehungstage bleiben bei der Mond-Drehung unberücksichtigt.</p>
+    <p>Mit jeder neu geladenen Ziehung aktualisieren sich beide Ranglisten. Die Suche und die Filter der Zahlenstatistik verändern die Platzierungen nicht. Vergangene Treffer erhöhen die Gewinnchancen nicht.</p>
+  </details>
+</section>

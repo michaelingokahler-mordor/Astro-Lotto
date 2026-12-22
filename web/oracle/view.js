@@ -1,5 +1,7 @@
 import { inflateSync, strFromU8 } from 'fflate';
-import { upcoming, moonAt } from '../../astro.js';
+import { upcoming } from '../../astro.js';
+import { moonAngle } from '../../rankings.js';
+import { setupRanking } from './rankings.js';
 import { oracle, fit } from '../../oracle.js';
 import { markerText, gapIndicator } from '../tip-balls.js';
 
@@ -92,6 +94,14 @@ export function setupOracle(panel, showTipNumber, initialArchive) {
     current,
     focusN = 0,
     copyTimer;
+  const ranking = setupRanking($, data, (id, moon) => {
+    $('angle').selectedIndex = moon ? Math.max(1, $('angle').selectedIndex) : 0;
+    pick(id);
+    changeView('over');
+    if (location.hash !== '#siegelorakel') location.hash = '#siegelorakel';
+    $('spirit').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  });
   const position = (cell) => (cell.value ? `Platz ${cell.rank} im Siegel` : 'Keine Siegelspur');
   const fieldText = (cell) => `Zahl ${cell.number}, ${position(cell)}${cell.rank <= 6 ? ', im Tipp' : ''}`;
 
@@ -172,6 +182,7 @@ export function setupOracle(panel, showTipNumber, initialArchive) {
           `<button type="button" class="sealBall" data-n="${n}" aria-haspopup="dialog"><span class="luckyBall">${n}</span></button>`,
       )
       .join('');
+    ranking.select(item.id, a > 0);
     updateMarkers(archive);
     $('manual').hidden = true;
     $('copytxt').textContent = 'Kopieren';
@@ -180,6 +191,7 @@ export function setupOracle(panel, showTipNumber, initialArchive) {
   // Keep the selected cell, keyboard focus and the seal's geometry intact on archive updates.
   function updateMarkers(next) {
     archive = next;
+    ranking.update(next.draws);
     $('sealScope').textContent = archive.scope;
     for (const button of $('balls').children) {
       const n = Number(button.dataset.n);
@@ -281,7 +293,7 @@ export function setupOracle(panel, showTipNumber, initialArchive) {
         ...schedule.map((d) => ({
           date: d.date,
           label: 'Mond · ' + drawingDate.format(d.time) + ' · ' + d.localTime + ' Uhr',
-          angle: +moonAt(d.time).toFixed(3),
+          angle: moonAngle(d.time),
         })),
       ];
       $('angle').replaceChildren(...rotations.map((v) => new Option(v.label, v.date)));

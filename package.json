@@ -4,6 +4,7 @@
   "description": "Statistik der deutschen LOTTO 6aus49-Ziehungen",
   "scripts": {
     "test": "node --test",
+    "rankings": "node scripts/ranking-history.js",
     "build": "node build.js",
     "start": "node --use-env-proxy --use-system-ca server.js"
   },

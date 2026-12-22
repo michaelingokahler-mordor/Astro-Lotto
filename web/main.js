@@ -165,6 +165,7 @@ function showDraws() {
   // Both tips compare all 49 numbers across the entire archive, even with dashboard filters active.
   const totals = selected.length === draws.length ? items : stats(draws);
   tipArchive = {
+    draws,
     totals,
     markers: ballMarkers(totals),
     scope: `Die Markierungen beziehen sich auf alle ${num(draws.length)} Ziehungen bis zum ${fmt(last.date)}.`,
@@ -319,8 +320,9 @@ function route() {
   if (el('dialog').open) el('dialog').close();
   const legal = legalPage();
   const heading = legal ? el(location.hash.slice(1)).querySelector('h1') : null;
-  const oracle = location.hash === '#siegelorakel';
-  const pageName = heading?.textContent ?? (oracle ? 'Siegelorakel' : '');
+  const ranking = location.hash === '#siegelorakel/rangliste';
+  const oracle = ranking || location.hash === '#siegelorakel';
+  const pageName = heading?.textContent ?? (ranking ? 'Rangliste der Siegel' : oracle ? 'Siegelorakel' : '');
   document.title = pageName ? pageName + ' – Sabnocks LottoRadar' : appTitle;
   document.body.classList.toggle('oracleOpen', oracle);
   document.querySelector('meta[name="theme-color"]').content = oracle ? '#15121e' : '#5834d9';
@@ -339,7 +341,7 @@ function route() {
   el('latestHero').hidden = astro || oracle;
   el('statistics').hidden = archive || astro || oracle;
   document.querySelectorAll('nav a').forEach((a) => {
-    if (!legal && a.hash === (archive || astro || oracle ? location.hash : '#statistik'))
+    if (!legal && a.hash === (oracle ? '#siegelorakel' : archive || astro ? location.hash : '#statistik'))
       a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
@@ -354,7 +356,10 @@ function route() {
     if (metric === 'gapDelta') metric = 'gap';
     switchView('gap');
   } else if (location.hash === '#liste' && view !== 'table') switchView('table');
-  window.scrollTo(0, 0);
+  if (ranking) {
+    el('rankTitle').focus({ preventScroll: true });
+    el('sealRanking').scrollIntoView();
+  } else window.scrollTo(0, 0);
   if (!legal) check();
 }
 function modal(markup) {
