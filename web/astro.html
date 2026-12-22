@@ -1,0 +1,62 @@
+<section id="astroPanel" hidden>
+  <div class="hero cosmos">
+    <!--SKY-->
+    <div class="hero-text">
+      <div class="astroEyebrow"><i data-icon="sparkles"></i> LOTTO 6aus49</div>
+      <h1>Dein Astro-Tipp</h1>
+      <p>Dein Geburtsdatum, die Planetenstände und die Ziehungspausen ergeben sechs Zahlen.</p>
+    </div>
+  </div>
+  <div class="astroLayout">
+    <form class="card birthForm" id="birthForm" autocomplete="off" novalidate>
+      <h2>Deine Angaben</h2>
+      <label for="birthday">Geburtsdatum</label>
+      <input id="birthday" type="text" inputmode="numeric" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="birthError birthPrivacy" spellcheck="false" maxlength="10" required>
+      <p id="birthError" role="alert" hidden>Bitte gib ein gültiges Geburtsdatum ein, zum Beispiel 15.05.1985.</p>
+      <label for="targetDate">Ziehung</label>
+      <div class="picker"><i data-icon="calendar-days"></i><select id="targetDate"></select><i data-icon="chevron-down"></i></div>
+      <button id="generate" type="submit"><i data-icon="sparkles"></i>Tipp berechnen</button>
+      <button id="clearBirth" type="button" hidden><i data-icon="rotate-ccw"></i>Zurücksetzen</button>
+      <p class="privacy" id="birthPrivacy"><i data-icon="shield-check"></i><span>Dein Geburtsdatum bleibt in diesem Tab. Es wird weder versendet noch dauerhaft gespeichert. <a href="#datenschutz">Datenschutz</a></span></p>
+    </form>
+    <div class="card astroResult">
+      <div class="astroTop">
+        <div aria-live="polite">
+          <h2 id="tipTitle"></h2>
+          <p id="tipDate"></p>
+        </div>
+        <button id="copyTip" class="outline" aria-label="Sechs Zahlen kopieren" title="Sechs Zahlen kopieren"><i data-icon="copy"></i></button>
+      </div>
+      <div id="tipBalls" aria-live="polite"></div>
+      <input type="text" readonly hidden id="copyText" aria-label="Zahlen zum Kopieren">
+      <p id="tipNote"></p>
+      <h3>Woher kommen die Zahlen?</h3>
+      <div class="sourceRow starPick">
+        <div><h4><i data-icon="star"></i><span id="signName"></span></h4><p id="signStory"></p></div>
+        <div id="signBalls"></div>
+      </div>
+      <div class="sourceRow ownPick">
+        <div><h4><i data-icon="hash"></i>Quersumme</h4><p id="sumStory"></p></div>
+        <div id="sumBalls"></div>
+      </div>
+      <div class="sourceRow planetPick">
+        <div><h4><i data-icon="orbit"></i>Mond und Planeten</h4><p id="planetStory"></p></div>
+        <div id="planetBalls"></div>
+      </div>
+      <div class="sourceRow pausePick">
+        <div><h4><i data-icon="history"></i>Ziehungspausen</h4><p id="pauseStory"></p></div>
+        <div id="pauseBalls"></div>
+      </div>
+      <details id="astroExplanation">
+        <summary>Rechenweg und Quellen</summary>
+        <p>Diese Spielregel kombiniert vier Quellen. Jede Zahl kommt nur einmal vor. Bei Doppelungen nehmen wir die nächste freie Zahl, nach 49 geht es bei 1 weiter.</p>
+        <p>Die Kalendertabelle von <a id="astroSource" target="_blank" rel="noopener noreferrer">ZodiacSign.com</a> liefert die Zahlen zum Sternzeichen. An Übergangstagen kann das tatsächliche Sonnenzeichen abweichen. Wir zählen in der Tabelle vom ersten Eintrag bis zum Geburtstag im Monat und beginnen am Ende wieder vorn.</p>
+        <p>Für die Quersumme addieren wir alle Ziffern des Geburtsdatums. <span id="sumRule"></span></p>
+        <p><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> berechnet die Positionen zum <a href="https://www.lotto.de/lotto-6aus49/lotto-ziehung" target="_blank" rel="noopener noreferrer">Ziehungsbeginn</a> in deutscher Zeit. Die ekliptischen Längen sind von der Erde aus gemessen. <span id="skyRule"></span></p>
+        <p>Wir teilen den Kreis ab dem Mond in 49 gleich große Abschnitte. Der erste beginnt bei 0°. Die Abschnitte von Venus und Jupiter ergeben zwei Zahlen. <span id="sectorRule"></span></p>
+        <p>Für die letzten beiden Zahlen gehen wir die <a id="astroRanking" href="#vergleich">Rangliste der Ziehungspausen</a> für alle Ziehungstage durch. Wir nehmen die beiden noch freien Zahlen mit der größten positiven Abweichung vom eigenen Durchschnitt. Wenn es zu wenige gibt, ergänzen wir nach Länge der aktuellen Pause.</p>
+        <p>Die Kombination ist eine Spielidee. Die Gewinnchancen bleiben gleich.</p>
+      </details>
+    </div>
+  </div>
+</section>

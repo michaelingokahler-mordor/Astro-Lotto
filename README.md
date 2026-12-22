@@ -1,0 +1,81 @@
+# LottoRadar
+
+LottoRadar zeigt Häufigkeiten, Ziehungspausen und Ergebnisse des deutschen LOTTO 6aus49 seit 1955. Der Astro-Tipp kombiniert zwei Zahlen aus der Pausenstatistik mit vier persönlichen und astronomischen Zahlen.
+
+**Glücksspiel kann süchtig machen.** Spielteilnahme ab 18 Jahren. Das Bundesinstitut für Öffentliche Gesundheit bietet [kostenlose und anonyme Beratung](https://www.check-dein-spiel.de/hilfe-fuer-spieler/telefon-beratung/) unter 0800 1 37 27 00. Über LottoRadar kannst du keine Spielscheine abgeben.
+
+## Auf GitHub Pages veröffentlichen
+
+1. Entpacke das Projekt und übernimm den Inhalt ins Hauptverzeichnis deines Repositorys. Die fertige Seite liegt unter `docs/index.html`.
+2. Öffne im Repository **Settings → Pages**. Wähle unter **Build and deployment** als Quelle **Deploy from a branch**.
+3. Wähle den Branch mit dem Projekt, zum Beispiel `main`, und den Ordner **/docs**. Klicke auf **Save**.
+4. Öffne nach der Bereitstellung den Link unter **Settings → Pages**. Mit `#astro` am Ende der Adresse gelangst du direkt zum Astro-Tipp.
+
+Die fertige HTML-Datei läuft auch in einem Unterverzeichnis. Für GitHub Pages sind weder Node.js noch API-Schlüssel erforderlich. Das Archiv aktualisiert sich bei den Besuchern im Browser. Bei geschlossener Seite läuft auf GitHub Pages kein Hintergrundprozess.
+
+Wenn du den Code änderst, führe mit Node.js ab 24.5 im Projektordner `npm ci`, `npm test` und `npm run build` aus. Übernimm die neu erzeugte `docs/index.html` zusammen mit den geänderten Quelldateien ins Repository.
+
+## Direkt verwenden
+
+Öffne `docs/index.html` in einem aktuellen Browser, zum Beispiel Chrome, Firefox oder Safari. Die Datei enthält die App, das geprüfte Archiv, die Grafiken und die Schrift. Du kannst sie auch einzeln auf einen Webserver kopieren. Für die Anzeige des mitgelieferten Stands brauchst du keine Internetverbindung.
+
+- Wähle den Zeitraum und bei Bedarf Mittwoch oder Samstag. Der Zeitraum endet mit der jüngsten gespeicherten Ziehung, auch wenn du anschließend nach Wochentag filterst.
+- Klicke im Raster oder in der Rangliste auf eine Zahl. Die Detailansicht zeigt Häufigkeit, Anteil, Rang und bis zu vier letzte Treffer innerhalb der Auswahl.
+- Unter „Ziehungspausen“ kannst du zwischen der aktuellen, der durchschnittlichen und der längsten Pause wechseln. Je dunkler das Feld, desto länger die Pause. Alle drei Werte beziehen sich auf das gesamte Archiv für den gewählten Wochentag. Der Zeitraum grenzt die Häufigkeiten ein.
+- „Ziehungspausen“ → „Über Ø“ zeigt alle Zahlen, die länger als im Schnitt fehlen. Die Differenz ist die aktuelle Pause abzüglich des eigenen Durchschnitts der Zahl. Sie wird erst für die Anzeige auf zwei Nachkommastellen gerundet. In dieser Ansicht enthält der CSV-Export nur diese Rangliste. Die Wahrscheinlichkeit der nächsten Ziehung ändert sich dadurch nicht.
+- Die aktuelle Pause zählt die Ziehungen seit dem letzten Treffer. Für den Durchschnitt zählen alle abgeschlossenen Pausen zwischen zwei Treffern. Bei zwei Treffern direkt hintereinander beträgt die Pause 0. Bei weniger als zwei Treffern erscheint ein Strich.
+- Der Rekord ist die längste beobachtete Folge von Ziehungen ohne die Zahl. Dabei zählen auch die Zeit vor ihrem ersten Treffer und die laufende Pause. Ein Klick auf eine Zahl zeigt das Datum der ersten und letzten Ziehung ohne Treffer in dieser Folge. Bei gleich langen Rekordpausen erscheint die jüngste.
+- Unter „Liste“ kannst du alle Pausen nebeneinander vergleichen und nach jeder Kennzahl sortieren. Das Download-Symbol exportiert alle 49 Zahlen samt Häufigkeiten, Pausen und Rekorddaten als CSV.
+- Unter „Ziehungen“ kannst du ein Jahr auswählen und dessen Ziehungen als CSV speichern.
+
+## Astro-Tipp
+
+Öffne „Astro-Tipp“, gib dein Geburtsdatum als `TT.MM.JJJJ` oder mit acht Ziffern ein und wähle einen der beiden nächsten Termine. Mit „Tipp berechnen“ ersetzt du das gekennzeichnete Beispiel. Die sechs Zahlen sind sortiert und lassen sich kopieren. Die Farben zeigen, aus welcher der vier Quellen die jeweilige Zahl stammt.
+
+Die Kombination ist eine eigene Spielidee. Die Himmelspositionen werden astronomisch berechnet. Die Zuordnung zu Lottozahlen ist frei gewählt.
+
+1. **Sternzeichen** – Die Kalendertabelle und Zahlenreihen stammen aus den zwölf Sternzeichenprofilen von [ZodiacSign.com](https://www.zodiacsign.com/zodiac-signs/taurus/). Die App verlinkt das jeweilige Profil. Sie zählt die Einträge bis zum Tag der Geburt im Monat durch und fängt nach dem letzten Eintrag wieder vorn an. Bei einem Geburtstag am 15. Mai ergibt der 15. Schritt durch die Stier-Reihe 2, 6, 9, 12, 24 die Zahl 24. Die festen Datumsgrenzen können an Übergangstagen vom tatsächlichen Sonnenzeichen abweichen.
+2. **Geburtsdatum** – Die Quersumme aller acht Ziffern liefert eine Zahl. Für den 15.05.1985 ergibt sich 34.
+3. **Mond und Planeten** – [Astronomy Engine](https://github.com/cosinekitty/astronomy) berechnet die geozentrischen ekliptischen Längen von Mond, Venus und Jupiter zum [regulären Ziehungsbeginn](https://www.lotto.de/lotto-6aus49/lotto-ziehung). Dieser ist mittwochs um 18:25 Uhr und samstags um 19:25 Uhr in der Zeitzone Europe/Berlin. Ab dem Mond teilt die App den Kreis in Richtung zunehmender Länge in 49 gleich große Abschnitte. Der Abschnitt der Venus und der des Jupiter liefern je eine Zahl.
+4. **Ziehungspausen** – Die beiden noch freien Zahlen mit der größten positiven Differenz zwischen laufender und durchschnittlicher Pause ergänzen den Tipp. Hierfür zählen alle verfügbaren Ziehungen vor dem gewählten Termin, unabhängig von den Filtern der Statistik. Fehlen geeignete Zahlen, zählen die längsten aktuellen Pausen.
+
+Fällt eine der ersten vier Zahlen doppelt an, rückt sie zur nächsten freien Zahl vor. Nach 49 geht es mit 1 weiter. Die Ansicht zeigt die Berechnung unter „Rechenweg und Quellen“. Der Tipp wird beim Wechsel des Ziehungstermins und bei neuen Ergebnissen neu berechnet. Die App berücksichtigt den regulären Wochenplan und die deutsche Sommerzeit. Für abweichende Sondertermine müsste der Kalender angepasst werden.
+
+**Datenschutz** – Die App berechnet den Tipp im Browser. Sie überträgt das Geburtsdatum weder an den Webserver noch an einen Astrologiedienst und schreibt es nicht in die URL oder den Browserspeicher. „Zurücksetzen“ löscht die Eingabe und stellt das Beispiel wieder her. Beim Kopieren gelangen ausschließlich die sechs Zahlen in die Zwischenablage. Externe Quellen werden beim Anklicken als Links geöffnet. Die Aktualisierung der Ziehungsdaten läuft unabhängig vom Tipp.
+
+Impressum und Datenschutz sind unter `#impressum` und `#datenschutz` erreichbar, auch wenn JavaScript deaktiviert ist. Die Angaben beziehen sich auf das Angebot von Sabnock Works bei GitHub Pages. Sie stehen in `web/legal.html` und müssen bei einem Betreiber- oder Hostingwechsel angepasst werden.
+
+## Neue Ziehungen
+
+Mittwochs und samstags ab 21 Uhr deutscher Zeit prüft die geöffnete App, ob eine neue Ziehung fehlt. Beim erneuten Öffnen holt sie versäumte Prüfungen nach. Mit dem Pfeilkreis oben rechts startest du einen manuellen Abruf. Unter „Datenschutz“ kannst du die Offline-Speicherung der neuen Ziehungen auf diesem Gerät einschalten und wieder löschen. Ohne diese Option bleiben die nachgeladenen Ergebnisse nur für die aktuelle Sitzung verfügbar. Bei einem Fehler bleiben die vorhandenen Daten sichtbar.
+
+## Optionaler Serverbetrieb
+
+Für automatische Aktualisierungen auch bei geschlossenem Browser kannst du den mitgelieferten Node.js-Server laufen lassen. Er benötigt Node.js ab 24.5, Internetzugang und Schreibzugriff auf das Projektverzeichnis. Führe dort die folgenden Befehle aus.
+
+```sh
+npm ci
+npm test
+npm run build
+npm start
+```
+
+Der Server lauscht auf Port 3000 an allen Netzwerkschnittstellen. Lokal erreichst du die App unter http://localhost:3000/. Mit der Umgebungsvariable `PORT` kannst du den Port ändern.
+
+Der Server prüft beim Start und alle 15 Minuten, ob eine Ziehung aussteht. Solange eine Ziehung fehlt, versucht er den Download höchstens einmal pro Stunde. Manuelle Anfragen fasst er für eine Minute zusammen. Bei einer erfolgreichen Ergänzung ersetzt er `draws.csv` atomar. Die Webseite erhält bei jedem Aufruf das gespeicherte Archiv. Falls der Server WestLotto nicht erreicht, versucht der Browser selbst den Abruf. In diesem Fall liegen die neuen Zahlen nur im jeweiligen Browser. Mit `npm run build` lässt sich jederzeit eine neue portable Datei aus dem aktuellen Serverarchiv erstellen.
+
+## Daten und Berechnung
+
+Die Daten stammen aus den [Gewinnzahlen-Downloads von WestLotto](https://www.westlotto.de/service/downloads/downloads.html). Grundlage für den Startbestand sind die historische [Excel-Datei](https://www.westlotto.de/westlotto-medien/zahlen-fakten/gewinnzahlendownload/lotto6aus49.zip) bis einschließlich 01.01.2022 und der aktuelle CSV-Download ab 05.01.2022. Die Adresse der öffentlichen CSV-Schnittstelle steht in `data.js`. Ändert WestLotto das Format oder den angebotenen Jahresbereich, muss die Schnittstelle gegebenenfalls angepasst werden.
+
+`draws.csv` enthält pro Zeile das Datum im Format JJJJ-MM-TT, die sechs aufsteigend sortierten Hauptzahlen und ab 07.12.1991 die Superzahl. Das Programm zählt ausschließlich die Hauptzahlen. Der Prozentwert ist die Zahl der Treffer geteilt durch die Zahl der ausgewählten Ziehungen. Die 49 Werte summieren sich vor dem Runden auf 600 Prozent, weil jede Ziehung sechs Zahlen liefert. Die Vergangenheit beeinflusst die Wahrscheinlichkeit der nächsten Ziehung nicht.
+
+Berücksichtigt sind die regulären Ziehungen des Hauptarchivs ab 09.10.1955 einschließlich der frühen Sonntage und ab Dezember 2000 der gemeinsamen Mittwochsziehungen. Das frühere eigenständige Mittwochslotto und Sonderauslosungen sind nicht enthalten. Die Filter für Mittwoch und Samstag verwenden den tatsächlichen Kalendertag.
+
+Beim Import wurden die Sonderzeilen vom 31.12.2005 und 31.12.2008 ausgelassen. Zwei Samstagsziehungen wurden dem [19.07.2014](https://www.finanznachrichten.de/nachrichten-2014-07/30887804-lottozahlen-vom-samstag-19-07-2014-003.htm) und [18.07.2015](https://www.finanznachrichten.de/nachrichten-2015-07/34377521-lottozahlen-vom-samstag-18-07-2015-003.htm) zugeordnet. Die erste Zeile auf dem Blatt 2015 gehört zum [31.12.2014](https://www.lottozahlenonline.com/6aus49/archiv/2014/12/31). Die Hauptzahlen aller 5.074 Ziehungen bis 19.12.2026 wurden mit einem [zweiten Archiv](https://github.com/daowa89/lottery-archive/blob/main/de/lotto_6aus49/results.csv) abgeglichen.
+
+Die App übernimmt nur lückenlos anschließende Ziehungen mit sechs verschiedenen Hauptzahlen von 1 bis 49 und einer gültigen Superzahl. Eine nachträgliche Korrektur älterer Ziehungen erfordert eine Prüfung des Archivs. Alle Angaben ohne Gewähr.
+
+## Bestandteile
+
+`web/` enthält die Oberfläche, `data.js` die gemeinsame Logik für Import und Statistik, `astro.js` den Ziehungskalender und die Berechnung des Astro-Tipps, `server.js` den optionalen Server und `build.js` die Erstellung der Einzeldatei. Die Lizenzen für DM Sans, Lucide, fflate und Astronomy Engine sind in der HTML-Datei enthalten.

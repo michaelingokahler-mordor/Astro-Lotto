@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de" data-hosted="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LottoRadar – Statistik und Astro-Tipp für LOTTO 6aus49</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#5834d9">
+  <meta name="description" content="Entdecke Häufigkeiten und Ziehungspausen im deutschen LOTTO 6aus49 seit 1955 und berechne deinen persönlichen Astro-Tipp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%236842ea'/%3E%3Cpath d='M9 22v-6m7 6V8m7 14V12' stroke='white' stroke-linecap='round' stroke-width='4'/%3E%3C/svg%3E">
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#statistik" aria-label="LottoRadar Startseite">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <g fill="#673cf0">
+            <path id="petal" d="M20 17C17 14 10 10 10 5.8a5.6 5.6 0 0 1 10-3.3 5.6 5.6 0 0 1 10 3.3C30 10 23 14 20 17Z"/>
+            <use href="#petal" transform="rotate(90 20 20)"/>
+            <use href="#petal" transform="rotate(180 20 20)"/>
+            <use href="#petal" transform="rotate(270 20 20)"/>
+          </g>
+        </svg>Lotto<span>Radar</span>
+      </a>
+      <nav aria-label="Hauptmenü">
+        <a href="#statistik" aria-current="page"><i data-icon="chart-column"></i>Statistik</a>
+        <a href="#ziehungen"><i data-icon="calendar-days"></i>Ziehungen</a>
+        <a href="#astro"><i data-icon="sparkles"></i>Astro-Tipp</a>
+      </nav>
+      <div class="status">
+        <span id="asof"></span>
+        <button id="refresh" title="Daten aktualisieren" aria-label="Daten aktualisieren"><i data-icon="refresh-cw"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <!--LEGAL-->
+    <div id="appViews">
+    <section id="latestHero" class="hero" aria-label="Letzte Ziehung">
+      <!--ART-->
+      <div class="hero-text">
+        <h1>Lotto 6aus49</h1>
+        <div class="caption">Letzte Ziehung <span>·</span> <time id="lastdate"></time></div>
+        <div class="balls" id="latest"></div>
+      </div>
+    </section>
+    <div id="warning" role="status" hidden></div>
+    <section id="statistics">
+      <div class="toolbar">
+        <div>
+          <div class="title-row">
+            <h2>Zahlenstatistik</h2>
+            <button id="info" title="Zur Berechnung" aria-label="Informationen zur Berechnung"><i data-icon="info"></i></button>
+          </div>
+          <div class="subtitle" id="summary" aria-live="polite"></div>
+        </div>
+        <div class="tools">
+          <label class="picker"><i data-icon="calendar-range"></i>
+            <select id="span" aria-label="Zeitraum">
+              <option value="all">Gesamter Zeitraum</option>
+              <option value="10y">Letzte 10 Jahre</option>
+              <option value="5y">Letzte 5 Jahre</option>
+              <option value="1y">Letzte 12 Monate</option>
+              <option value="6m">Letzte 6 Monate</option>
+              <option value="3m">Letzte 3 Monate</option>
+              <option value="1m">Letzter Monat</option>
+            </select>
+            <i data-icon="chevron-down"></i>
+          </label>
+          <label class="picker"><i data-icon="sliders-horizontal"></i>
+            <select id="day" aria-label="Ziehungstag">
+              <option value="all">Alle Ziehungstage</option>
+              <option value="3">Mittwoch</option>
+              <option value="6">Samstag</option>
+            </select>
+            <i data-icon="chevron-down"></i>
+          </label>
+          <button class="outline" id="export" title="Statistik als CSV herunterladen" aria-label="Statistik als CSV herunterladen"><i data-icon="download"></i></button>
+        </div>
+      </div>
+      <div class="dashboard">
+        <div class="card analysis">
+          <div class="viewbar">
+            <div class="switch" role="group" aria-label="Ansicht">
+              <button id="gridBtn" aria-pressed="true"><i data-icon="grid-2x2"></i>Raster</button>
+              <button id="gapBtn" aria-pressed="false" aria-label="Ziehungspausen"><i data-icon="history"></i><span>Ziehungspausen</span></button>
+              <button id="tableBtn" aria-pressed="false"><i data-icon="list"></i>Liste</button>
+            </div>
+            <div class="legend" id="legend"><span id="scaleStart">Selten</span><span id="scale"></span><span id="scaleEnd">Häufig</span></div>
+            <select id="order" aria-label="Sortierung" hidden>
+              <option value="desc">Häufigste zuerst</option>
+              <option value="asc">Seltenste zuerst</option>
+              <option value="gap">Aktuelle Pause</option>
+              <option value="avgGap">Ø Pause</option>
+              <option value="maxGap">Längste Pause</option>
+              <option value="num">Nach Zahl</option>
+            </select>
+          </div>
+          <div id="gapControls" role="group" aria-label="Pausen vergleichen" hidden>
+            <button data-metric="gap" aria-pressed="true">Aktuell</button>
+            <button data-metric="avgGap" aria-pressed="false">Durchschnitt</button>
+            <button data-metric="maxGap" aria-pressed="false">Längste Pause</button>
+            <button data-metric="gapDelta" aria-pressed="false" aria-label="Über dem Durchschnitt">Über Ø</button>
+          </div>
+          <p id="gapHint" hidden aria-live="polite"></p>
+          <div id="comparison" hidden></div>
+          <div id="grid" aria-label="Häufigkeit der 49 Lottozahlen"></div>
+          <div id="list" hidden></div>
+        </div>
+        <aside>
+          <section class="card ranking hot">
+            <h3><i data-icon="flame"></i>Am häufigsten</h3>
+            <div id="high"></div>
+          </section>
+          <section class="card ranking cold">
+            <h3><i data-icon="snowflake"></i>Am seltensten</h3>
+            <div id="low"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="archive" hidden>
+      <div class="toolbar">
+        <div>
+          <h2>Ziehungsarchiv</h2>
+          <div class="subtitle" id="archiveCount"></div>
+        </div>
+        <div class="tools">
+          <label class="picker"><i data-icon="calendar"></i><select id="year" aria-label="Jahr"></select><i data-icon="chevron-down"></i></label>
+          <button class="outline" id="downloadYear" title="Ziehungen als CSV herunterladen" aria-label="Ziehungen als CSV herunterladen"><i data-icon="download"></i></button>
+        </div>
+      </div>
+      <div class="card" id="history"></div>
+    </section>
+    <!--ASTRO-->
+    </div>
+    <footer>
+      <span>Datenquelle <a href="https://www.westlotto.de/service/downloads/downloads.html" target="_blank" rel="noopener noreferrer">WestLotto<i data-icon="arrow-up-right"></i></a></span>
+      <span class="chance">Jede Zahl hat bei der nächsten Ziehung die gleiche Chance.</span>
+      <div class="legalLinks"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div>
+    </footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="modalHeading">
+    <button id="close" aria-label="Schließen"><i data-icon="x"></i></button>
+    <div id="detail"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script id="data" type="text/plain">DRAW_DATA</script>
+  <script>/*APP*/</script>
+  <!--LICENSES-->
+</body>
+</html>

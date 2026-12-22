@@ -1,0 +1,118 @@
+<svg class="art" viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="swirl" x1="0" y1="0.5" x2="1" y2="0.4">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#c1a8ff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <radialGradient id="white" cx=".35" cy=".2" r=".82">
+      <stop stop-color="#fff"/>
+      <stop offset=".4" stop-color="#f8f6ff"/>
+      <stop offset=".62" stop-color="#e6e3ff"/>
+      <stop offset=".83" stop-color="#bcb1ef"/>
+      <stop offset=".945" stop-color="#a497e0"/>
+      <stop offset="1" stop-color="#c6b8ff"/>
+    </radialGradient>
+    <radialGradient id="yellow" cx=".32" cy=".22" r=".84">
+      <stop stop-color="#fff3a8"/><stop offset=".2" stop-color="#ffe76c"/>
+      <stop offset=".49" stop-color="#ffce1f"/><stop offset=".69" stop-color="#ffb400"/>
+      <stop offset=".88" stop-color="#f08706"/><stop offset=".95" stop-color="#eb7414"/>
+      <stop offset="1" stop-color="#ffab42"/>
+    </radialGradient>
+    <radialGradient id="purple" cx=".29" cy=".19" r=".85">
+      <stop stop-color="#d8c2ff"/><stop offset=".26" stop-color="#ae85ff"/>
+      <stop offset=".56" stop-color="#8450fc"/><stop offset=".78" stop-color="#5a24cc"/>
+      <stop offset=".925" stop-color="#4118ae"/><stop offset="1" stop-color="#7940ec"/>
+    </radialGradient>
+    <linearGradient id="gloss" x2=".28" y2=".88">
+      <stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rim" cx=".5" cy=".54" r=".5">
+      <stop offset=".86" stop-color="#fff" stop-opacity="0"/><stop offset=".994" stop-color="#fff" stop-opacity=".45"/>
+    </radialGradient>
+    <radialGradient id="bounce" cx=".87" cy=".58" r=".27">
+      <stop stop-color="#fff" stop-opacity=".43"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-60%" y="-50%" width="220%" height="220%">
+      <feDropShadow dx="7" dy="13" stdDeviation="11" flood-color="#260384" flood-opacity=".39"/>
+    </filter>
+    <filter id="blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter>
+    <path id="star" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12Z"/>
+    <g id="shine">
+      <circle r="99" fill="url(#rim)"/>
+      <circle r="100" fill="url(#bounce)" opacity=".55"/>
+      <path d="M-83 -36C-59 -97 9 -106 52 -74Q68 -60 40 -54C-14 -42 -43 1 -72 -2Q-94 1 -83 -36" fill="url(#gloss)" opacity=".6"/>
+      <ellipse cx="-18" cy="-86" rx="26" ry="5.5" fill="url(#gloss)" opacity=".83" transform="rotate(-16)"/>
+      <path d="M-87 39Q-56 104 3 91C-33 86 -65 70 -87 39" fill="white" opacity=".17"/>
+      <path d="M58 -71Q95 -44 90 -7Q84 -48 58 -71" fill="white" opacity=".6"/>
+    </g>
+  </defs>
+
+  <g class="motion" fill="none" stroke="url(#swirl)">
+    <path d="M-30 170 Q304 294 743 -48" stroke-width="85" opacity=".16"/>
+    <path d="M-20 177Q250 272 727 -17" stroke-width="1.5" opacity=".4"/>
+    <path d="M7 213 Q256 281 741 -63" stroke-width="2.5" opacity=".56"/>
+    <path d="M42 221 Q300 265 745 -89" stroke-width="1" opacity=".6"/>
+    <path d="M137 233 Q329 268 745 -41" stroke-width="12" opacity=".22"/>
+    <path d="M137 245 Q393 257 690 26" stroke-width="2" opacity=".52"/>
+    <path d="M281 233 Q442 245 730 33" stroke-width="50" opacity=".19"/>
+    <path d="M300 242 Q477 227 729 43" opacity=".46"/>
+    <path d="M110 -29 Q208 66 501 -28" stroke-width="42" opacity=".1"/>
+  </g>
+  <g fill="#e1d7ff">
+    <use href="#star" transform="translate(145 101) scale(.87)"/>
+    <use href="#star" transform="translate(528 42) scale(.9)"/>
+    <use href="#star" transform="translate(618 162) scale(.65)"/>
+    <use href="#star" transform="translate(358 29) scale(.48)"/>
+    <use href="#star" transform="translate(327 165) scale(.61)"/>
+    <use class="far" href="#star" transform="translate(81 152) scale(.45)"/>
+    <circle cx="179" cy="33" r="2" opacity=".7"/>
+    <circle cx="380" cy="202" r="2.1"/>
+    <circle cx="647" cy="136" r="1.7"/>
+    <circle cx="92" cy="61" r="1.6" opacity=".7"/>
+  </g>
+  <g class="distance" filter="url(#blur)">
+    <circle cx="114" cy="219" r="33" fill="url(#purple)"/>
+    <circle cx="673" cy="205" r="25" fill="url(#yellow)"/>
+    <circle cx="408" cy="-12" r="27" fill="url(#purple)"/>
+  </g>
+  <g fill="#ffdd47">
+    <path d="M188 155l14 -11 4 7 -16 7Z"/>
+    <path d="M561 173q8 -1 13 3l-5 12q-3 -5 -11 -6Z"/>
+    <path d="M227 24l-6 -15 9 -3 1 15Z"/>
+    <circle cx="650" cy="48" r="4"/>
+  </g>
+  <g fill="#d4b8ff">
+    <path d="M151 58l-13 -6 3 -8 12 10Z"/>
+    <path d="M267 178l10 9 -5 5 -11 -9Z"/>
+    <path d="M489 18l7 -19 11 3 -11 18Z"/>
+    <path d="M618 104l11 -2 1 5 -10 2Z"/>
+    <circle cx="221" cy="117" r="2.3"/>
+  </g>
+  <g class="back" transform="translate(589 49) scale(.48)" filter="url(#shadow)">
+    <circle r="100" fill="url(#purple)"/>
+    <g transform="translate(-8 4) rotate(23)">
+      <ellipse rx="62" ry="61" fill="url(#white)"/>
+      <text x="0" y="24" font-size="68" fill="#33136d" text-anchor="middle" font-weight="850" letter-spacing="-4">23</text>
+    </g>
+    <use href="#shine"/>
+  </g>
+  <g transform="translate(297 83) scale(.665)" filter="url(#shadow)">
+    <circle r="100" fill="url(#yellow)"/>
+    <g transform="rotate(-21) translate(-5 0)">
+      <circle r="70" fill="none" stroke="#f49706" stroke-opacity=".48" stroke-width="2"/>
+      <circle cy="1.5" r="70" fill="none" stroke="#fff5a8" stroke-opacity=".43" stroke-width="1.8"/>
+      <text x="0" y="40" font-size="115" fill="#2a153c" text-anchor="middle" font-weight="850">6</text>
+    </g>
+    <use href="#shine"/>
+  </g>
+  <g transform="translate(442 127) scale(.894)" filter="url(#shadow)">
+    <circle r="100" fill="url(#white)"/>
+    <g transform="rotate(15) translate(-6 -7)">
+      <circle r="71" fill="none" stroke="#9993c5" stroke-opacity=".32" stroke-width="2"/>
+      <circle cy="1.5" r="71" fill="none" stroke="white" stroke-opacity=".8" stroke-width="1.8"/>
+      <text x="-3" y="30" font-size="86" fill="#2b174d" text-anchor="middle" font-weight="840" letter-spacing="-5">49</text>
+    </g>
+    <use href="#shine"/>
+  </g>
+</svg>

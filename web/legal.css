@@ -1,0 +1,224 @@
+.responsible,
+.helpLine,
+.legalLinks,
+.support,
+.call,
+.saveOption,
+.legal .returnLink,
+.legal .nextLegal {
+  display: flex;
+  align-items: center;
+}
+.responsible {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 13px 0 0;
+  gap: 8px;
+  color: #54536d;
+  font-size: 13px;
+}
+.age {
+  display: inline-grid;
+  place-items: center;
+  height: 25px;
+  width: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.75px solid currentColor;
+  color: #50466e;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: -0.4px;
+}
+.helpLine {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.helpLine strong {
+  font-weight: 650;
+}
+.support,
+.call,
+.privacy a,
+.legal a {
+  color: #5832c6;
+  font-weight: 650;
+}
+.support span {
+  white-space: pre;
+}
+.support svg,
+.call svg {
+  width: 15px;
+  height: 15px;
+}
+.call {
+  gap: 6px;
+  border-left: 1px solid #d5d3e6;
+  padding-left: 13px;
+  letter-spacing: 0.1px;
+}
+.legalLinks {
+  font-weight: 600;
+  gap: 20px;
+}
+.responsible a,
+.legalLinks a {
+  padding: 5px 0;
+}
+.responsible .call {
+  padding-left: 13px;
+}
+.responsible a:hover,
+.legalLinks a:hover,
+.privacy a,
+.legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+footer .legalLinks a {
+  margin: 0;
+}
+#appViews .hero {
+  margin-top: 14px;
+}
+.legal:not(:target),
+.legal:target ~ #appViews {
+  display: none;
+}
+.legal {
+  width: min(820px, 100%);
+  padding: clamp(20px, 4vw, 48px);
+  margin: 20px auto 0;
+  scroll-margin-top: 200px;
+  color: #42425c;
+  line-height: 1.65;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.legal h1,
+.legal h2,
+.legal strong {
+  color: var(--ink);
+}
+.legal h1 {
+  margin-top: 12px;
+  line-height: 1.25;
+}
+.legal h2 {
+  margin-top: 1.5em;
+  letter-spacing: -0.5px;
+  font-size: 1.22em;
+}
+.legal p,
+.legal address {
+  margin-top: 10px;
+  font-style: normal;
+}
+.legal .returnLink,
+.legal .nextLegal {
+  width: fit-content;
+  gap: 7px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.legal .nextLegal {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  width: 100%;
+}
+.legal a:hover {
+  color: #352182;
+  text-decoration: underline;
+}
+.legal .privacySummary,
+.saveOption {
+  border-radius: 12px;
+  background: #f6f3ff;
+  padding: 15px 19px;
+  margin-top: 17px;
+}
+.saveOption {
+  gap: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 650;
+}
+.saveOption input {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+#cacheStatus {
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  .helpLine .call {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  footer {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  footer .chance {
+    width: 100%;
+    order: 1;
+  }
+}
+@media (max-width: 710px) {
+  .responsible .legalLinks {
+    display: none;
+  }
+  .helpLine {
+    gap: 7px;
+  }
+  .responsible {
+    font-size: 12px;
+    justify-content: center;
+    padding-top: 9px;
+  }
+  .age {
+    height: 23px;
+    width: 23px;
+    font-size: 10px;
+  }
+  #appViews .hero {
+    margin-top: 9px;
+  }
+  .legal {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 440px) {
+  .support span {
+    display: none;
+  }
+  .legalLinks {
+    gap: 12px;
+  }
+  footer {
+    gap: 9px;
+  }
+  .legal .privacySummary,
+  .saveOption {
+    padding: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .helpLine {
+    gap: 5px;
+  }
+  .responsible {
+    font-size: 11px;
+  }
+  .support svg {
+    width: 13px;
+  }
+}

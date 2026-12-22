@@ -1,0 +1,435 @@
+.cosmos {
+  background:
+    radial-gradient(ellipse at 86% 45%, #8753ed 0%, transparent 55%),
+    linear-gradient(112deg, #29185d, #5125b1 62%, #6533df);
+}
+.skyArt {
+  position: absolute;
+  height: 100%;
+  right: 0;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.astroEyebrow {
+  color: #ffe59b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.cosmos h1 {
+  margin: 8px 0;
+}
+.cosmos p {
+  max-width: 435px;
+  line-height: 1.55;
+  color: #eee8ff;
+  font-size: 16px;
+}
+.astroLayout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.62fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: 22px;
+  margin-top: 24px;
+}
+.astroLayout .card {
+  padding: 28px;
+}
+.astroLayout h2 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+.birthForm label {
+  display: block;
+  font-weight: 650;
+  font-size: 14px;
+  margin: 22px 0 8px;
+}
+.birthForm input,
+#copyText,
+.birthForm .picker {
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid #dcdbe8;
+  border-radius: 10px;
+  height: 48px;
+  width: 100%;
+  padding: 0 14px;
+}
+.birthForm input {
+  font-size: 16px;
+}
+.birthForm input:focus-visible,
+#copyText:focus-visible {
+  outline: 3px solid #ccbaff;
+  outline-offset: 1px;
+}
+.birthForm .picker {
+  padding: 0;
+}
+.birthForm .picker select {
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.birthForm .picker select:focus-visible {
+  outline-offset: 0;
+}
+#birthday[aria-invalid='true'] {
+  border-color: #b83a29;
+}
+#birthError {
+  font-size: 13px;
+  color: #a52a21;
+  margin-top: 7px;
+  line-height: 1.4;
+}
+#generate {
+  border-radius: 11px;
+  width: 100%;
+  height: 48px;
+  background: var(--primary);
+  color: white;
+  margin-top: 24px;
+  font-weight: 675;
+}
+#generate:hover {
+  background: #5226c6;
+}
+#clearBirth {
+  font-size: 13px;
+  color: var(--primary);
+  margin: 14px auto 0;
+  display: flex;
+}
+#clearBirth svg {
+  width: 15px;
+}
+.privacy {
+  display: flex;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sub);
+  margin-top: 19px;
+}
+.privacy svg {
+  width: 17px;
+}
+.astroTop,
+.sourceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#tipTitle {
+  scroll-margin: 20px;
+}
+#tipDate {
+  margin-top: 5px;
+  color: var(--sub);
+  font-size: 14px;
+}
+#tipBalls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(7px, 1vw, 15px);
+  margin: 23px 0 12px;
+  padding: 24px;
+  background: #f7f5ff;
+  border: 1px solid #ede9f9;
+  border-radius: 16px;
+}
+.starPick {
+  --shine: #ac92ff;
+  --base: #6940ec;
+  --edge: #472195;
+  --tint: #eee9ff;
+  --num: #5932c8;
+}
+.ownPick {
+  --shine: #ffefb0;
+  --base: #ffda4a;
+  --edge: #f5a21a;
+  --tint: #fff2ce;
+  --num: #905100;
+}
+.planetPick {
+  --shine: #97c8ff;
+  --base: #327ee4;
+  --edge: #1a4ba6;
+  --tint: #e7f2ff;
+  --num: #215fad;
+}
+.pausePick {
+  --shine: #86e5ca;
+  --base: #139883;
+  --edge: #076053;
+  --tint: #dbf8ef;
+  --num: #066452;
+}
+.luckyBall {
+  width: min(100%, 74px);
+  justify-self: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 1px 2px #ffffff77,
+    inset 0 -4px 5px #37268029,
+    0 3px 6px #39266b29;
+  background: radial-gradient(
+    circle at 37% 19%,
+    var(--shine),
+    var(--base) 47%,
+    var(--edge) 87%,
+    var(--shine)
+  );
+  color: #fff;
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: 770;
+  letter-spacing: -0.03em;
+}
+.luckyBall.ownPick {
+  color: #40266c;
+}
+#tipNote {
+  color: var(--sub);
+  line-height: 1.4;
+  font-size: 13px;
+  margin: 10px 0 24px;
+}
+.astroResult h3 {
+  margin: 0 0 6px;
+}
+.sourceRow {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sourceRow h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: -0.15px;
+}
+.sourceRow h4 svg {
+  color: var(--num);
+  width: 17px;
+}
+.sourceRow p {
+  margin: 4px 0 0 24px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #65647c;
+}
+.sourceRow > div:last-child {
+  display: flex;
+  gap: 6px;
+}
+#astroExplanation {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #565673;
+}
+#astroExplanation summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 650;
+}
+#astroExplanation p {
+  margin-top: 12px;
+}
+#astroExplanation a {
+  color: #592fcf;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 1050px) {
+  .astroLayout .card {
+    padding: 21px;
+  }
+  .astroLayout {
+    gap: 16px;
+  }
+  #tipBalls {
+    padding: 18px 12px;
+  }
+  .cosmos p {
+    max-width: 385px;
+  }
+  .skyArt {
+    right: -55px;
+  }
+  .birthForm .picker select {
+    font-size: 13px;
+    padding-left: 34px;
+    padding-right: 24px;
+  }
+  .birthForm .picker svg:first-child {
+    left: 10px;
+  }
+  .birthForm .picker svg:last-child {
+    right: 7px;
+  }
+}
+@media (max-width: 910px) {
+  .header-inner {
+    gap: 21px;
+  }
+  nav {
+    gap: 14px;
+  }
+  nav a {
+    gap: 5px;
+  }
+  .cosmos p {
+    max-width: 345px;
+    font-size: 15px;
+  }
+  .skyArt {
+    right: -80px;
+  }
+  .astroLayout h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 760px) {
+  .astroLayout {
+    grid-template-columns: 100%;
+    margin-top: 16px;
+  }
+  .astroLayout .card {
+    padding: 20px;
+  }
+  .birthForm label {
+    margin: 16px 0 6px;
+  }
+  .privacy {
+    margin-top: 14px;
+  }
+  #generate {
+    margin-top: 18px;
+  }
+  .cosmos p {
+    max-width: 305px;
+  }
+  .header-inner {
+    gap: 12px;
+  }
+  nav {
+    gap: 10px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .luckyBall {
+    font-size: clamp(17px, 4.2vw, 25px);
+  }
+}
+@media (max-width: 680px) {
+  .header-inner {
+    gap: 0;
+  }
+  nav {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  nav a {
+    font-size: 14px;
+    padding-inline: 0;
+  }
+  .skyArt {
+    height: auto;
+    max-width: 78%;
+    right: -17%;
+    top: 0;
+  }
+  .cosmos p {
+    font-size: 14px;
+    max-width: 60%;
+  }
+  .astroEyebrow {
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .skyArt {
+    max-width: min(86%, 305px);
+    right: max(-23%, -82px);
+    top: 0;
+    mask-image: linear-gradient(to right, transparent 15%, black 45%);
+  }
+  .cosmos p {
+    max-width: 100%;
+    margin-top: 18px;
+  }
+  .cosmos h1 {
+    font-size: 26px;
+    margin-top: 6px;
+  }
+  .astroLayout .card {
+    padding: 18px 15px;
+  }
+  #tipBalls {
+    gap: 5px;
+    padding: 14px 8px;
+    margin-top: 17px;
+  }
+  .astroLayout h2 {
+    font-size: 19px;
+  }
+  .birthForm .picker select {
+    padding-left: 12px;
+    font-size: 14px;
+  }
+  .sourceRow p {
+    margin-left: 0;
+  }
+  .sourceRow .mini {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+  }
+  #tipDate,
+  #tipNote {
+    font-size: 12px;
+  }
+  .sourceRow h4 {
+    font-size: 14px;
+  }
+  .astroResult h3 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 385px) {
+  nav a {
+    font-size: 12px;
+    gap: 4px;
+  }
+  nav .lucide {
+    width: 15px;
+  }
+  .cosmos h1 {
+    font-size: 23px;
+  }
+  .skyArt {
+    right: -25%;
+  }
+  .luckyBall {
+    font-size: 15px;
+  }
+  #tipBalls {
+    padding: 12px 6px;
+    gap: 4px;
+  }
+}

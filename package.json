@@ -1,0 +1,24 @@
+{
+  "name": "lottoradar",
+  "version": "1.0.0",
+  "description": "Statistik der deutschen LOTTO 6aus49-Ziehungen",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "start": "node --use-env-proxy --use-system-ca server.js"
+  },
+  "engines": {
+    "node": ">=24.5"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "astronomy-engine": "^2.1.19",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.95.0"
+  },
+  "private": true
+}
