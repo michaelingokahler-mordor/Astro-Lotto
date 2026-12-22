@@ -1,12 +1,12 @@
-# LottoRadar
+# Sabnocks LottoRadar
 
-LottoRadar zeigt Häufigkeiten, Ziehungspausen und Ergebnisse des deutschen LOTTO 6aus49 seit 1955. Der Astro-Tipp kombiniert zwei Zahlen aus der Pausenstatistik mit vier persönlichen und astronomischen Zahlen.
+Sabnocks LottoRadar zeigt Häufigkeiten, Ziehungspausen und Ergebnisse des deutschen LOTTO 6aus49 seit 1955. Der Astro-Tipp kombiniert zwei Zahlen aus der Pausenstatistik mit vier persönlichen und astronomischen Zahlen. Das Siegelorakel berechnet einen Tipp aus den Linien eines von 72 Siegeln.
 
-**Glücksspiel kann süchtig machen.** Spielteilnahme ab 18 Jahren. Das Bundesinstitut für Öffentliche Gesundheit bietet [kostenlose und anonyme Beratung](https://www.check-dein-spiel.de/hilfe-fuer-spieler/telefon-beratung/) unter 0800 1 37 27 00. Über LottoRadar kannst du keine Spielscheine abgeben.
+**Glücksspiel kann süchtig machen.** Spielteilnahme ab 18 Jahren. Das Bundesinstitut für Öffentliche Gesundheit bietet [kostenlose und anonyme Beratung](https://www.check-dein-spiel.de/hilfe-fuer-spieler/telefon-beratung/) unter 0800 1 37 27 00. Über Sabnocks LottoRadar kannst du keine Spielscheine abgeben.
 
 ## GitHub Pages
 
-[Statistik](https://michaelingokahler-mordor.github.io/Astro-Lotto/) · [Ziehungspausen](https://michaelingokahler-mordor.github.io/Astro-Lotto/#vergleich) · [Astro-Tipp](https://michaelingokahler-mordor.github.io/Astro-Lotto/#astro) · [Impressum](https://michaelingokahler-mordor.github.io/Astro-Lotto/#impressum) · [Datenschutz](https://michaelingokahler-mordor.github.io/Astro-Lotto/#datenschutz)
+[Statistik](https://michaelingokahler-mordor.github.io/Astro-Lotto/) · [Ziehungspausen](https://michaelingokahler-mordor.github.io/Astro-Lotto/#vergleich) · [Astro-Tipp](https://michaelingokahler-mordor.github.io/Astro-Lotto/#astro) · [Siegelorakel](https://michaelingokahler-mordor.github.io/Astro-Lotto/#siegelorakel) · [Impressum](https://michaelingokahler-mordor.github.io/Astro-Lotto/#impressum) · [Datenschutz](https://michaelingokahler-mordor.github.io/Astro-Lotto/#datenschutz)
 
 Der Quellcode und die fertige Datei `docs/index.html` liegen auf `main`. GitHub Pages veröffentlicht den Inhalt des Branches `gh-pages` aus dessen Stammverzeichnis. Änderungen auf `main` allein ändern die öffentliche Website nicht.
 
@@ -16,7 +16,7 @@ Für den Betrieb auf GitHub Pages brauchst du weder Node.js noch API-Schlüssel.
 
 ## Direkt verwenden
 
-Öffne `docs/index.html` in einem aktuellen Browser, zum Beispiel Chrome, Firefox oder Safari. Die Datei enthält die App, das geprüfte Archiv, die Grafiken und die Schrift. Du kannst sie auch einzeln auf einen Webserver kopieren. Für die Anzeige des mitgelieferten Stands brauchst du keine Internetverbindung.
+Öffne `docs/index.html` in einem aktuellen Browser, zum Beispiel Chrome, Firefox oder Safari. Die Datei enthält die App, das geprüfte Archiv, die Grafiken und die Schriften. Du kannst sie auch einzeln auf einen Webserver kopieren. Für die Anzeige des mitgelieferten Stands brauchst du keine Internetverbindung.
 
 - Wähle den Zeitraum und bei Bedarf Mittwoch oder Samstag. Der Zeitraum endet mit der jüngsten gespeicherten Ziehung, auch wenn du anschließend nach Wochentag filterst.
 - Klicke im Raster oder in der Rangliste auf eine Zahl. Die Detailansicht zeigt Häufigkeit, Anteil, Rang und bis zu vier letzte Treffer innerhalb der Auswahl.
@@ -43,6 +43,20 @@ Fällt eine der ersten vier Zahlen doppelt an, rückt sie zur nächsten freien Z
 **Datenschutz** – Die App berechnet den Tipp im Browser. Sie überträgt das Geburtsdatum weder an den Webserver noch an einen Astrologiedienst und schreibt es nicht in die URL oder den Browserspeicher. „Zurücksetzen“ löscht die Eingabe und stellt das Beispiel wieder her. Beim Kopieren gelangen ausschließlich die sechs Zahlen in die Zwischenablage. Externe Quellen werden beim Anklicken als Links geöffnet. Die Aktualisierung der Ziehungsdaten läuft unabhängig vom Tipp.
 
 Impressum und Datenschutz sind unter `#impressum` und `#datenschutz` erreichbar, auch wenn JavaScript deaktiviert ist. Die Angaben beziehen sich auf das Angebot von Sabnock Works bei GitHub Pages. Sie stehen in `web/legal.html` und müssen bei einem Betreiber- oder Hostingwechsel angepasst werden.
+
+## Siegelorakel
+
+Unter [Siegelorakel](https://michaelingokahler-mordor.github.io/Astro-Lotto/#siegelorakel) kannst du einen der 72 Dämonen der *Ars Goetia* nach Namen oder über die Galerie auswählen. Ein Klick auf das runde Siegel zeigt die Vorlage neben den vereinfachten Linien. Im Venusquadrat kannst du jede Zahl anklicken, um ihren Rang und ihre Linienlänge zu sehen. „Wertung“ zeigt die Werte aller Felder. „Kopieren“ übernimmt die sechs Hauptzahlen ohne Superzahl.
+
+Die Zuordnung ist eine eigene Spielidee. Sie verändert die Gewinnwahrscheinlichkeit nicht.
+
+- Das [Venusquadrat nach Agrippa](https://archive.org/details/DeOccultaPhilosophiaLoc1533/page/n166/mode/1up) enthält die Zahlen 1 bis 49. In der vierten Zeile ist die 43 wiederhergestellt. Jede Zeile, jede Spalte und beide Diagonalen ergeben 175.
+- Für die Berechnung zählt das vereinfachte innere Zeichen ohne Inschrift und Außenring. Die App zentriert es und skaliert es proportional auf 90 Prozent der Quadratbreite oder -höhe. Ein Beispiel ist Sabnock mit **6, 11, 20, 23, 26 und 44** in der Grundstellung.
+- Jedes Feld erhält die Gesamtlänge der darin verlaufenden Linien in Feldbreiten. Eine Linie entlang einer Feldgrenze teilen sich beide Nachbarfelder zu gleichen Teilen. Die App wählt die sechs längsten Spuren aus und bevorzugt bei Gleichstand auf sechs Nachkommastellen die kleinere Zahl.
+- Optional dreht das Orakel das Zeichen vor dem Einpassen im Uhrzeigersinn um die geozentrische ekliptikale Länge des Mondes, gerundet auf 0,001 Grad. Zur Auswahl stehen die zwei nächsten regulären Ziehungstermine. Die Terminliste wechselt zum Ziehungsbeginn.
+- Alle Siegel sind in der HTML-Datei enthalten und werden erst beim ersten Aufruf des Orakels entpackt. Die Auswahl bleibt lokal im Tab und ist unabhängig vom Geburtsdatum.
+
+Die [Vektorvorlagen von Grimorium](https://github.com/kvgrimorium/ars-goetia-svg-sigils/tree/1edfedbbb014ec03dc6760cce80d9205c08adcc4) basieren auf der Ausgabe von Mathers und Crowley von 1904 und stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Die kompakten Umrisse für die Vorschau und die vereinfachten Mittellinien stehen in `web/oracle/seals.json`. Für den normalen Build ist kein Import nötig. Zum Reproduzieren der Daten lade die [genau verwendete SVG-Datei](https://raw.githubusercontent.com/kvgrimorium/ars-goetia-svg-sigils/1edfedbbb014ec03dc6760cce80d9205c08adcc4/sprite/goetia-sigils-sprite.svg) herunter und führe `node scripts/import-seals.js /pfad/zur/goetia-sigils-sprite.svg` im Projektordner aus. Das Skript prüft die Quelldatei und erzeugt die Mittellinien auf einem Raster mit 600 × 600 Punkten.
 
 ## Neue Ziehungen
 
@@ -77,4 +91,4 @@ Die App übernimmt nur lückenlos anschließende Ziehungen mit sechs verschieden
 
 ## Bestandteile
 
-`web/` enthält die Oberfläche, `data.js` die gemeinsame Logik für Import und Statistik, `astro.js` den Ziehungskalender und die Berechnung des Astro-Tipps, `server.js` den optionalen Server und `build.js` die Erstellung der Einzeldatei. Die Lizenzen für DM Sans, Lucide, fflate und Astronomy Engine sind in der HTML-Datei enthalten.
+`web/` enthält die Oberfläche, `data.js` die gemeinsame Logik für Import und Statistik, `astro.js` den Ziehungskalender und die Berechnung des Astro-Tipps, `oracle.js` die Geometrie des Siegelorakels, `server.js` den optionalen Server und `build.js` die Erstellung der Einzeldatei. Die Lizenzen für DM Sans, Cormorant Garamond, Lucide, fflate und Astronomy Engine sind in der HTML-Datei enthalten.

@@ -1,0 +1,173 @@
+<section id="oraclePanel" hidden aria-labelledby="sealHeading">
+  <svg id="sealStars" aria-hidden="true"></svg>
+  <script type="text/plain" id="sealData">
+    SEALS_DATA
+  </script>
+  <div class="oracleLayout">
+    <section>
+      <div class="step">Ars Goetia &nbsp; · &nbsp; 6 aus 49</div>
+      <h1 id="sealHeading">
+        Das
+        <em>Siegelorakel</em>
+      </h1>
+      <p>
+        Wähle einen der 72 Dämonen. Die sechs Felder, in denen sein Siegel die längsten Spuren hinterlässt,
+        ergeben deinen Tipp.
+      </p>
+      <div class="finder">
+        <button id="original" title="Siegel vergrößern" aria-label="Siegelvorlage vergrößern">
+          <svg viewBox="0 0 1800 1800" aria-hidden="true"><path id="stamp" fill="currentColor" /></svg>
+          <span aria-hidden="true"><i data-icon="zoom-in"></i></span>
+        </button>
+        <div class="choices">
+          <label for="spirit">Dein Dämon</label>
+          <div class="row">
+            <select id="spirit"></select>
+            <button class="arrow" id="prev" aria-label="Vorheriger Dämon">
+              <i data-icon="chevron-left"></i>
+            </button>
+            <button class="arrow" id="next" aria-label="Nächster Dämon">
+              <i data-icon="chevron-right"></i>
+            </button>
+          </div>
+          <button id="all" class="sub">
+            <i data-icon="layout-grid"></i>
+            Alle 72 Siegel ansehen
+          </button>
+        </div>
+      </div>
+      <div class="direction">
+        <label for="angle">Ausrichtung im Venusquadrat</label>
+        <select id="angle"></select>
+      </div>
+      <div id="skytext"></div>
+      <div class="result">
+        <div class="resulthead">
+          <span id="whose">Dein Tipp</span>
+          <button id="copy" class="sub">
+            <i data-icon="copy"></i>
+            <span id="copytxt" role="status">Kopieren</span>
+          </button>
+        </div>
+        <div id="balls" role="group" aria-live="polite" aria-labelledby="whose"></div>
+        <input id="manual" hidden readonly aria-label="Tipp zum Kopieren" />
+      </div>
+    </section>
+    <figure>
+      <div id="views" aria-label="Darstellung" role="group">
+        <button data-state="line" aria-pressed="false">Siegel</button>
+        <button data-state="over" aria-pressed="true">Im Quadrat</button>
+        <button data-state="score" aria-pressed="false">Wertung</button>
+      </div>
+      <div class="disk">
+        <svg viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <radialGradient id="aura">
+              <stop offset=".62" stop-color="#6c3e8b" stop-opacity=".45" />
+              <stop offset="1" stop-color="#9b6bb1" stop-opacity="0" />
+            </radialGradient>
+            <path id="needle" d="M300 4 305 31 300 44 295 31Z" fill="#dbb57c" />
+          </defs>
+          <circle fill="url(#aura)" cx="300" cy="300" r="295" />
+          <g fill="none" stroke="#dbb277">
+            <circle cx="300" cy="300" r="278" opacity=".58" />
+            <circle cx="300" cy="300" r="255" opacity=".55" />
+            <circle cx="300" cy="300" r="264" opacity=".32" />
+            <circle cx="300" cy="300" r="245" opacity=".45" />
+            <g id="ticks"></g>
+          </g>
+          <g id="compass"></g>
+        </svg>
+        <div class="board" id="board" aria-label="Venusquadrat" role="group"></div>
+      </div>
+
+      <figcaption id="caption" aria-live="polite"></figcaption>
+    </figure>
+  </div>
+  <details class="info">
+    <summary>Wie entstehen die sechs Zahlen?</summary>
+    <div>
+      <p>
+        <strong>Das Zeichen</strong>
+        stammt aus einer Sammlung der 72 Siegel der
+        <i>Ars Goetia</i>
+        . Wir entfernen den beschrifteten Außenring, reduzieren die Striche auf ihre Mittellinien und
+        vereinfachen kleine Unebenheiten. Ein Klick auf das runde Siegel zeigt beide Fassungen.
+      </p>
+      <p>
+        <strong>Das Venusquadrat</strong>
+        enthält jede Zahl von 1 bis 49 genau einmal. In der korrigierten Fassung mit der 43 ergeben jede
+        Zeile, jede Spalte und beide Diagonalen jeweils 175. Das Siegel wird mittig eingepasst. Seine längere
+        Seite füllt 90 % des Quadrats.
+      </p>
+      <p>
+        <strong>Die Wertung</strong>
+        addiert die Länge aller Linienstücke in jedem Feld. Eine Feldbreite zählt als eine Einheit. Verläuft
+        eine Linie genau auf einer Grenze, zählt für jedes der beiden Felder die halbe Länge. Die sechs
+        höchsten Werte bestimmen den Tipp. Bei Gleichstand auf sechs Nachkommastellen hat die kleinere Zahl
+        Vorrang. Die Anzeige ist gerundet.
+      </p>
+      <p>
+        <strong>Der Mond</strong>
+        dreht auf Wunsch das Zeichen vor dem Einpassen im Uhrzeigersinn. Der Winkel entspricht der
+        geozentrischen ekliptikalen Länge des Mondes zum geplanten Ziehungstermin nach Berliner Ortszeit. Zur
+        Auswahl stehen die beiden nächsten regulären Ziehungen. Ohne Drehung liefert jedes Siegel immer
+        dieselben sechs Zahlen.
+      </p>
+    </div>
+  </details>
+  <div class="oracleSources">
+    <span>Das Siegelorakel ist eine erfundene Spielregel. Die Gewinnchancen bleiben gleich.</span>
+    <div>
+      <a
+        href="https://github.com/kvgrimorium/ars-goetia-svg-sigils"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Siegel von Grimorium · CC0
+      </a>
+      <a
+        href="https://archive.org/details/DeOccultaPhilosophiaLoc1533/page/n166/mode/1up"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Agrippa · 1533
+      </a>
+      <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">
+        Astronomy Engine
+      </a>
+    </div>
+  </div>
+  <dialog id="gallery" aria-labelledby="gallerytitle">
+    <div class="bar">
+      <h2 id="gallerytitle">Die 72 Siegel</h2>
+      <button class="arrow close" aria-label="Galerie schließen"><i data-icon="x"></i></button>
+    </div>
+    <div id="tiles"></div>
+  </dialog>
+  <dialog id="compare" aria-labelledby="comptitle">
+    <div class="bar">
+      <h2 id="comptitle"></h2>
+      <button class="arrow close" aria-label="Vergleich schließen"><i data-icon="x"></i></button>
+    </div>
+    <div class="pair">
+      <div>
+        <svg viewBox="0 0 1800 1800" aria-hidden="true"><path id="large" fill="currentColor" /></svg>
+        Siegelvorlage
+      </div>
+      <div>
+        <svg viewBox="0 0 700 700" aria-hidden="true">
+          <path
+            id="simple"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Vereinfachte Linien
+      </div>
+    </div>
+  </dialog>
+</section>

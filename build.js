@@ -1,4 +1,5 @@
 import { readFileSync as file, writeFileSync, mkdirSync } from 'node:fs';
+import { deflateRawSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { parse, csv } from './data.js';
 
@@ -13,7 +14,12 @@ const script = await build({
 const font = file('node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2').toString(
   'base64',
 );
-const licenses = ['fflate', '@fontsource-variable/dm-sans', 'lucide-static']
+const sealData = deflateRawSync(file('web/oracle/seals.json'), { level: 9 }).toString('base64');
+const displayFont = (style) =>
+  file(
+    'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-' + style + '.woff2',
+  ).toString('base64');
+const licenses = ['@fontsource/cormorant-garamond', 'fflate', '@fontsource-variable/dm-sans', 'lucide-static']
   .map((name) => read('node_modules/' + name + '/LICENSE'))
   .join('\n');
 // Inline the same vector in the header and the tab icon, including for offline use.
@@ -28,9 +34,14 @@ const html = read('web/index.html')
       '\n' +
       read('web/astro.css') +
       '\n' +
-      read('web/legal.css'),
+      read('web/legal.css') +
+      '\n' +
+      read('web/oracle/panel.css')
+        .replace('FONT_R', displayFont('normal'))
+        .replace('FONT_I', displayFont('italic')),
   )
   .replace('<!--LEGAL-->', () => read('web/legal.html'))
+  .replace('<!--ORACLE-->', () => read('web/oracle/panel.html').replace('SEALS_DATA', sealData))
   .replace('<!--ASTRO-->', () => read('web/astro.html'))
   .replace('<!--SKY-->', () => read('web/sky.svg'))
   .replace('<!--ART-->', () => read('web/balls.svg'))

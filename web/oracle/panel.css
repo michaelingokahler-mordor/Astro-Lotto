@@ -1,0 +1,838 @@
+@font-face {
+  font-family: Archive;
+  src: url(data:font/woff2;base64,FONT_R) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Archive;
+  src: url(data:font/woff2;base64,FONT_I) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  font-style: italic;
+}
+
+body.oracleOpen {
+  --ink: #fcf1da;
+  --gold: #e4b979;
+  --line: #eabb793e;
+  --pale: #cac1d1;
+  --primary: var(--gold);
+  --sub: #cfc2d5;
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse at 75% 48%, #342345 0%, #1b1429 29%, transparent 60%),
+    linear-gradient(125deg, #15121e, #0e0b15 70%);
+  min-height: 100vh;
+}
+.oracleOpen header {
+  background: #15121ecc;
+}
+.oracleOpen nav a,
+.oracleOpen footer a,
+.oracleOpen .responsible,
+.oracleOpen .age {
+  color: var(--pale);
+}
+.oracleOpen nav a[aria-current],
+.oracleOpen nav a:hover,
+.oracleOpen .responsible a,
+.oracleOpen footer a:hover {
+  color: var(--gold);
+}
+.oracleOpen .call {
+  border-color: var(--line);
+}
+.oracleOpen #refresh {
+  background: #281c31;
+  border-color: var(--line);
+  color: var(--gold);
+}
+.oracleOpen #asof:before {
+  box-shadow: 0 0 0 4px #21b67922;
+}
+.oracleOpen footer {
+  border-top: 1px solid var(--line);
+}
+#sealStars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+#oraclePanel {
+  font-size: 16px;
+  line-height: 1.6;
+}
+#oraclePanel .oracleLayout {
+  display: grid;
+  justify-content: space-between;
+  align-items: center;
+}
+#oraclePanel .step,
+#oraclePanel #whose,
+#oraclePanel label,
+#oraclePanel small {
+  font:
+    650 11px/1.4 DM,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+#oraclePanel .step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#oraclePanel .step:before {
+  content: '';
+  height: 1px;
+  width: 38px;
+  background: var(--gold);
+}
+#oraclePanel h1 {
+  font:
+    600 64px/0.96 Archive,
+    serif;
+  letter-spacing: -0.048em;
+}
+#oraclePanel h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+#oraclePanel p {
+  margin: 0 0 21px;
+  color: var(--pale);
+  max-width: 43ch;
+}
+#oraclePanel strong {
+  color: var(--ink);
+  font-weight: 620;
+}
+#oraclePanel button {
+  border-radius: 4px;
+  padding: 0 12px;
+  transition: filter 0.25s;
+}
+#oraclePanel button:hover {
+  filter: brightness(1.12);
+}
+#oraclePanel button:focus-visible,
+#oraclePanel select:focus-visible,
+#oraclePanel a:focus-visible {
+  outline: 2px solid #ffdc80;
+  outline-offset: 3px;
+}
+#oraclePanel button svg {
+  width: 21px;
+  height: 21px;
+}
+#oraclePanel .sub {
+  font-weight: 450;
+  font-size: 14px;
+  padding: 0;
+  min-height: 32px;
+}
+#oraclePanel figure {
+  margin: 0;
+  width: 100%;
+  max-width: 596px;
+  justify-self: center;
+}
+#oraclePanel .disk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+#oraclePanel .disk > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+}
+#oraclePanel .board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  width: 73%;
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 65px #10091bd0,
+    0 0 0 5px #1c1427,
+    0 0 0 6px #b58b5899,
+    0 0 0 10px #160f21,
+    0 0 0 11px #dca7654f;
+  background: radial-gradient(ellipse at 50% 30%, #31213f, #140f20 90%);
+  border: 1px solid #b19368;
+  isolation: isolate;
+}
+#oraclePanel .sealCell {
+  position: relative;
+  box-shadow: inset 0 0 0 0.45px #c79b647a;
+}
+#oraclePanel .sealCell span {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+#oraclePanel .chosen span {
+  color: #25132d;
+  background: radial-gradient(circle at 35% 20%, #fff5cf, #e9be78 66%, #b4743b);
+}
+#oraclePanel .trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+#oraclePanel figcaption {
+  color: #d4c6de;
+  text-align: center;
+}
+#oraclePanel figcaption b {
+  color: var(--gold);
+}
+#oraclePanel select {
+  border-radius: 4px;
+}
+#oraclePanel .oracleSources {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.65;
+  color: #cfc2d5;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+#oraclePanel .oracleSources > div {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#oraclePanel a {
+  color: #e4c9ac;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#oraclePanel .oracleLayout {
+  padding: 30px 0 25px;
+  grid-template-columns: 43% 52%;
+}
+#oraclePanel section {
+  padding: 0;
+}
+#oraclePanel h1 {
+  font-size: clamp(48px, 5.75vw, 76px);
+  margin: 18px 0 20px;
+}
+#oraclePanel p {
+  font-size: clamp(15px, 1.3vw, 17px);
+}
+#oraclePanel .finder,
+#oraclePanel .row,
+#oraclePanel .resulthead,
+#oraclePanel .bar,
+#oraclePanel .pair {
+  display: flex;
+  align-items: center;
+}
+#oraclePanel .finder {
+  gap: 5%;
+  margin: 12px auto 22px;
+}
+#oraclePanel #original {
+  background: none;
+  padding: 0;
+  min-height: 0;
+  border: none;
+  position: relative;
+  width: 28%;
+  border-radius: 50%;
+  color: #ecc888;
+  filter: drop-shadow(0 0 16px #f8b96c2a);
+}
+#oraclePanel #original > svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+#oraclePanel #original span {
+  border: 1px solid #977655;
+  color: #ffe0ac;
+  background: #281d30;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 2%;
+  right: 2%;
+  width: 30px;
+  height: 30px;
+}
+#oraclePanel #original span svg {
+  width: 16px;
+}
+#oraclePanel #original:hover {
+  color: #ffebbe;
+}
+#oraclePanel .choices {
+  flex: 1;
+  min-width: 0;
+}
+#oraclePanel label {
+  display: block;
+  letter-spacing: 0.16em;
+}
+#oraclePanel .row {
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+#oraclePanel select,
+#oraclePanel .arrow {
+  border: 1px solid #d5ab7759;
+  background: #211929;
+  color: var(--ink);
+  height: 46px;
+  font-weight: 510;
+}
+#oraclePanel select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font:
+    500 16px DM,
+    sans-serif;
+  line-height: 1.2;
+  padding: 0 36px 0 13px;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23e4b979' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+#oraclePanel select:hover,
+#oraclePanel .arrow:hover {
+  border-color: var(--gold);
+}
+#oraclePanel .arrow {
+  padding: 0;
+  width: 42px;
+  min-height: 0;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+#oraclePanel .sub {
+  display: inline-flex;
+  gap: 8px;
+  color: #e3c9a8;
+  text-decoration: none;
+}
+#oraclePanel .sub:hover {
+  text-decoration: underline;
+}
+#oraclePanel .sub svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.6;
+}
+#oraclePanel #angle {
+  margin: 8px auto 0;
+}
+#oraclePanel #skytext {
+  margin-top: 7px;
+  line-height: 1.4;
+  font-size: 13px;
+  color: var(--pale);
+}
+#oraclePanel .result {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#oraclePanel .resulthead,
+#oraclePanel .bar {
+  justify-content: space-between;
+  gap: 8px;
+}
+#oraclePanel #balls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3.2%;
+  margin-top: 10px;
+}
+#oraclePanel #balls button {
+  border: 1px solid #faddab;
+  background: radial-gradient(circle at 38% 18%, #ffedc8, #efc683 67%, #b77a40);
+  color: #32202a;
+  font:
+    600 clamp(24px, 2.4vw, 36px)/1 Archive,
+    Georgia,
+    serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.04em;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  box-shadow:
+    0 3px 14px #10081a99,
+    inset 0 0 0 3px #efc281,
+    inset 0 0 0 4px #90572975;
+}
+#oraclePanel #balls button:hover,
+#oraclePanel #balls button.active {
+  box-shadow:
+    0 0 24px #fcd18f4d,
+    0 0 0 3px #1a1324,
+    0 0 0 4px #fcd18fc0;
+}
+#oraclePanel #manual {
+  background: #211929;
+  color: #fee3b4;
+  font:
+    16px DM,
+    sans-serif;
+  width: 100%;
+  padding: 8px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+}
+#oraclePanel #views {
+  display: flex;
+  margin: 0 auto 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  width: max-content;
+  background: #130f1a;
+}
+#oraclePanel #views button {
+  min-height: 35px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  padding: 0 18px;
+  background: transparent;
+  color: var(--pale);
+  border: 1px solid transparent;
+}
+#oraclePanel #views [aria-pressed='true'] {
+  color: #ffe0ad;
+  background: #47313b;
+  border-color: #e4b97980;
+}
+#oraclePanel #views button:hover {
+  color: #f4d6aa;
+}
+#oraclePanel .board {
+  container-type: inline-size;
+}
+#oraclePanel .sealCell {
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #d4c2c7;
+  font:
+    500 3.45cqi/1 DM,
+    sans-serif;
+  place-items: initial;
+  display: block;
+  transition: background 0.15s;
+}
+#oraclePanel .sealCell.chosen {
+  box-shadow:
+    inset 0 0 0 1px #e6b874ab,
+    inset 0 0 18px #f4c18b1f;
+  background: #733e4a77;
+}
+#oraclePanel .sealCell span {
+  position: absolute;
+  top: 6%;
+  left: 5%;
+  width: 37.5%;
+  text-shadow:
+    0 0 3px #1d1429,
+    0 0 5px #1d1429;
+}
+#oraclePanel .chosen span {
+  font-weight: 760;
+  text-shadow: none;
+  box-shadow: 0 0 12px #fbcb8050;
+}
+#oraclePanel .sealCell b {
+  display: none;
+}
+#oraclePanel .sealCell:hover,
+#oraclePanel .sealCell.active,
+#oraclePanel .sealCell:focus-visible {
+  background: #ae796951;
+  box-shadow: inset 0 0 0 2px #ffdaa0;
+  filter: none;
+}
+#oraclePanel .sealCell:focus-visible {
+  outline-offset: 0;
+}
+#oraclePanel .trace path {
+  stroke: #ffe3a8;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 0 4px #ffae5360);
+}
+#oraclePanel #board[data-view='line'] .sealCell {
+  visibility: hidden;
+}
+#oraclePanel #board[data-view='line'] .trace path {
+  stroke-width: 5.5;
+}
+#oraclePanel #board[data-view='score'] .trace {
+  display: none;
+}
+#oraclePanel #board[data-view='score'] .sealCell span {
+  left: 31.25%;
+  top: 9%;
+}
+#oraclePanel #board[data-view='score'] .sealCell b {
+  display: block;
+  position: absolute;
+  bottom: 13%;
+  font:
+    500 3.1cqi/1 DM,
+    sans-serif;
+  color: var(--pale);
+  width: 100%;
+  text-align: center;
+}
+#oraclePanel #board[data-view='score'] .chosen b {
+  color: #ffdf9a;
+}
+#oraclePanel #board[data-view='score'] .sealCell.empty {
+  opacity: 0.62;
+}
+#oraclePanel figcaption {
+  font-size: 14px;
+  letter-spacing: 0.005em;
+  line-height: 1.45;
+  min-height: 23px;
+  margin-top: 4px;
+}
+#oraclePanel .info {
+  width: 100%;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+  color: var(--gold);
+}
+#oraclePanel summary {
+  cursor: pointer;
+  font-size: 15px;
+  width: fit-content;
+}
+#oraclePanel .info > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 30px;
+  margin: 16px 0;
+}
+#oraclePanel .info p {
+  font-size: 14px;
+  max-width: none;
+  margin: 0;
+}
+#oraclePanel dialog {
+  background: radial-gradient(ellipse at 70% 20%, #2d203a, #17111f);
+  border: 1px solid #cca97889;
+  color: var(--ink);
+  border-radius: 8px;
+  width: min(93vw, 835px);
+  padding: 0 24px 24px;
+  max-height: 85dvh;
+}
+#oraclePanel dialog::backdrop {
+  background: #0b0615db;
+  backdrop-filter: blur(5px);
+}
+#oraclePanel .bar {
+  position: sticky;
+  top: 0;
+  padding: 14px 0;
+  z-index: 3;
+  background: linear-gradient(to bottom, #201728 85%, #20172800);
+}
+#oraclePanel .bar h2 {
+  font:
+    600 clamp(30px, 5vw, 41px)/1 Archive,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+#oraclePanel .close {
+  height: 40px;
+}
+#oraclePanel .pair {
+  gap: 7%;
+  margin: 25px 0 12px;
+}
+#oraclePanel .pair div {
+  text-align: center;
+  width: 46.5%;
+  color: #dfc5ac;
+  font-size: 15px;
+}
+#oraclePanel .pair svg {
+  width: 100%;
+  color: #f1ce94;
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 20px;
+}
+#oraclePanel #tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+#oraclePanel #tiles button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: #130e1a66;
+  font:
+    500 13px/1.3 DM,
+    sans-serif;
+  padding: 12px 4px 10px;
+  gap: 9px;
+}
+#oraclePanel #tiles button:hover,
+#oraclePanel #tiles [aria-pressed='true'] {
+  background: #533443;
+  border-color: var(--gold);
+}
+#oraclePanel #tiles svg {
+  width: 85%;
+  height: auto;
+  aspect-ratio: 1;
+  color: #ebc183;
+}
+#oraclePanel #tiles small {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+@media (min-width: 851px) and (max-width: 1090px) {
+  #oraclePanel .choices .arrow {
+    width: 30px;
+  }
+  #oraclePanel .choices select {
+    font-size: 14px;
+    padding-left: 9px;
+    padding-right: 25px;
+    background-position: right 5px center;
+  }
+  #oraclePanel .finder {
+    gap: 3%;
+  }
+  #oraclePanel #original {
+    width: 25%;
+  }
+  #oraclePanel #original span {
+    width: 24px;
+    height: 24px;
+  }
+  #oraclePanel .row {
+    gap: 4px;
+  }
+  #oraclePanel .direction select {
+    font-size: 14px;
+  }
+}
+@media (max-width: 850px) {
+  #oraclePanel .oracleLayout {
+    width: min(100%, 560px);
+    margin: auto;
+    grid-template-columns: 100%;
+    gap: 26px;
+    padding: 20px 0;
+  }
+  #oraclePanel h1 {
+    font-size: clamp(38px, 12.5vw, 66px);
+    margin: 12px auto 14px;
+  }
+  #oraclePanel .finder {
+    margin: 14px 0 16px;
+    gap: 4%;
+  }
+  #oraclePanel #original {
+    width: 26%;
+  }
+  #oraclePanel #original span {
+    width: 25px;
+    height: 25px;
+  }
+  #oraclePanel .row {
+    gap: 4px;
+    margin: 6px 0 0;
+  }
+  #oraclePanel .arrow {
+    width: 36px;
+  }
+  #oraclePanel #balls button {
+    font-size: clamp(21px, 6.6vw, 35px);
+  }
+  #oraclePanel .result {
+    padding-top: 8px;
+    margin-top: 13px;
+  }
+  #oraclePanel #balls {
+    margin-top: 5px;
+  }
+  #oraclePanel .info {
+    width: min(100%, 560px);
+  }
+  #oraclePanel .info > div {
+    grid-template-columns: 100%;
+  }
+  #oraclePanel .sealCell {
+    font-size: max(11px, 3.55cqi);
+  }
+  #oraclePanel #board[data-view='score'] .sealCell b {
+    font-size: max(10px, 3.2cqi);
+  }
+  #oraclePanel #views {
+    margin-bottom: 10px;
+  }
+  #oraclePanel dialog {
+    padding: 0 13px 15px;
+  }
+  #oraclePanel .pair div {
+    font-size: 13px;
+  }
+  #oraclePanel #tiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  #oraclePanel #tiles button {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+@media (max-width: 480px) {
+  #oraclePanel #views button {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  #oraclePanel figcaption {
+    font-size: 13px;
+  }
+  #oraclePanel .board {
+    width: 81%;
+  }
+  #oraclePanel select {
+    font-size: 14px;
+    padding: 0 23px 0 9px;
+    background-position: right 6px center;
+  }
+  #oraclePanel .arrow {
+    width: 33px;
+  }
+  #oraclePanel #skytext {
+    font-size: 12px;
+  }
+  #oraclePanel .sub {
+    font-size: 13px;
+  }
+  #oraclePanel .sealCell span {
+    width: 44%;
+    left: 2%;
+    top: 3%;
+  }
+  #oraclePanel #board[data-view='score'] .sealCell span {
+    left: 28%;
+  }
+}
+@media (max-width: 365px) {
+  #oraclePanel .row .arrow {
+    display: none;
+  }
+  #oraclePanel #original {
+    width: 29%;
+  }
+  #oraclePanel #tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+#oraclePanel .arrow {
+  background: #281c31;
+}
+#oraclePanel .arrow:hover {
+  background: #423046;
+}
+#oraclePanel #board[data-view='over'] .east span {
+  left: auto;
+  right: 5%;
+}
+#oraclePanel #board[data-view='over'] .south span {
+  top: auto;
+  bottom: 6%;
+}
+@media (max-width: 480px) {
+  #oraclePanel #board[data-view='over'] .east span {
+    right: 2%;
+  }
+  #oraclePanel #board[data-view='over'] .south span {
+    bottom: 3%;
+  }
+}
+
+@media (max-width: 850px) {
+  #oraclePanel p {
+    max-width: 100%;
+    margin-bottom: 13px;
+  }
+  #oraclePanel .step {
+    font-size: 10px;
+  }
+  #oraclePanel .board {
+    width: 76%;
+  }
+  #oraclePanel .oracleSources {
+    width: min(100%, 560px);
+    margin: auto;
+  }
+}
+@media (max-width: 510px) {
+  #oraclePanel .board {
+    box-shadow:
+      0 0 0 3px #1c1427,
+      0 0 0 4px #b58b58aa;
+  }
+  #oraclePanel .oracleSources > div {
+    gap: 10px;
+  }
+}
+@media (max-width: 480px) {
+  #oraclePanel .board {
+    width: 81%;
+  }
+}

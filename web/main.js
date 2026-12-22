@@ -1,3 +1,4 @@
+import { setupOracle } from './oracle/view.js';
 import { setupAstro } from './astro-view.js';
 import { parse, csv, download, merge, expected, stats, aboveAverage, filterDraws } from '../data.js';
 
@@ -292,13 +293,18 @@ function switchView(next) {
   render();
 }
 const appTitle = document.title;
+let displayOracle;
 function legalPage() {
   return location.hash === '#impressum' || location.hash === '#datenschutz';
 }
 function route() {
   const legal = legalPage();
   const heading = legal ? el(location.hash.slice(1)).querySelector('h1') : null;
-  document.title = legal ? heading.textContent + ' – LottoRadar' : appTitle;
+  const oracle = location.hash === '#siegelorakel';
+  const pageName = heading?.textContent ?? (oracle ? 'Siegelorakel' : '');
+  document.title = pageName ? pageName + ' – Sabnocks LottoRadar' : appTitle;
+  document.body.classList.toggle('oracleOpen', oracle);
+  document.querySelector('meta[name="theme-color"]').content = oracle ? '#15121e' : '#5834d9';
   for (const a of document.querySelectorAll('.legalLinks a')) {
     if (a.hash === location.hash) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -308,10 +314,13 @@ function route() {
   const astro = location.hash === '#astro';
   el('archive').hidden = !archive;
   el('astroPanel').hidden = !astro;
-  el('latestHero').hidden = astro;
-  el('statistics').hidden = archive || astro;
+  el('oraclePanel').hidden = !oracle;
+  if (oracle) displayOracle ??= setupOracle(el('oraclePanel'));
+  displayOracle?.();
+  el('latestHero').hidden = astro || oracle;
+  el('statistics').hidden = archive || astro || oracle;
   document.querySelectorAll('nav a').forEach((a) => {
-    if (!legal && a.hash === (archive || astro ? location.hash : '#statistik'))
+    if (!legal && a.hash === (archive || astro || oracle ? location.hash : '#statistik'))
       a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
@@ -537,5 +546,8 @@ window.addEventListener('online', () => {
   check();
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) check();
+  if (!document.hidden) {
+    displayOracle?.();
+    check();
+  }
 });
