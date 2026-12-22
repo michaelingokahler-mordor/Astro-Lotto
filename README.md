@@ -4,16 +4,15 @@ LottoRadar zeigt Häufigkeiten, Ziehungspausen und Ergebnisse des deutschen LOTT
 
 **Glücksspiel kann süchtig machen.** Spielteilnahme ab 18 Jahren. Das Bundesinstitut für Öffentliche Gesundheit bietet [kostenlose und anonyme Beratung](https://www.check-dein-spiel.de/hilfe-fuer-spieler/telefon-beratung/) unter 0800 1 37 27 00. Über LottoRadar kannst du keine Spielscheine abgeben.
 
-## Auf GitHub Pages veröffentlichen
+## GitHub Pages
 
-1. Entpacke das Projekt und übernimm den Inhalt ins Hauptverzeichnis deines Repositorys. Die fertige Seite liegt unter `docs/index.html`.
-2. Öffne im Repository **Settings → Pages**. Wähle unter **Build and deployment** als Quelle **Deploy from a branch**.
-3. Wähle den Branch mit dem Projekt, zum Beispiel `main`, und den Ordner **/docs**. Klicke auf **Save**.
-4. Öffne nach der Bereitstellung den Link unter **Settings → Pages**. Mit `#astro` am Ende der Adresse gelangst du direkt zum Astro-Tipp.
+[Statistik](https://michaelingokahler-mordor.github.io/Astro-Lotto/) · [Ziehungspausen](https://michaelingokahler-mordor.github.io/Astro-Lotto/#vergleich) · [Astro-Tipp](https://michaelingokahler-mordor.github.io/Astro-Lotto/#astro) · [Impressum](https://michaelingokahler-mordor.github.io/Astro-Lotto/#impressum) · [Datenschutz](https://michaelingokahler-mordor.github.io/Astro-Lotto/#datenschutz)
 
-Die fertige HTML-Datei läuft auch in einem Unterverzeichnis. Für GitHub Pages sind weder Node.js noch API-Schlüssel erforderlich. Das Archiv aktualisiert sich bei den Besuchern im Browser. Bei geschlossener Seite läuft auf GitHub Pages kein Hintergrundprozess.
+Der Quellcode und die fertige Datei `docs/index.html` liegen auf `main`. GitHub Pages veröffentlicht den Inhalt des Branches `gh-pages` aus dessen Stammverzeichnis. Änderungen auf `main` allein ändern die öffentliche Website nicht.
 
-Wenn du den Code änderst, führe mit Node.js ab 24.5 im Projektordner `npm ci`, `npm test` und `npm run build` aus. Übernimm die neu erzeugte `docs/index.html` zusammen mit den geänderten Quelldateien ins Repository.
+Für eine neue Version brauchst du Node.js ab 24.5. Führe im Projektordner `npm ci`, `npm test` und `npm run build` aus. Prüfe `docs/index.html` und übernimm sie zusammen mit den geänderten Quelldateien in `main`. Übertrage anschließend den Inhalt von `docs/` einschließlich `.nojekyll` in das Stammverzeichnis des Branches `gh-pages`. Überprüfe nach dem Push unter **Actions → pages build and deployment**, ob die Veröffentlichung erfolgreich war.
+
+Für den Betrieb auf GitHub Pages brauchst du weder Node.js noch API-Schlüssel. Das Archiv aktualisiert sich bei den Besuchern im Browser. Bei geschlossener Seite läuft auf GitHub Pages kein Hintergrundprozess.
 
 ## Direkt verwenden
 
