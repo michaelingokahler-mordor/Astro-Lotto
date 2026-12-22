@@ -4,7 +4,7 @@
     <div class="hero-text">
       <div class="astroEyebrow"><i data-icon="sparkles"></i> LOTTO 6aus49</div>
       <h1>Dein Astro-Tipp</h1>
-      <p>Dein Sternzeichen und der Himmel an deinem Geburtstag ergeben zwei persönliche Zahlenreihen.</p>
+      <p>Sechs Zahlen für dein Sternzeichen und sechs aus den Planetenständen an deinem Geburtstag.</p>
     </div>
   </div>
   <div class="astroLayout">
@@ -18,19 +18,22 @@
       <p class="privacy" id="birthPrivacy"><i data-icon="shield-check"></i><span>Dein Geburtsdatum bleibt in diesem Tab. Es wird weder versendet noch dauerhaft gespeichert. <a href="#datenschutz">Datenschutz</a></span></p>
       <div class="birthReference">
         <h3><i data-icon="moon-star"></i>Himmel am Geburtstag</h3>
-        <p>Wir berechnen die Stellungen von Mond und Planeten für 12 Uhr UTC an deinem Geburtstag. So bleiben beide Reihen für dein Geburtsdatum gleich.</p>
+        <p>Die erste Reihe gilt für dein Sternzeichen. Für die zweite berechnen wir die Positionen von Mond und Planeten an deinem Geburtstag um 12 Uhr UTC.</p>
       </div>
     </form>
     <div class="card astroResult">
       <h2 id="tipTitle" aria-live="polite" tabindex="-1"></h2>
+      <div class="astroLegend">
+        <span><i data-icon="history"></i>Aktuelle Pause <span class="gapRamp" aria-hidden="true"></span> kurz bis lang</span>
+        <span><b class="goldMark" aria-hidden="true">★</b> Top 5 nach Häufigkeit seit 1955</span>
+      </div>
       <section class="astroRow starPick" aria-labelledby="signTitle">
         <div class="astroTop">
-          <h3 id="signTitle"><i data-icon="star"></i>Sternzeichenreihe</h3>
+          <h3 id="signTitle"><i data-icon="star"></i>Sternzeichenreihe <span id="signName"></span></h3>
           <button id="copyTip" class="outline" type="button" aria-label="Sternzeichenreihe kopieren" title="Sternzeichenreihe kopieren"><i data-icon="copy"></i></button>
         </div>
         <div id="tipBalls" class="astroBalls" aria-live="polite"></div>
         <input type="text" readonly hidden id="copyText" aria-label="Sternzeichenreihe zum Kopieren">
-        <p id="signStory"></p>
       </section>
       <section class="astroRow planetPick" aria-labelledby="planetTitle">
         <div class="astroTop">
@@ -39,12 +42,13 @@
         </div>
         <div id="planetBalls" class="astroBalls" aria-live="polite"></div>
         <input type="text" readonly hidden id="planetCopyText" aria-label="Planetenreihe zum Kopieren">
-        <p>Jeder der sechs Planeten liefert eine Zahl. Der Mond ist der Ausgangspunkt für die Winkel.</p>
       </section>
+      <p class="astroHint">Die Zahl neben der Uhr gibt die Pause in Ziehungen an. Wähle eine Kugel für Häufigkeit, Rang und letzte Treffer.</p>
       <details id="astroExplanation">
         <summary>Rechenweg und Quellen</summary>
-        <p><strong>Sternzeichenreihe.</strong> Wir zählen die Zahlen deines Sternzeichens bis zum Geburtstag im Monat durch und nehmen diesen und den nächsten Eintrag. Am Ende beginnt die Reihe von vorn. <span id="signRule"></span> Merkur, Venus, Jupiter und Saturn ergänzen die Reihe.</p>
-        <p>Die Zahlen und die Kalendergrenzen der Sternzeichen stammen von <a id="astroSource" target="_blank" rel="noopener noreferrer">ZodiacSign.com</a>. An Übergangstagen kann das tatsächliche Sonnenzeichen abweichen.</p>
+        <p><strong>Sternzeichenreihe.</strong> Für jedes Sternzeichen sind sechs feste Zahlen hinterlegt. Die Kalendergrenzen und die ersten Zahlen stammen von <a id="astroSource" target="_blank" rel="noopener noreferrer">ZodiacSign.com</a>. <span id="signRule"></span></p>
+        <p id="signSupplement">Für kürzere Reihen übernehmen wir die ersten noch fehlenden Zahlen desselben Zeichens aus <a href="https://www.lottosachsenanhalt.de/imperia/md/images/pfe-ltsa/lotto_aktuell_2_ausgabe_2023.pdf#page=12" target="_blank" rel="noopener noreferrer">LOTTO aktuell, Oktober bis Dezember 2023, S. 12–13 (PDF)</a> in der gedruckten Reihenfolge. <span id="extraNumbers"></span></p>
+        <p>An den Übergangstagen kann das tatsächliche Sonnenzeichen von der Kalendertabelle abweichen.</p>
         <p><strong>Planetenreihe.</strong> Wir nehmen Merkur, Venus, Mars, Jupiter, Saturn und Uranus in dieser Reihenfolge. <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> berechnet die Positionen von der Erde aus für 12 Uhr UTC am Geburtstag. Diese feste Uhrzeit ersetzt die unbekannte Geburtszeit.</p>
         <p>Ab der Position des Mondes teilen wir den Kreis in Richtung zunehmender ekliptischer Länge in 49 gleich große Abschnitte. Bei 0° beginnt Abschnitt 1. Die Nummer des Abschnitts ergibt die Zahl des Planeten.</p>
         <table class="skyTable">
@@ -52,8 +56,10 @@
           <thead><tr><th scope="col">Planet</th><th scope="col">Winkel ab Mond</th><th scope="col">Abschnitt</th></tr></thead>
           <tbody id="skyPositions"></tbody>
         </table>
-        <p>In jeder Reihe prüfen wir die Zahlen separat. Ist eine Zahl belegt, nehmen wir die nächste freie Zahl. Nach der 49 geht es bei 1 weiter. Die beiden Sternzeichenzahlen haben in der ersten Reihe Vorrang.</p>
+        <p>Wenn in der Planetenreihe eine Zahl schon belegt ist, rücken wir zur nächsten freien Zahl vor. Nach der 49 geht es bei 1 weiter. Dieselbe Zahl kann in beiden Reihen vorkommen.</p>
         <div id="adjustments"></div>
+        <p><strong>Farben.</strong> Je länger die aktuelle Pause, desto dunkler die Kugel. Bei 0 war die Zahl in der letzten Ziehung dabei. Goldene Ziffern mit Stern markieren die fünf häufigsten Hauptzahlen. Bei gleicher Häufigkeit steht die kleinere Zahl zuerst.</p>
+        <p id="archiveScope"></p>
         <p>Die Zuordnung ist eine Spielidee. Die Gewinnchancen bleiben gleich.</p>
       </details>
     </div>

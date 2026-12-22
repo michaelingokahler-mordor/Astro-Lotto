@@ -2,7 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { zipSync, strToU8 } from 'fflate';
-import { parse, csv, stats, aboveAverage, merge, expected, readWestLotto, filterDraws } from './data.js';
+import {
+  parse,
+  csv,
+  stats,
+  ballMarkers,
+  aboveAverage,
+  merge,
+  expected,
+  readWestLotto,
+  filterDraws,
+} from './data.js';
 
 const draws = parse(readFileSync('draws.csv', 'utf8'));
 const history = draws.filter((d) => d.date <= '2026-12-19');
@@ -168,4 +178,39 @@ test('Die Abweichung ist die aktuelle Pause abzüglich der durchschnittlichen Pa
     assert.equal(rows[0].gapDelta.toFixed(2), expected);
     for (const row of rows) assert.equal(row.gapDelta, row.gap - row.avgGap);
   }
+});
+
+test('Kugeln werden mit der aktuellen Pause aller 49 Zahlen dunkler, unabhängig von der Häufigkeit', () => {
+  const items = [16, 4, 1, 0, null, 4].map((gap, i) => ({ n: i + 1, gap, count: i === 4 ? 0 : i + 1 }));
+  const copy = structuredClone(items);
+  const markers = ballMarkers(items);
+  assert.deepEqual(
+    [...markers.values()].map(({ depth }) => depth),
+    [1, 0.5, 0.25, 0, 0, 0.5],
+  );
+  assert.deepEqual(markers.get(5), { gap: null, depth: 0, count: 0, frequent: false });
+  assert.equal(ballMarkers([{ n: 1, count: 1, gap: 0 }]).get(1).depth, 0);
+  assert.deepEqual(items, copy);
+});
+
+test('Bei Gleichstand um den fünften Platz wird die kleinere Zahl hervorgehoben', () => {
+  const items = [6, 5, 4, 3, 2, 1].map((n) => ({ n, gap: 1, count: n > 2 ? 10 : 9 }));
+  const markers = ballMarkers(items);
+  assert.deepEqual(
+    items.filter(({ n }) => markers.get(n).frequent).map(({ n }) => n),
+    [6, 5, 4, 3, 1],
+  );
+});
+
+test('Aktualisierte Archivdaten ändern die Markierungen', () => {
+  const before = ballMarkers(stats(history));
+  assert.deepEqual(
+    [...before].filter(([, m]) => m.frequent).map(([n]) => n),
+    [6, 11, 26, 32, 49],
+  );
+  assert.equal(before.get(2).gap, 38);
+  const after = ballMarkers(stats([...history, { date: '2026-12-23', numbers: [1, 2, 3, 4, 5, 6] }]));
+  assert.equal(after.get(2).count, before.get(2).count + 1);
+  assert.equal(after.get(2).depth, 0);
+  assert.equal(after.get(32).gap, 1);
 });

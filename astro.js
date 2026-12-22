@@ -1,20 +1,21 @@
 import { Body, Ecliptic, GeoVector } from 'astronomy-engine';
 
-// Fixed calendar boundaries and lucky numbers from the individual sign
-// profiles at https://www.zodiacsign.com/zodiac-signs/{slug}/ .
+// Fields: start date, sign, slug, original ZodiacSign.com numbers, LOTTO aktuell numbers.
+// Keep all original entries. For shorter profiles use the first unused entries from
+// LOTTO Sachsen-Anhalt, LOTTO aktuell Oct–Dec 2023, pp. 12–13, in printed order.
 const signs = [
-  [120, 'Wassermann', 'aquarius', [4, 7, 11, 22, 29]],
-  [219, 'Fische', 'pisces', [3, 9, 12, 15, 18, 24]],
-  [321, 'Widder', 'aries', [1, 8, 17]],
-  [420, 'Stier', 'taurus', [2, 6, 9, 12, 24]],
-  [521, 'Zwillinge', 'gemini', [5, 7, 14, 23]],
-  [621, 'Krebs', 'cancer', [2, 3, 15, 20]],
-  [723, 'Löwe', 'leo', [1, 3, 10, 19]],
-  [823, 'Jungfrau', 'virgo', [5, 14, 15, 23, 32]],
-  [923, 'Waage', 'libra', [4, 6, 13, 15, 24]],
-  [1023, 'Skorpion', 'scorpio', [8, 11, 18, 22]],
-  [1122, 'Schütze', 'sagittarius', [3, 7, 9, 12, 21]],
-  [1222, 'Steinbock', 'capricorn', [4, 8, 13, 22]],
+  [120, 'Wassermann', 'aquarius', [4, 7, 11, 22, 29], [6, 10, 11, 25, 38, 40]],
+  [219, 'Fische', 'pisces', [3, 9, 12, 15, 18, 24], [9, 10, 24, 31, 37, 41]],
+  [321, 'Widder', 'aries', [1, 8, 17], [2, 7, 11, 35, 36, 40]],
+  [420, 'Stier', 'taurus', [2, 6, 9, 12, 24], [10, 15, 18, 26, 29, 40]],
+  [521, 'Zwillinge', 'gemini', [5, 7, 14, 23], [13, 14, 24, 33, 48, 49]],
+  [621, 'Krebs', 'cancer', [2, 3, 15, 20], [6, 8, 22, 37, 40, 42]],
+  [723, 'Löwe', 'leo', [1, 3, 10, 19], [1, 4, 33, 38, 42, 45]],
+  [823, 'Jungfrau', 'virgo', [5, 14, 15, 23, 32], [22, 27, 30, 31, 36, 46]],
+  [923, 'Waage', 'libra', [4, 6, 13, 15, 24], [8, 12, 27, 21, 42, 43]],
+  [1023, 'Skorpion', 'scorpio', [8, 11, 18, 22], [15, 19, 22, 41, 44, 48]],
+  [1122, 'Schütze', 'sagittarius', [3, 7, 9, 12, 21], [3, 8, 30, 34, 39, 45]],
+  [1222, 'Steinbock', 'capricorn', [4, 8, 13, 22], [12, 15, 26, 31, 34, 49]],
 ];
 
 const berlin = new Intl.DateTimeFormat('sv-SE', {
@@ -66,8 +67,10 @@ export function birthday(raw, now = new Date()) {
     date.toISOString().slice(0, 10) > today(now)
   )
     return null;
-  const [, sign, slug, options] = signs.findLast(([start]) => m * 100 + d >= start) ?? signs.at(-1);
-  return { day: d, sign, slug, options, date };
+  const [, sign, slug, profile, published] =
+    signs.findLast(([start]) => m * 100 + d >= start) ?? signs.at(-1);
+  const additions = published.filter((n) => !profile.includes(n)).slice(0, 6 - profile.length);
+  return { sign, slug, profile, additions, date };
 }
 
 // Apparent geocentric ecliptic longitude in the true ecliptic of date.
@@ -92,7 +95,7 @@ export function skyAt(time) {
   return sky;
 }
 
-// The same sector may be occupied in one row and free in the other.
+// Resolve repeated planet sectors within the planet row only.
 function resolveRow(candidates) {
   const used = new Set();
   return candidates.map((ball) => {
@@ -103,16 +106,12 @@ function resolveRow(candidates) {
   });
 }
 
-export function createTip({ day, options, date }) {
+export function createTip({ profile, additions, date }) {
   const sky = skyAt(date);
   const positions = Object.keys(planets).map((source) => {
     const angle = (sky[source] - sky.moon + 360) % 360;
     return { source, angle, original: Math.floor((angle * 49) / 360) + 1 };
   });
-  const signRow = resolveRow([
-    { source: 'sign', original: options[(day - 1) % options.length] },
-    { source: 'sign', original: options[day % options.length] },
-    ...positions.filter(({ source }) => source !== 'mars' && source !== 'uranus'),
-  ]);
+  const signRow = [...profile, ...additions].map((n) => ({ source: 'sign', n }));
   return { sky, signRow, planetRow: resolveRow(positions) };
 }

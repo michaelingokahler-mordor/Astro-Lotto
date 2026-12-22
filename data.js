@@ -158,6 +158,30 @@ export function stats(draws, weekdayHistory = draws) {
   return items;
 }
 
+// Compare all 49 numbers in the same archive, independently of dashboard filters.
+// The square root keeps short pauses distinguishable even with a long outlier.
+export function ballMarkers(items) {
+  const maxGap = Math.max(1, ...items.map(({ gap }) => gap ?? 0));
+  const top = new Set(
+    [...items]
+      .filter(({ count }) => count > 0)
+      .sort((a, b) => b.count - a.count || a.n - b.n)
+      .slice(0, 5)
+      .map(({ n }) => n),
+  );
+  return new Map(
+    items.map(({ n, gap, count }) => [
+      n,
+      {
+        count,
+        gap,
+        frequent: top.has(n),
+        depth: gap === null ? 0 : Math.sqrt(gap / maxGap),
+      },
+    ]),
+  );
+}
+
 // Only rank positive differences. Round after sorting, for display only.
 export function aboveAverage(items) {
   return items

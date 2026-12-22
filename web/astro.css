@@ -153,7 +153,8 @@
 }
 .astroTop h3 {
   margin: 0;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   font-size: 17px;
   letter-spacing: -0.3px;
 }
@@ -183,6 +184,8 @@
 }
 .astroNumber {
   display: flex;
+  border-radius: 12px;
+  transition: transform 0.15s;
   align-items: center;
   flex-direction: column;
   gap: 8px;
@@ -191,30 +194,89 @@
   color: var(--num);
   font-size: clamp(10px, 2.4cqi, 13px);
 }
-.shortOrigin {
-  display: none;
+
+.astroLegend,
+.astroLegend > span,
+.gapCount {
+  display: flex;
+  align-items: center;
 }
-@container (max-width: 500px) {
-  .longSign .numberOrigin {
-    display: none;
-  }
-  .longSign .shortOrigin {
-    display: inline;
-  }
+.astroLegend {
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  margin: 14px 0 18px;
+  color: #524e6d;
+  font-size: 13px;
+  font-weight: 550;
+}
+.astroLegend > span {
+  gap: 6px;
+}
+.astroLegend svg {
+  width: 15px;
+  height: 15px;
+}
+.gapRamp {
+  width: 57px;
+  height: 10px;
+  background: linear-gradient(90deg, #8263f4, #462ba7, #160e35);
+  border-radius: 9px;
+}
+.goldMark,
+.frequent .luckyBall::after {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #754100;
+  background: #ffdf65;
+  font-size: 12px;
+  height: 18px;
+  width: 18px;
+  line-height: 1;
+}
+#signName {
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 650;
+  color: var(--num);
+  background: #efeaff;
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+.astroNumber:hover,
+.astroNumber:focus-visible {
+  transform: translateY(-2px);
+}
+.gapCount {
+  gap: 4px;
+  color: #565270;
+  font-size: 12px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.gapCount svg {
+  width: 13px;
+  height: 13px;
+}
+.astroHint {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #616179;
+  margin: 14px 0 0;
 }
 .starPick {
-  --shine: #ac92ff;
-  --base: #6940ec;
-  --edge: #472195;
+  --hue: 254;
+  --light: 57%;
   --num: #5932c8;
 }
 .planetPick {
-  --shine: #97c8ff;
-  --base: #327ee4;
-  --edge: #1a4ba6;
+  --hue: 218;
+  --light: 46%;
   --num: #215fad;
 }
 .luckyBall {
+  position: relative;
+  --tone: calc(var(--light) * (1 - 0.76 * var(--depth)));
   width: min(100%, 74px);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -222,28 +284,89 @@
   place-items: center;
   box-shadow:
     inset 0 1px 2px #ffffff77,
-    inset 0 -4px 5px #37268029,
+    inset 0 -4px 5px #23165038,
     0 3px 6px #39266b29;
-  background: radial-gradient(
-    circle at 37% 19%,
-    var(--shine),
-    var(--base) 47%,
-    var(--edge) 87%,
-    var(--shine)
-  );
+  background:
+    radial-gradient(ellipse at 34% 15%, #ffffff66, transparent 31%),
+    radial-gradient(
+      circle at 45% 36%,
+      hsl(var(--hue) 81% var(--tone)) 24%,
+      hsl(var(--hue) 78% calc(var(--tone) * 0.78)) 64%,
+      hsl(var(--hue) 73% calc(var(--tone) * 0.53)) 84%,
+      hsl(var(--hue) 65% var(--tone))
+    );
   color: #fff;
+  text-shadow: 0 1px 3px #110c4266;
   font-size: clamp(18px, 2.1vw, 28px);
   font-weight: 770;
   letter-spacing: -0.03em;
 }
-
-#signStory strong {
-  color: var(--num);
-  font-weight: 800;
+.frequent .luckyBall {
+  color: #ffe263;
+  text-shadow: 0 1px 3px #180941aa;
 }
-#signStory .series {
-  white-space: nowrap;
-  display: inline-block;
+.frequent .luckyBall::after {
+  content: '★';
+  position: absolute;
+  right: 0;
+  top: -2%;
+  text-shadow: none;
+  font-size: clamp(10px, 2.2cqi, 14px);
+  width: 31%;
+  height: 31%;
+  box-shadow:
+    0 0 0 1.5px white,
+    0 1px 4px #31174436;
+}
+.planetPick .gapCount {
+  margin-top: -3px;
+}
+@media (max-width: 540px) {
+  .astroLegend {
+    font-size: 12px;
+    gap: 7px 12px;
+    margin: 12px 0;
+  }
+  .astroLegend > span {
+    gap: 4px;
+  }
+  .gapRamp {
+    width: 37px;
+    height: 8px;
+  }
+  .gapCount {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .gapCount svg {
+    width: 11px;
+    height: 11px;
+  }
+  .astroHint {
+    font-size: 12px;
+  }
+  #signName {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+}
+@media (max-width: 385px) {
+  .astroNumber {
+    gap: 6px;
+  }
+  .frequent .luckyBall::after {
+    width: 14px;
+    height: 14px;
+    right: -2px;
+    top: -3px;
+    font-size: 10px;
+  }
+  .astroTop h3 {
+    column-gap: 5px;
+  }
+  .astroLegend {
+    gap: 5px 16px;
+  }
 }
 .skyTable {
   width: 100%;

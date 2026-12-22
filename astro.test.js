@@ -50,11 +50,9 @@ test('Sternzeichen wechseln an den Tabellenstichtagen einschließlich Jahreswech
     const who = birthday(date + '.1984', now);
     assert.equal(who.sign, sign);
     const { signRow } = createTip(who);
-    const fromSign = signRow.filter((ball) => ball.source === 'sign');
-    assert.equal(fromSign.length, 2);
-    assert.ok(fromSign.every(({ n }) => who.options.includes(n)));
-    assert.equal(fromSign[0].n, who.options[(who.day - 1) % who.options.length]);
-    assert.equal(fromSign[1].n, who.options[who.day % who.options.length]);
+    assert.equal(signRow.length, 6);
+    assert.ok(signRow.every((ball) => ball.source === 'sign'));
+    assert.ok(who.profile.every((n) => chosen(signRow).includes(n)));
     assert.equal(new Set(chosen(signRow)).size, 6);
     assert.ok(chosen(signRow).every((n) => Number.isInteger(n) && n >= 1 && n <= 49));
   }
@@ -94,44 +92,59 @@ test('Die Beispielreihen nutzen den Himmel am Geburtstag um 12 Uhr UTC', () => {
     uranus: 256.874,
   }))
     assert.ok(Math.abs(sky[source] - longitude) < 0.001, source);
-  assert.deepEqual(
-    signRow.map((b) => b.source),
-    ['sign', 'sign', 'mercury', 'venus', 'jupiter', 'saturn'],
-  );
+  assert.deepEqual(person.profile, [2, 6, 9, 12, 24]);
+  assert.deepEqual(person.additions, [10]);
   assert.deepEqual(
     planetRow.map((b) => b.source),
     ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus'],
   );
-  assert.deepEqual(chosen(signRow), [24, 2, 4, 1, 43, 32]);
+  assert.deepEqual(chosen(signRow), [2, 6, 9, 12, 24, 10]);
   assert.deepEqual(chosen(planetRow), [4, 1, 10, 43, 32, 35]);
 });
 
-test('Nur das Geburtsdatum bestimmt die Reihen, einschließlich des Geburtsjahres', () => {
+test('Nur die Planetenreihe hängt vom genauen Geburtstag innerhalb eines Sternzeichens ab', () => {
   const a = createTip(birthday('15.05.1985', wed.time));
-  const b = createTip(birthday('15.05.1985', sat.time));
-  const c = createTip(birthday('15.05.1986', wed.time));
-  assert.deepEqual(a, b);
-  assert.deepEqual(a.signRow.slice(0, 2), c.signRow.slice(0, 2));
-  assert.notDeepEqual(chosen(a.planetRow), chosen(c.planetRow));
-  assert.notDeepEqual(chosen(a.signRow), chosen(c.signRow));
-});
-
-test('Am Ende der Sternzeichenreihe zählt die erste Zahl wieder mit', () => {
-  for (const [raw, expected] of [
-    ['15.05.1985', [24, 2]],
-    ['21.03.1990', [17, 1]],
-    ['29.02.2000', [18, 24]],
-  ]) {
-    const { signRow } = createTip(birthday(raw, now));
-    assert.deepEqual(chosen(signRow).slice(0, 2), expected);
+  assert.deepEqual(a, createTip(birthday('15.05.1985', sat.time)));
+  for (const raw of ['15.05.1986', '20.04.1985']) {
+    const other = createTip(birthday(raw, wed.time));
+    assert.deepEqual(a.signRow, other.signRow);
+    assert.notDeepEqual(chosen(a.planetRow), chosen(other.planetRow));
   }
 });
 
-test('Jede Reihe behandelt Kollisionen für sich und lässt die beiden Sternzeichenzahlen stehen', () => {
-  const { signRow, planetRow } = createTip(birthday('29.02.2000', now));
-  assert.deepEqual(chosen(signRow), [18, 24, 10, 6, 16, 19]);
+test('Alle zwölf Sternzeichen nutzen die Profilzahlen und nur die fehlenden Werte aus LOTTO aktuell', () => {
+  const expected = [
+    [4, 8, 12, 13, 15, 22],
+    [4, 6, 7, 11, 22, 29],
+    [3, 9, 12, 15, 18, 24],
+    [1, 2, 7, 8, 11, 17],
+    [2, 6, 9, 10, 12, 24],
+    [5, 7, 13, 14, 23, 24],
+    [2, 3, 6, 8, 15, 20],
+    [1, 3, 4, 10, 19, 33],
+    [5, 14, 15, 22, 23, 32],
+    [4, 6, 8, 13, 15, 24],
+    [8, 11, 15, 18, 19, 22],
+    [3, 7, 8, 9, 12, 21],
+  ];
+  expected.forEach((numbers, index) => {
+    const who = birthday('1.' + (index + 1) + '.1985', now);
+    const { signRow } = createTip(who);
+    assert.deepEqual(
+      chosen(signRow).sort((a, b) => a - b),
+      numbers,
+      who.sign,
+    );
+    assert.deepEqual(chosen(signRow), [...who.profile, ...who.additions]);
+  });
+});
+
+test('Nur doppelte Zahlen innerhalb der Planetenreihe rücken vor', () => {
+  const leap = birthday('29.02.2000', now);
+  const { signRow, planetRow } = createTip(leap);
+  assert.deepEqual(leap.additions, []);
+  assert.deepEqual(chosen(signRow), [3, 9, 12, 15, 18, 24]);
   assert.deepEqual(chosen(planetRow), [10, 6, 14, 16, 18, 7]);
-  assert.equal(signRow.at(-1).original, 18);
   assert.equal(planetRow.at(-1).original, 6);
   const wrap = createTip(birthday('25.01.1985', now));
   assert.equal(wrap.planetRow[2].original, 49);
@@ -151,7 +164,10 @@ test('Alle Geburtstage eines Schaltjahres ergeben je zwei gültige 6aus49-Reihen
         raw,
       );
     }
-    assert.equal(signRow.filter((b) => b.source === 'sign' && who.options.includes(b.n)).length, 2, raw);
+    assert.ok(
+      signRow.every((b) => b.source === 'sign'),
+      raw,
+    );
     assert.ok(
       planetRow.every(
         (b) => b.angle >= 0 && b.angle < 360 && b.original === Math.floor((b.angle * 49) / 360) + 1,

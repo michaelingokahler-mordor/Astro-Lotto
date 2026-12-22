@@ -122,8 +122,8 @@ function gapText(gap) {
   if (!gap) return 'In der letzten Ziehung dabei';
   return gap === 1 ? 'Seit einer Ziehung nicht dabei' : 'Seit ' + num(gap) + ' Ziehungen nicht dabei';
 }
-function percent(count) {
-  return ((100 * count) / selected.length).toFixed(1).replace('.', ',') + ' %';
+function percent(count, total = selected.length) {
+  return ((100 * count) / total).toFixed(1).replace('.', ',') + ' %';
 }
 function balls({ numbers, extra }) {
   const main = numbers.map((n) => '<span class="ball">' + n + '</span>').join('');
@@ -151,6 +151,7 @@ function showDraws() {
   if (oldYear) el('year').value = oldYear;
   render();
   if (!el('archive').hidden) renderArchive();
+  updateAstro?.(draws);
 }
 
 function renderArchive() {
@@ -323,9 +324,8 @@ function route() {
       a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  if (astro && !astroReady) {
-    setupAstro(notify);
-    astroReady = true;
+  if (astro && !updateAstro) {
+    updateAstro = setupAstro(notify, showNumber, draws);
   }
   if (archive) renderArchive();
   else if (location.hash === '#vergleich') {
@@ -353,16 +353,22 @@ function explain() {
     <p>Grundlage ist das <a href="https://www.westlotto.de/service/downloads/downloads.html" target="_blank" rel="noopener noreferrer">Archiv von WestLotto</a> seit Oktober 1955. „Alle Ziehungstage“ umfasst auch frühere Sonntagsziehungen. Die gemeinsame Mittwochsziehung zählt seit Dezember 2000.</p>
     <p>Die Auswertung prüft mittwochs und samstags ab 21 Uhr auf neue Daten und holt verpasste Aktualisierungen beim Öffnen nach.</p>`);
 }
-function showNumber(n) {
-  const { count, last, gap, avgGap, maxGap, maxStart, maxEnd, gapDelta } = items[n - 1];
-  const rank = items.filter((item) => item.count > count).length + 1;
-  const recent = selected
+function showNumber(n, archiveStats) {
+  const table = archiveStats ?? items;
+  const rows = archiveStats ? draws : selected;
+  const summary = archiveStats
+    ? num(rows.length) + ' Ziehungen · ' + fmt(rows[0].date) + ' – ' + fmt(rows.at(-1).date)
+    : el('summary').textContent;
+  const day = archiveStats ? 'Alle Ziehungstage' : el('day').selectedOptions[0].text;
+  const { count, last, gap, avgGap, maxGap, maxStart, maxEnd, gapDelta } = table[n - 1];
+  const rank = table.filter((item) => item.count > count).length + 1;
+  const recent = rows
     .filter((row) => row.numbers.includes(n))
     .slice(-4)
     .reverse();
   modal(`<h2 id="modalHeading">Lottozahl ${n}</h2>
-    <p>${el('summary').textContent}</p>
-    <div class="metrics"><div><b>${num(count)}×</b>Gezogen</div><div><b>${percent(count)}</b>Anteil</div><div><b>${rank}.</b>Rang</div></div>
+    <p>${summary}</p>
+    <div class="metrics"><div><b>${num(count)}×</b>Gezogen</div><div><b>${percent(count, rows.length)}</b>Anteil</div><div><b>${rank}.</b>Rang</div></div>
     <div class="gapDetail"><b>${gap ?? '–'}</b><span>${gapText(gap)}${!count && last ? '<small>Letzter Treffer am ' + fmt(last) + ' vor dem gewählten Zeitraum</small>' : ''}</span></div>
     <div class="gapHistory">
       <h3>Pausen in Ziehungen</h3>
@@ -370,10 +376,10 @@ function showNumber(n) {
       <div class="recent"><span>Abweichung vom Ø</span><b>${formatDelta(gapDelta)}</b></div>
       <div class="recent"><span>Längste Pause</span><b>${maxGap}</b></div>
       ${maxStart ? `<small>Ohne Treffer vom ${fmt(maxStart)} bis ${fmt(maxEnd)}${gap === maxGap ? ' (laufend)' : ''}</small>` : ''}
-      <small>Gesamtes Archiv · ${el('day').selectedOptions[0].text}</small>
+      <small>Gesamtes Archiv · ${day}</small>
     </div>
     ${count ? '<h3>Zuletzt gezogen</h3>' + recent.map((row) => '<div class="recent"><span>' + dayName(row.date) + '</span><b>' + fmt(row.date) + '</b></div>').join('') : '<p>Diese Zahl wurde im ausgewählten Zeitraum nicht gezogen.</p>'}
-    <p>Im Durchschnitt kam jede Zahl hier ${((selected.length * 6) / 49).toFixed(1).replace('.', ',')}-mal vor.</p>`);
+    <p>Im Durchschnitt kam jede Zahl hier ${((rows.length * 6) / 49).toFixed(1).replace('.', ',')}-mal vor.</p>`);
 }
 
 function saveCSV(name, rows) {
@@ -534,7 +540,7 @@ for (const name of ['grid', 'gap', 'table']) {
   };
 }
 el('refresh').onclick = () => check(true);
-let astroReady = false;
+let updateAstro;
 window.addEventListener('hashchange', route);
 showDraws();
 route();
