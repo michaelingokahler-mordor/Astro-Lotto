@@ -49,6 +49,8 @@ Impressum und Datenschutz sind unter `#impressum` und `#datenschutz` erreichbar,
 
 Unter [Siegelorakel](https://michaelingokahler-mordor.github.io/Astro-Lotto/#siegelorakel) kannst du einen der 72 Dämonen der *Ars Goetia* nach Namen oder über die Galerie auswählen. Ein Klick auf das runde Siegel zeigt die Vorlage neben den vereinfachten Linien. Im Venusquadrat kannst du jede Zahl anklicken, um ihren Rang und ihre Linienlänge zu sehen. „Wertung“ zeigt die Werte aller Felder. „Kopieren“ übernimmt die sechs Hauptzahlen ohne Superzahl.
 
+Die Tippkugeln zeigen dieselben Markierungen wie im Astro-Tipp. Je dunkler das Violett, desto länger die aktuelle Ziehungspause. Neben der Uhr steht die genaue Anzahl der ausgebliebenen Ziehungen. Goldene Ziffern mit Stern kennzeichnen die fünf seit 1955 am häufigsten gezogenen Hauptzahlen. Ein Klick auf eine Kugel hebt das entsprechende Feld im Venusquadrat hervor. Die goldenen Felder im Quadrat zeigen weiterhin die sechs längsten Siegelspuren. Neue Ziehungsdaten aktualisieren die Markierungen unabhängig von den Statistikfiltern.
+
 Die Zuordnung ist eine eigene Spielidee. Sie verändert die Gewinnwahrscheinlichkeit nicht.
 
 - Das [Venusquadrat nach Agrippa](https://archive.org/details/DeOccultaPhilosophiaLoc1533/page/n166/mode/1up) enthält die Zahlen 1 bis 49. In der vierten Zeile ist die 43 wiederhergestellt. Jede Zeile, jede Spalte und beide Diagonalen ergeben 175.

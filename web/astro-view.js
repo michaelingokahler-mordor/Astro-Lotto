@@ -1,5 +1,5 @@
 import { birthday, createTip } from '../astro.js';
-import { stats, ballMarkers } from '../data.js';
+import { markerText, gapIndicator } from './tip-balls.js';
 
 const el = (id) => document.getElementById(id);
 const deg = (value) => value.toFixed(2).replace('.', ',') + '°';
@@ -39,20 +39,14 @@ function setupRow(container, copy, field, title, notify, details) {
       .map(({ n, source }) => {
         const isSign = source === 'sign';
         const label = isSign ? sign : names[source];
-        const { count, gap, depth, frequent } = markers.get(n);
-        const pause =
-          gap === null
-            ? 'Bisher nicht gezogen'
-            : gap === 0
-              ? 'In der letzten Ziehung dabei'
-              : 'Pause von ' + gap + (gap === 1 ? ' Ziehung' : ' Ziehungen');
-        const detail = `Zahl ${n} · ${label} · ${pause} · ${count} Treffer${frequent ? ' · Top 5' : ''}`;
+        const marker = markers.get(n);
+        const { depth, frequent, gap } = marker;
+        const detail = `Zahl ${n} · ${label} · ${markerText(marker)}`;
         return `<button type="button" class="astroNumber${frequent ? ' frequent' : ''}" data-ball="${n}"
           style="--depth:${depth.toFixed(5)}" title="${detail}" aria-label="${detail}" aria-haspopup="dialog">
           <span class="luckyBall">${n}</span>
           ${isSign ? '' : `<span class="numberOrigin">${label}</span>`}
-          <span class="gapCount"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.8 7M3 5v6h6M12 7v5l3 2"/></svg>${gap ?? '–'}</span>
+          ${gapIndicator(gap)}
         </button>`;
       })
       .join('');
@@ -66,9 +60,9 @@ function adjustments(title, row) {
   return changes.length ? `<p><strong>${title}</strong> · ${changes.join(' · ')}</p>` : '';
 }
 
-export function setupAstro(notify, showNumber, initialDraws) {
-  let archiveStats, markers, current;
-  const details = (n) => showNumber(n, archiveStats);
+export function setupAstro(notify, showNumber, initialArchive) {
+  let archive, current;
+  const details = (n) => showNumber(n, archive.totals);
   const input = el('birthday');
   const example = birthday('15.05.1985');
   const showSign = setupRow(
@@ -90,16 +84,15 @@ export function setupAstro(notify, showNumber, initialDraws) {
   let personal = false;
 
   function renderRows() {
-    showSign(current.signRow, current.sign, markers);
-    showPlanets(current.planetRow, current.sign, markers);
+    showSign(current.signRow, current.sign, archive.markers);
+    showPlanets(current.planetRow, current.sign, archive.markers);
   }
 
-  function update(draws) {
-    archiveStats = stats(draws);
-    markers = ballMarkers(archiveStats);
-    const date = draws.at(-1).date.split('-').reverse().join('.');
+  function update(next) {
+    archive = next;
     el('archiveScope').textContent =
-      `Die Markierungen beziehen sich auf alle ${draws.length.toLocaleString('de-DE')} Ziehungen bis zum ${date}. Die Filter der Statistik gelten hier nicht. Neue Ziehungen ändern nur die Markierungen.`;
+      archive.scope +
+      ' Die Filter der Statistik gelten hier nicht. Neue Ziehungen ändern nur die Markierungen.';
     if (current) renderRows();
   }
   function display(person = example) {
@@ -157,7 +150,7 @@ export function setupAstro(notify, showNumber, initialDraws) {
     resetBirth();
     input.focus();
   };
-  update(initialDraws);
+  update(initialArchive);
   display();
   return update;
 }

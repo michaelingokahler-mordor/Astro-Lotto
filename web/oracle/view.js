@@ -1,6 +1,7 @@
 import { inflateSync, strFromU8 } from 'fflate';
 import { upcoming, moonAt } from '../../astro.js';
 import { oracle, fit } from '../../oracle.js';
+import { markerText, gapIndicator } from '../tip-balls.js';
 
 const path = (lines) => lines.map((l) => 'M' + l.join(' ')).join('');
 const names = { glasya: 'Glasya-Labolas', asmodeo: 'Asmodäus', camio: 'Caim', ronove: 'Ronové' };
@@ -44,7 +45,7 @@ function labelPosition(c, shape) {
 }
 
 // Unpack the whole gallery locally on first use. Switching seals makes no network requests.
-export function setupOracle(panel) {
+export function setupOracle(panel, initialArchive) {
   const $ = (id) => panel.querySelector('#' + id);
   const data = JSON.parse(
     strFromU8(inflateSync(Uint8Array.from(atob($('sealData').textContent), (ch) => ch.charCodeAt(0)))),
@@ -85,7 +86,8 @@ export function setupOracle(panel) {
     $('spirit').add(new Option(displayName(item), item.id));
   }
 
-  let result,
+  let archive = initialArchive,
+    result,
     view = 'over',
     current,
     focusN = 0,
@@ -176,18 +178,30 @@ export function setupOracle(panel) {
     $('balls').innerHTML = result.tip
       .map(
         (n) =>
-          '<button data-n="' +
-          n +
-          '" aria-label="' +
-          fieldText(result.cells.find((c) => c.number === n)) +
-          '">' +
-          n +
-          '</button>',
+          `<div class="sealBall"><button type="button" class="luckyBall" data-n="${n}">${n}</button></div>`,
       )
       .join('');
+    updateMarkers(archive);
     $('manual').hidden = true;
     $('copytxt').textContent = 'Kopieren';
     showValue(0);
+  }
+  // Keep the selected cell, keyboard focus and the seal's geometry intact on archive updates.
+  function updateMarkers(next) {
+    archive = next;
+    $('sealScope').textContent = archive.scope;
+    for (const tile of $('balls').children) {
+      const button = tile.querySelector('button');
+      const n = Number(button.dataset.n);
+      const marker = archive.markers.get(n);
+      const detail = fieldText(result.cells.find((c) => c.number === n)) + ' · ' + markerText(marker);
+      button.title = detail;
+      button.setAttribute('aria-label', detail);
+      tile.classList.toggle('frequent', marker.frequent);
+      tile.style.setProperty('--depth', marker.depth.toFixed(5));
+      tile.querySelector('.gapCount')?.remove();
+      tile.insertAdjacentHTML('beforeend', gapIndicator(marker.gap));
+    }
   }
   $('spirit').onchange = () => pick(+$('spirit').value);
   $('prev').onclick = () => pick(((current.id + data.length - 2) % data.length) + 1);
@@ -287,5 +301,5 @@ export function setupOracle(panel) {
     }
     timer = setTimeout(display, Math.max(1000, schedule[0].time.getTime() - Date.now() + 100));
   }
-  return display;
+  return { display, updateMarkers };
 }

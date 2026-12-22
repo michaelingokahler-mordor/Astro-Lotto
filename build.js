@@ -32,6 +32,8 @@ const html = read('web/index.html')
     () =>
       read('web/style.css').replace('FONT_DATA', font) +
       '\n' +
+      read('web/tip-balls.css') +
+      '\n' +
       read('web/astro.css') +
       '\n' +
       read('web/legal.css') +
@@ -43,6 +45,7 @@ const html = read('web/index.html')
   .replace('<!--LEGAL-->', () => read('web/legal.html'))
   .replace('<!--ORACLE-->', () => read('web/oracle/panel.html').replace('SEALS_DATA', sealData))
   .replace('<!--ASTRO-->', () => read('web/astro.html'))
+  .replaceAll('<!--BALL_LEGEND-->', read('web/ball-legend.html').trim())
   .replace('<!--SKY-->', () => read('web/sky.svg'))
   .replace('<!--ART-->', () => read('web/balls.svg'))
   .replaceAll(/<i data-icon="([\w-]+)"><\/i>/g, (_, icon) =>

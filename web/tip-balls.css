@@ -1,0 +1,130 @@
+.ballLegend,
+.ballLegend > span,
+.gapCount {
+  display: flex;
+  align-items: center;
+}
+.ballLegend {
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  margin: 14px 0 18px;
+  color: #524e6d;
+  font-size: 13px;
+  font-weight: 550;
+}
+.ballLegend > span {
+  gap: 6px;
+}
+.ballLegend svg {
+  width: 15px;
+  height: 15px;
+}
+.gapRamp {
+  width: 57px;
+  height: 10px;
+  background: linear-gradient(90deg, #8263f4, #462ba7, #160e35);
+  border-radius: 9px;
+}
+.goldMark,
+.frequent .luckyBall::after {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #754100;
+  background: #ffdf65;
+  font-size: 12px;
+  height: 18px;
+  width: 18px;
+  line-height: 1;
+}
+
+.gapCount {
+  gap: 4px;
+  color: #565270;
+  font-size: 12px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.gapCount svg {
+  width: 13px;
+  height: 13px;
+}
+
+.luckyBall {
+  position: relative;
+  --tone: calc(var(--light) * (1 - 0.76 * var(--depth)));
+  width: min(100%, 74px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 1px 2px #ffffff77,
+    inset 0 -4px 5px #23165038,
+    0 3px 6px #39266b29;
+  background:
+    radial-gradient(ellipse at 34% 15%, #ffffff66, transparent 31%),
+    radial-gradient(
+      circle at 45% 36%,
+      hsl(var(--hue) 81% var(--tone)) 24%,
+      hsl(var(--hue) 78% calc(var(--tone) * 0.78)) 64%,
+      hsl(var(--hue) 73% calc(var(--tone) * 0.53)) 84%,
+      hsl(var(--hue) 65% var(--tone))
+    );
+  color: #fff;
+  text-shadow: 0 1px 3px #110c4266;
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: 770;
+  letter-spacing: -0.03em;
+}
+.frequent .luckyBall {
+  color: #ffe263;
+  text-shadow: 0 1px 3px #180941aa;
+}
+.frequent .luckyBall::after {
+  content: '★';
+  position: absolute;
+  right: 0;
+  top: -2%;
+  text-shadow: none;
+  font-size: clamp(10px, 2.2cqi, 14px);
+  width: 31%;
+  height: 31%;
+  box-shadow:
+    0 0 0 1.5px white,
+    0 1px 4px #31174436;
+}
+@media (max-width: 540px) {
+  .ballLegend {
+    font-size: 12px;
+    gap: 7px 12px;
+    margin: 12px 0;
+  }
+  .ballLegend > span {
+    gap: 4px;
+  }
+  .gapRamp {
+    width: 37px;
+    height: 8px;
+  }
+  .gapCount {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .gapCount svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+@media (max-width: 385px) {
+  .frequent .luckyBall::after {
+    width: 14px;
+    height: 14px;
+    right: -2px;
+    top: -3px;
+    font-size: 10px;
+  }
+  .ballLegend {
+    gap: 5px 16px;
+  }
+}

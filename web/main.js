@@ -1,6 +1,16 @@
 import { setupOracle } from './oracle/view.js';
 import { setupAstro } from './astro-view.js';
-import { parse, csv, download, merge, expected, stats, aboveAverage, filterDraws } from '../data.js';
+import {
+  parse,
+  csv,
+  download,
+  merge,
+  expected,
+  stats,
+  ballMarkers,
+  aboveAverage,
+  filterDraws,
+} from '../data.js';
 
 const el = (id) => document.getElementById(id);
 const hosted = document.documentElement.dataset.hosted === 'yes';
@@ -73,6 +83,7 @@ const colors = [
 const desc = (a, b) => b.count - a.count || a.n - b.n;
 const asc = (a, b) => a.count - b.count || a.n - b.n;
 let selected, items, yearDraws;
+let tipArchive, updateAstro, oracleView;
 let view = 'grid';
 let metric = 'gap';
 const gapLabels = {
@@ -151,7 +162,15 @@ function showDraws() {
   if (oldYear) el('year').value = oldYear;
   render();
   if (!el('archive').hidden) renderArchive();
-  updateAstro?.(draws);
+  // Both tips compare all 49 numbers across the entire archive, even with dashboard filters active.
+  const totals = selected.length === draws.length ? items : stats(draws);
+  tipArchive = {
+    totals,
+    markers: ballMarkers(totals),
+    scope: `Die Markierungen beziehen sich auf alle ${num(draws.length)} Ziehungen bis zum ${fmt(last.date)}.`,
+  };
+  updateAstro?.(tipArchive);
+  oracleView?.updateMarkers(tipArchive);
 }
 
 function renderArchive() {
@@ -293,7 +312,6 @@ function switchView(next) {
   render();
 }
 const appTitle = document.title;
-let displayOracle;
 function legalPage() {
   return location.hash === '#impressum' || location.hash === '#datenschutz';
 }
@@ -315,8 +333,8 @@ function route() {
   el('archive').hidden = !archive;
   el('astroPanel').hidden = !astro;
   el('oraclePanel').hidden = !oracle;
-  if (oracle) displayOracle ??= setupOracle(el('oraclePanel'));
-  displayOracle?.();
+  if (oracle) oracleView ??= setupOracle(el('oraclePanel'), tipArchive);
+  oracleView?.display();
   el('latestHero').hidden = astro || oracle;
   el('statistics').hidden = archive || astro || oracle;
   document.querySelectorAll('nav a').forEach((a) => {
@@ -325,7 +343,7 @@ function route() {
     else a.removeAttribute('aria-current');
   });
   if (astro && !updateAstro) {
-    updateAstro = setupAstro(notify, showNumber, draws);
+    updateAstro = setupAstro(notify, showNumber, tipArchive);
   }
   if (archive) renderArchive();
   else if (location.hash === '#vergleich') {
@@ -540,7 +558,6 @@ for (const name of ['grid', 'gap', 'table']) {
   };
 }
 el('refresh').onclick = () => check(true);
-let updateAstro;
 window.addEventListener('hashchange', route);
 showDraws();
 route();
@@ -551,7 +568,7 @@ window.addEventListener('online', () => {
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
-    displayOracle?.();
+    oracleView?.display();
     check();
   }
 });
